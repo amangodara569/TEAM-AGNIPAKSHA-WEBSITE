@@ -1,22 +1,81 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface StatProps {
   value: string;
   unit?: string;
   label: string;
+  countUp?: boolean;
+  decimals?: number;
   className?: string;
 }
 
-// Shared metric display for numbers, units, and short captions
-export function Stat({ value, unit, label, className }: StatProps) {
+const COUNT_DURATION_MS = 1500;
+
+// Shared metric display supporting optional 1500ms cubic ease-out scroll count-up
+export function Stat({
+  value,
+  unit,
+  label,
+  countUp = false,
+  decimals = 0,
+  className,
+}: StatProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const targetNumber = Number.parseFloat(value);
+  const canAnimate =
+    countUp && !prefersReducedMotion && Number.isFinite(targetNumber);
+
+  // Store the animated display string; falls back to the final value immediately if static
+  const [displayValue, setDisplayValue] = useState(value);
+  const hasAnimated = useRef(false);
+
+  // Animate from 0 to targetNumber once when scrolled into view
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || !canAnimate || hasAnimated.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || hasAnimated.current) return;
+        hasAnimated.current = true;
+        observer.disconnect();
+
+        const startTime = performance.now();
+        const tick = (now: number) => {
+          const progress = Math.min((now - startTime) / COUNT_DURATION_MS, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDisplayValue((targetNumber * eased).toFixed(decimals));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [canAnimate, decimals, targetNumber]);
+
   return (
-    <div className={cn("flex flex-col gap-1", className)}>
-      <span className="font-display text-2xl leading-none text-text md:text-3xl">
-        {value}
+    <div ref={rootRef} className={cn("flex flex-col gap-1", className)}>
+      <span className="font-display text-2xl leading-none tabular-nums text-text md:text-4xl">
+        {canAnimate ? displayValue : value}
+        {unit && (
+          <small className="ml-1.5 text-xs uppercase tracking-widest text-muted">
+            {unit}
+          </small>
+        )}
       </span>
-      <span className="font-mono text-xs uppercase tracking-widest text-muted">
-        {unit ? `${unit} ${label}` : label}
-      </span>
+      {label && (
+        <span className="font-mono text-xs uppercase tracking-widest text-muted">
+          {label}
+        </span>
+      )}
     </div>
   );
 }

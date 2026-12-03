@@ -100,7 +100,10 @@ footer motion: Reveal on grid; link hover muted -> text + slight nudge; Back to 
 footer wordmark: full-width above copyright bar, font-display, 6.3vw, gradient text/20 -> transparent, no motion
 missionlog layout: 2-col info cards (1-col mobile); 5-col table desktop (Year, Vehicle, Competition, Result, Thumbnail+Arrow), stacked mobile (<768px)
 missionlog hover: accent bottom rule, name+arrow nudge (500-700ms), thumbnail reveals on hover; 2-dot legend; Reveal stagger 120ms
-count-up duration: ?
+engine layout: full-width video (21/8 desktop, 16/10 mobile) above 3-col cards (1-col <768px), bg-bg
+engine video: muted loop playsInline, no native controls, bottom/left dark gradient + caption
+engine cards: header (name + status Badge), tabular-nums thrust count-up, bar + PEAK THRUST / 4 kN scale, 2-col specs, card 3 highlight
+count-up duration: 1500ms (cubic ease-out, 300ms delay)
 tab change duration: ?   navbar scroll threshold: 24px
 navbar dropdown: 200ms   navbar underline: 250ms   navbar drawer: 350ms
 FAQ type (static/accordion): ?
@@ -110,4 +113,4 @@ All-systems toggle behavior: ?
 
 ## Done checklist (tick per section)
 - [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [x] Marquee  - [x] MissionLog
-- [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [x] Footer  - [x] Blog page
+- [x] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [x] Footer  - [x] Blog page

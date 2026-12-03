@@ -27,6 +27,25 @@ export interface MissionLogRow {
   imageLabel: string;
 }
 
+// Spec key-value pair inside an engine card
+export interface EngineSpec {
+  label: string;
+  value: string;
+}
+
+// Single engine generation card rendered in the Propulsion showcase
+export interface EngineCard {
+  name: string;
+  status: "Foundation" | "Flown" | "In development";
+  peakThrust: number;
+  maxThrust: number;
+  decimals: number;
+  unit: string;
+  thrustLabel: string;
+  specs: readonly EngineSpec[];
+  highlight?: string;
+}
+
 export const homeContent = {
   meta: {
     title: "Team Agnipaksha",
@@ -158,6 +177,65 @@ export const homeContent = {
       { tier: "best" as const, label: "Best results: top 5 or national first" },
       { tier: "mid" as const, label: "Mid-table: top 10 or regional best" },
     ],
+  },
+  engineShowcase: {
+    eyebrow: "Propulsion",
+    title: "Inside our *liquid engine*",
+    subtitle: "[Engine subtitle]",
+    // Place real static-fire .webm / .mp4 / poster files inside public/videos/ and set their paths below
+    video: {
+      webmSrc: undefined as string | undefined,
+      mp4Src: undefined as string | undefined,
+      posterSrc: undefined as string | undefined,
+      aspectRatio: "21 / 8",
+      label: "Static fire",
+      propellants: "[Propellants]",
+    },
+    cards: [
+      {
+        name: "[Engine 1]",
+        status: "Foundation",
+        peakThrust: 1.5,
+        maxThrust: 4,
+        decimals: 1,
+        unit: "kN",
+        thrustLabel: "PEAK THRUST",
+        specs: [
+          { label: "Burn time", value: "[Burn time 1]" },
+          { label: "Role", value: "[Role 1]" },
+        ],
+      },
+      {
+        name: "[Engine 2]",
+        status: "Flown",
+        peakThrust: 2.5,
+        maxThrust: 4,
+        decimals: 1,
+        unit: "kN",
+        thrustLabel: "PEAK THRUST",
+        specs: [
+          { label: "Burn time", value: "[Burn time 2]" },
+          { label: "Impulse", value: "[Impulse 2]" },
+          { label: "Role", value: "[Role 2]" },
+        ],
+      },
+      {
+        name: "[Engine 3]",
+        status: "In development",
+        peakThrust: 4,
+        maxThrust: 4,
+        decimals: 0,
+        unit: "kN",
+        thrustLabel: "PEAK THRUST",
+        specs: [
+          { label: "Burn time", value: "[Burn time 3]" },
+          { label: "Impulse", value: "[Impulse 3]" },
+          { label: "Build", value: "[Build 3]" },
+          { label: "Alloy", value: "[Alloy 3]" },
+        ],
+        highlight: "[Achievement highlight]",
+      },
+    ] satisfies readonly EngineCard[],
   },
   blog: {
     meta: {

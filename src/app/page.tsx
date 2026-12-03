@@ -1,3 +1,4 @@
+import { EngineShowcase } from "@/components/home/EngineShowcase";
 import { Hero } from "@/components/home/Hero";
 import { Journal } from "@/components/home/Journal";
 import { Marquee } from "@/components/home/Marquee";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Journal />
       <Marquee />
       <MissionLog />
+      <EngineShowcase />
     </main>
   );
 }

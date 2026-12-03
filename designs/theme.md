@@ -70,6 +70,7 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `Tabs` | `src/components/ui/Tabs.tsx` | `items`, `activeId`, `onChange` | Tabbed panels |
 | `Accordion` | `src/components/ui/Accordion.tsx` | `items` | FAQ / expandable items |
 | `ImagePlaceholder` | `src/components/ui/ImagePlaceholder.tsx` | `label`, `aspectRatio`, `src`, `alt`, `priority` | Images and placeholders |
+| `OptimizedVideo` | `src/components/ui/OptimizedVideo.tsx` | `webmSrc`, `mp4Src`, `posterSrc`, `aspectRatio`, `label`, `caption` | In-view lazy video player |
 | `Reveal` | `src/components/ui/Reveal.tsx` | `delay`, `stagger` | Scroll/entrance reveal |
 | `Marquee` | `src/components/ui/Marquee.tsx` | `items`, `speed` | Continuous horizontal strip |
 | `Slideshow` | `src/components/ui/Slideshow.tsx` | `items`, `interval`, `showArrows`, `showCounter`, `showDots` | Hero/media slideshows |
