@@ -6,9 +6,9 @@
 ## Color tokens (verified from stesrocketry.in)
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | #050506 | page background |
-| `--bg-alt` | #0b0c0e | alternate sections |
-| `--surface` | #17181a | cards |
+| `--bg` | #000000 | page background (pure OLED black) |
+| `--bg-alt` | #000000 | alternate sections (separated by 1px border dividers) |
+| `--surface` | #000000 | cards (merge seamlessly into pure OLED background) |
 | `--border` | rgba(255,255,255,0.12) | lines, card borders |
 | `--text` | #f2f2f2 | main text |
 | `--text-muted` | rgba(242,242,242,0.62) | secondary text |
@@ -30,7 +30,7 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 ## Spacing, layout, shape
 - Container: max-width 1280px, side padding 1.25rem (mobile) / 2rem (desktop).
 - Section vertical padding: 5rem (mobile) / 8rem (desktop).
-- Radius: `--radius-sm` 6px · `--radius-md` 12px · `--radius-lg` 20px.
+- Radius: `--radius-sm` 8px · `--radius-md` 20px · `--radius-lg` 28px.
 - Breakpoints: sm 640 · md 768 · lg 1024 · xl 1280.
 
 ## Motion tokens (verified from stesrocketry.in)

@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #050506;
-  --bg-alt: #0b0c0e;
-  --surface: #17181a;
+  /* Pure OLED black base tokens so sections and cards merge seamlessly */
+  --bg: #000000;
+  --bg-alt: #000000;
+  --surface: #000000;
   --border: rgba(255, 255, 255, 0.12);
   --text: #f2f2f2;
   --text-muted: rgba(242, 242, 242, 0.62);
@@ -16,9 +17,10 @@
     var(--font-barlow), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  /* Larger card radii (20px/28px) with 8px reserved for small badges and controls */
+  --radius-sm: 8px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-fast: 200ms;
@@ -107,9 +109,9 @@
 .site-header-backdrop {
   background: linear-gradient(
     to bottom,
-    rgba(5, 5, 6, 0.7) 0%,
-    rgba(5, 5, 6, 0.4) 62%,
-    rgba(5, 5, 6, 0) 100%
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.4) 62%,
+    rgba(0, 0, 0, 0) 100%
   );
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
@@ -126,22 +128,22 @@
 .site-header-backdrop.is-solid {
   background: linear-gradient(
     to bottom,
-    rgba(5, 5, 6, 0.88) 0%,
-    rgba(5, 5, 6, 0.55) 62%,
-    rgba(5, 5, 6, 0) 100%
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.55) 62%,
+    rgba(0, 0, 0, 0) 100%
   );
 }
 
 .hero-overlay {
   background:
-    linear-gradient(to bottom, rgba(5, 5, 6, 0.6) 0%, rgba(5, 5, 6, 0) 24%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 24%),
     linear-gradient(
       to top,
       var(--bg) 0%,
-      rgba(5, 5, 6, 0.88) 14%,
-      rgba(5, 5, 6, 0) 52%
+      rgba(0, 0, 0, 0.88) 14%,
+      rgba(0, 0, 0, 0) 52%
     ),
-    linear-gradient(to right, rgba(5, 5, 6, 0.6) 0%, rgba(5, 5, 6, 0) 58%);
+    linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 58%);
 }
 
 @keyframes marquee {
@@ -161,7 +163,7 @@
 }
 
 .contact-overlay {
-  background: linear-gradient(to top, rgba(6, 6, 6, 0.9), rgba(6, 6, 6, 0) 60%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0) 60%);
 }
 
 .ft-wordmark {
@@ -170,8 +172,8 @@
 
 .engine-overlay {
   background:
-    linear-gradient(to top, rgba(5, 5, 6, 0.92) 0%, rgba(5, 5, 6, 0) 55%),
-    linear-gradient(to right, rgba(5, 5, 6, 0.55), transparent 55%);
+    linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0) 55%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.55), transparent 55%);
 }
 
 .perspective-1000 {

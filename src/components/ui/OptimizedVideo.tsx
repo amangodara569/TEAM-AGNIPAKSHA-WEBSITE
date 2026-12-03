@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { Volume2, VolumeX } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +16,7 @@ interface OptimizedVideoProps {
   className?: string;
 }
 
-// Reusable video player that prevents CLS, pauses off-screen/hidden, and falls back to a placeholder
+// Reusable video player that prevents CLS, pauses off-screen/hidden, and lets users toggle sound
 export function OptimizedVideo({
   webmSrc,
   mp4Src,
@@ -31,6 +32,9 @@ export function OptimizedVideo({
 
   // Track whether at least 25% of the video container is visible in the viewport
   const [inView, setInView] = useState(false);
+
+  // Start muted so browsers allow scroll-based autoplay; user can unmute with one click
+  const [isMuted, setIsMuted] = useState(true);
 
   const hasVideo = Boolean(webmSrc || mp4Src);
 
@@ -64,6 +68,18 @@ export function OptimizedVideo({
     return () => document.removeEventListener("visibilitychange", syncPlayback);
   }, [hasVideo, inView, prefersReducedMotion]);
 
+  // Toggle audio on user click (browsers require a click gesture before unmuting)
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (!nextMuted && video.paused) {
+      void video.play().catch(() => {});
+    }
+  };
+
   return (
     <figure
       ref={containerRef}
@@ -76,7 +92,7 @@ export function OptimizedVideo({
       {hasVideo && !prefersReducedMotion ? (
         <video
           ref={videoRef}
-          muted
+          muted={isMuted}
           loop
           playsInline
           preload="none"
@@ -100,6 +116,23 @@ export function OptimizedVideo({
         aria-hidden="true"
         className="engine-overlay pointer-events-none absolute inset-0"
       />
+
+      {hasVideo && !prefersReducedMotion && (
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-pressed={!isMuted}
+          aria-label={isMuted ? "Unmute video" : "Mute video"}
+          className="absolute right-5 bottom-5 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-bg/75 px-4 font-mono text-xs uppercase tracking-widest text-text backdrop-blur-sm transition-colors duration-200 hover:border-accent hover:text-accent md:right-7 md:bottom-6"
+        >
+          {isMuted ? (
+            <VolumeX aria-hidden="true" className="h-4 w-4" />
+          ) : (
+            <Volume2 aria-hidden="true" className="h-4 w-4 text-accent" />
+          )}
+          <span>{isMuted ? "Sound off" : "Sound on"}</span>
+        </button>
+      )}
 
       {caption && (
         <figcaption className="pointer-events-none absolute bottom-5 left-6 z-10 space-y-1.5 md:bottom-6 md:left-7">

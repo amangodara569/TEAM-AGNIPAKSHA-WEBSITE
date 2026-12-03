@@ -208,7 +208,8 @@ export const homeContent = {
     // Place real static-fire .webm / .mp4 / poster files inside public/videos/ and set their paths below
     video: {
       webmSrc: undefined as string | undefined,
-      mp4Src: undefined as string | undefined,
+      // Temporary test video for verifying scroll-based playback in #engine
+      mp4Src: "/videos/engine-test.mp4" as string | undefined,
       posterSrc: undefined as string | undefined,
       aspectRatio: "21 / 8",
       label: "Static fire",
