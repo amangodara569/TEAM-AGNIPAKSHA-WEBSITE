@@ -104,13 +104,13 @@ engine layout: full-width video (21/8 desktop, 16/10 mobile) above 3-col cards (
 engine video: muted loop playsInline, no native controls, bottom/left dark gradient + caption
 engine cards: header (name + status Badge), tabular-nums thrust count-up, bar + PEAK THRUST / 4 kN scale, 2-col specs, card 3 highlight
 count-up duration: 1500ms (cubic ease-out, 300ms delay)
-tab change duration: ?   navbar scroll threshold: 24px
+tab change duration: 300ms-650ms cubic-bezier(0.2, 0.8, 0.2, 1)   navbar scroll threshold: 24px
 navbar dropdown: 200ms   navbar underline: 250ms   navbar drawer: 350ms
 FAQ type (static/accordion): ?
 Journal layout (grid/scroll): ?
-All-systems toggle behavior: ?
+All-systems toggle behavior: starts as 6-card bento overview; clicking a card opens its detail panel in place (left 8 cols detail, right 4 cols vertical tabs); "All systems x" / Escape / active tab returns to 6-card overview
 ```
 
 ## Done checklist (tick per section)
 - [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [x] Marquee  - [x] MissionLog
-- [x] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [x] Footer  - [x] Blog page
+- [x] Engine  - [x] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [x] Footer  - [x] Blog page

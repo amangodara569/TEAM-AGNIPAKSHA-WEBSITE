@@ -46,6 +46,29 @@ export interface EngineCard {
   highlight?: string;
 }
 
+// Labeled part inside a subsystem SVG schematic
+export interface SubsystemPart {
+  id: string;
+  label: string;
+}
+
+// Bullet point with a bold lead phrase inside a subsystem detail panel
+export interface SubsystemBullet {
+  lead: string;
+  text: string;
+}
+
+// Single rocket subsystem item shared across overview cards and detail view
+export interface SubsystemItem {
+  id: string;
+  number: string;
+  name: string;
+  tagline: string;
+  figLabel: string;
+  parts: readonly SubsystemPart[];
+  bullets: readonly SubsystemBullet[];
+}
+
 export const homeContent = {
   meta: {
     title: "Team Agnipaksha",
@@ -236,6 +259,119 @@ export const homeContent = {
         highlight: "[Achievement highlight]",
       },
     ] satisfies readonly EngineCard[],
+  },
+  subsystems: {
+    eyebrow: "Vehicle systems",
+    title: "Rocket *subsystems*",
+    subtitle: "[Subsystems subtitle]",
+    closeLabel: "All systems",
+    items: [
+      {
+        id: "aerostructure",
+        number: "01",
+        name: "Aerostructure",
+        tagline: "[Aerostructure tagline]",
+        figLabel: "FIG. 01 / AEROSTRUCTURE",
+        parts: [
+          { id: "part-1", label: "[Part 1]" },
+          { id: "part-2", label: "[Part 2]" },
+          { id: "part-3", label: "[Part 3]" },
+          { id: "part-4", label: "[Part 4]" },
+        ],
+        bullets: [
+          { lead: "[Key term 1]", text: "[Bullet text 1]" },
+          { lead: "[Key term 2]", text: "[Bullet text 2]" },
+          { lead: "[Key term 3]", text: "[Bullet text 3]" },
+        ],
+      },
+      {
+        id: "propulsion",
+        number: "02",
+        name: "Propulsion",
+        tagline: "[Propulsion tagline]",
+        figLabel: "FIG. 02 / PROPULSION",
+        parts: [
+          { id: "part-1", label: "[Part 1]" },
+          { id: "part-2", label: "[Part 2]" },
+          { id: "part-3", label: "[Part 3]" },
+          { id: "part-4", label: "[Part 4]" },
+        ],
+        bullets: [
+          { lead: "[Key term 1]", text: "[Bullet text 1]" },
+          { lead: "[Key term 2]", text: "[Bullet text 2]" },
+          { lead: "[Key term 3]", text: "[Bullet text 3]" },
+        ],
+      },
+      {
+        id: "avionics",
+        number: "03",
+        name: "Avionics",
+        tagline: "[Avionics tagline]",
+        figLabel: "FIG. 03 / AVIONICS",
+        parts: [
+          { id: "part-1", label: "[Part 1]" },
+          { id: "part-2", label: "[Part 2]" },
+          { id: "part-3", label: "[Part 3]" },
+        ],
+        bullets: [
+          { lead: "[Key term 1]", text: "[Bullet text 1]" },
+          { lead: "[Key term 2]", text: "[Bullet text 2]" },
+          { lead: "[Key term 3]", text: "[Bullet text 3]" },
+          { lead: "[Key term 4]", text: "[Bullet text 4]" },
+        ],
+      },
+      {
+        id: "ground-station",
+        number: "04",
+        name: "Ground station",
+        tagline: "[Ground station tagline]",
+        figLabel: "FIG. 04 / GROUND STATION",
+        parts: [
+          { id: "part-1", label: "[Part 1]" },
+          { id: "part-2", label: "[Part 2]" },
+          { id: "part-3", label: "[Part 3]" },
+        ],
+        bullets: [
+          { lead: "[Key term 1]", text: "[Bullet text 1]" },
+          { lead: "[Key term 2]", text: "[Bullet text 2]" },
+          { lead: "[Key term 3]", text: "[Bullet text 3]" },
+        ],
+      },
+      {
+        id: "recovery",
+        number: "05",
+        name: "Recovery",
+        tagline: "[Recovery tagline]",
+        figLabel: "FIG. 05 / RECOVERY",
+        parts: [
+          { id: "part-1", label: "[Part 1]" },
+          { id: "part-2", label: "[Part 2]" },
+          { id: "part-3", label: "[Part 3]" },
+        ],
+        bullets: [
+          { lead: "[Key term 1]", text: "[Bullet text 1]" },
+          { lead: "[Key term 2]", text: "[Bullet text 2]" },
+          { lead: "[Key term 3]", text: "[Bullet text 3]" },
+        ],
+      },
+      {
+        id: "payload",
+        number: "06",
+        name: "Payload",
+        tagline: "[Payload tagline]",
+        figLabel: "FIG. 06 / PAYLOAD",
+        parts: [
+          { id: "part-1", label: "[Part 1]" },
+          { id: "part-2", label: "[Part 2]" },
+          { id: "part-3", label: "[Part 3]" },
+        ],
+        bullets: [
+          { lead: "[Key term 1]", text: "[Bullet text 1]" },
+          { lead: "[Key term 2]", text: "[Bullet text 2]" },
+          { lead: "[Key term 3]", text: "[Bullet text 3]" },
+        ],
+      },
+    ] satisfies readonly SubsystemItem[],
   },
   blog: {
     meta: {
