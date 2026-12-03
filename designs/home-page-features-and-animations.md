@@ -89,6 +89,9 @@ hero controls: 6 bottom progress dots (no prev/next arrows, no counter click, no
 hero targets: Explore -> #log, Scroll cue -> #mission, fixed 88px navbar overlaps hero
 mission layout: 2-col (4fr 7fr) desktop, 1-col <860px; 4/5 photo + 4/3 bottom-right inset (58% desktop, 54% mobile); Vision indented on desktop
 mission motion: Reveal stagger 120ms on heading, image stack, Mission, Vision; no parallax or image hover effect; bg-bg
+journal layout: 12-col bento grid desktop (feat 6x3, a/b 3x2, wide 6x1, c/d/e 4x2), 6-col tablet, 1-col mobile; no horizontal scroll
+journal hover: border highlight, 4px lift, Read arrow nudge, image scale 1.07 (400-550ms)
+journal categories: Launch, Avionics, Ground systems, Recovery, Payload, Team, Payload -> /blog#slug
 reveal distance: 24px   reveal duration: 500ms   stagger: 120ms
 marquee speed: ?      count-up duration: ?
 tab change duration: ?   navbar scroll threshold: 24px
@@ -99,5 +102,5 @@ All-systems toggle behavior: ?
 ```
 
 ## Done checklist (tick per section)
-- [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [ ] Journal  - [ ] Marquee  - [ ] MissionLog
-- [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [ ] Footer
+- [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [ ] Marquee  - [ ] MissionLog
+- [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [ ] Footer  - [x] Blog page

@@ -59,6 +59,9 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `SectionHeading` | `src/components/ui/SectionHeading.tsx` | `eyebrow`, `title` (`*accent*`), `subtitle`, `align` | Section titles |
 | `BlockHeading` | `src/components/ui/BlockHeading.tsx` | `children`, `as` | Large uppercase block titles (e.g. Mission, Vision) |
 | `Card` | `src/components/ui/Card.tsx` | `variant` (`default`/`interactive`) | Content cards |
+| `PostCard` | `src/components/ui/PostCard.tsx` | `post`, `layout` (`featured`/`wide`/`default`), `href` | Journal and blog post cards |
+| `PageHeader` | `src/components/ui/PageHeader.tsx` | `eyebrow`, `title`, `subtitle`, `backHref`, `backLabel` | Inner page headers |
+| `PostBody` | `src/components/ui/PostBody.tsx` | `blocks` (`PostBlock[]`) | Structured blog article body |
 | `Badge` | `src/components/ui/Badge.tsx` | `tone` | Status and category tags |
 | `Stat` | `src/components/ui/Stat.tsx` | `value`, `unit`, `label`, `countUp` | Key numbers and metrics |
 | `NumberedItem` | `src/components/ui/NumberedItem.tsx` | `number`, `title`, `body` | Numbered list/grid blocks |

@@ -74,4 +74,22 @@ export const homeContent = {
       },
     ],
   },
+  journal: {
+    eyebrow: "Journal",
+    title: "Notes from the *build*",
+    allPostsLabel: "All posts",
+    allPostsHref: "/blog",
+  },
+  blog: {
+    meta: {
+      title: "Journal | Team Agnipaksha",
+      description: "Short write-ups on the systems we design, test, and fly.",
+    },
+    eyebrow: "[Team Name] / Journal",
+    title: "Notes from the *build*",
+    subtitle: "[Journal page subtitle]",
+    backHref: "/",
+    backLabel: "Back to home",
+    backToTopLabel: "Back to top",
+  },
 } as const;
