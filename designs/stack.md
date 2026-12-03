@@ -8,7 +8,7 @@
 | Language | TypeScript (strict) | Everywhere. No plain .js files. |
 | Framework | Next.js 14+ (App Router) + React | Server Components by default. `"use client"` only when needed (state, effects, animation). |
 | Styling | Tailwind CSS | Colors/fonts/spacing come ONLY from `theme.md` tokens. |
-| Animation | Framer Motion | Scroll reveals, tab switches, hero slider. GSAP only if Framer cannot do it (ask first). |
+| Animation | Framer Motion + GSAP (`gsap`, `@gsap/react`) | Scroll reveals, tab switches, hero slider, and GSAP 3D card flip / ScrollTrigger (approved). |
 | Icons | lucide-react | Arrows, menu, close. |
 | Fonts | `next/font` | Self-hosted. No Google Fonts `<link>`. |
 | Images | `next/image` | Placeholders now, real photos later. |

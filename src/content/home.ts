@@ -94,7 +94,7 @@ export const homeContent = {
         ],
       },
       { label: "Sponsors", href: "/sponsors" },
-      { label: "Members", href: "#members" },
+      { label: "Members", href: "/members" },
       { label: "Contact Us", href: "/contact" },
     ] satisfies readonly NavItem[],
   },
@@ -203,7 +203,7 @@ export const homeContent = {
   },
   engineShowcase: {
     eyebrow: "Propulsion",
-    title: "Inside our *liquid engine*",
+    title: "Inside *HyPE* our first Hybrid engine",
     subtitle: "[Engine subtitle]",
     // Place real static-fire .webm / .mp4 / poster files inside public/videos/ and set their paths below
     video: {

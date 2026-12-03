@@ -60,6 +60,7 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `BlockHeading` | `src/components/ui/BlockHeading.tsx` | `children`, `as` | Large uppercase block titles (e.g. Mission, Vision) |
 | `Card` | `src/components/ui/Card.tsx` | `variant` (`default`/`interactive`) | Content cards |
 | `PostCard` | `src/components/ui/PostCard.tsx` | `post`, `layout` (`featured`/`wide`/`default`), `href` | Journal and blog post cards |
+| `MemberCard` | `src/components/ui/MemberCard.tsx` | `member`, `variant` (`featured`/`head`/`default`) | Team member portrait and bio cards |
 | `PageHeader` | `src/components/ui/PageHeader.tsx` | `eyebrow`, `title`, `subtitle`, `backHref`, `backLabel` | Inner page headers |
 | `PostBody` | `src/components/ui/PostBody.tsx` | `blocks` (`PostBlock[]`) | Structured blog article body |
 | `Input` | `src/components/ui/Input.tsx` | `id`, `label`, `type`, `placeholder`, `required`, `error` | Underline text/email form fields |
