@@ -9,6 +9,12 @@ export interface NavItem {
   children?: readonly NavSubItem[];
 }
 
+// Single achievement entry rendered inside the horizontal marquee strip
+export interface MarqueeItem {
+  highlight: string;
+  caption: string;
+}
+
 export const homeContent = {
   meta: {
     title: "Team Agnipaksha",
@@ -80,6 +86,13 @@ export const homeContent = {
     allPostsLabel: "All posts",
     allPostsHref: "/blog",
   },
+  marquee: [
+    { highlight: "[Rank 1]", caption: "[Event · Rocket 1]" },
+    { highlight: "[Rank 2]", caption: "[Event · Rocket 2]" },
+    { highlight: "[Rank 3]", caption: "[Event · Rocket 3]" },
+    { highlight: "[Rank 4]", caption: "[Event · Rocket 4]" },
+    { highlight: "[Rank 5]", caption: "[Event · Rocket 5]" },
+  ] satisfies readonly MarqueeItem[],
   blog: {
     meta: {
       title: "Journal | Team Agnipaksha",

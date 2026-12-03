@@ -41,7 +41,7 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `--dur-base` | 500ms |
 | `--dur-slow` | 1100ms |
 | `--hero-interval` | 7000ms |
-| `--marquee-speed` | 40s per loop |
+| `--marquee-speed` | 70s per loop |
 | Reveal | fade + translateY 24px → 0, once, viewport amount 0.2 |
 
 ## UNIVERSAL COMPONENT SYSTEM (NO HARDCODING, EVER)

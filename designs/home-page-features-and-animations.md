@@ -93,7 +93,9 @@ journal layout: 12-col bento grid desktop (feat 6x3, a/b 3x2, wide 6x1, c/d/e 4x
 journal hover: border highlight, 4px lift, Read arrow nudge, image scale 1.07 (400-550ms)
 journal categories: Launch, Avionics, Ground systems, Recovery, Payload, Team, Payload -> /blog#slug
 reveal distance: 24px   reveal duration: 500ms   stagger: 120ms
-marquee speed: ?      count-up duration: ?
+marquee speed: 70s      marquee motion: translateX(0 -> -50%) linear infinite, pause on hover, edge fade: none
+marquee strip: full-bleed bg-bg, 1px top/bottom border, py-4, 3px dot separator, same across 1280/768/375
+count-up duration: ?
 tab change duration: ?   navbar scroll threshold: 24px
 navbar dropdown: 200ms   navbar underline: 250ms   navbar drawer: 350ms
 FAQ type (static/accordion): ?
@@ -102,5 +104,5 @@ All-systems toggle behavior: ?
 ```
 
 ## Done checklist (tick per section)
-- [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [ ] Marquee  - [ ] MissionLog
+- [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [x] Marquee  - [ ] MissionLog
 - [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [ ] Footer  - [x] Blog page
