@@ -38,9 +38,22 @@ export const homeContent = {
       { label: "Contact Us", href: "#contact" },
     ] satisfies readonly NavItem[],
   },
-  setupPreview: {
-    eyebrow: "STEP 01 / FOUNDATION",
-    heading: "Team Agnipaksha",
-    placeholderLabel: "HERO IMAGE 1",
+  hero: {
+    heroLabel: "[Team Name]",
+    heroHeadline: "[Hero Headline]",
+    heroSubline: "[Hero Subline]",
+    ctaLabel: "Explore",
+    ctaHref: "#log",
+    scrollLabel: "Scroll",
+    scrollHref: "#mission",
+    scrollAriaLabel: "Scroll to mission and vision",
+    heroSlides: [
+      { label: "Hero Image 1" },
+      { label: "Hero Image 2" },
+      { label: "Hero Image 3" },
+      { label: "Hero Image 4" },
+      { label: "Hero Image 5" },
+      { label: "Hero Image 6" },
+    ],
   },
 } as const;

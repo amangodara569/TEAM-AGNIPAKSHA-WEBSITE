@@ -40,17 +40,36 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `--dur-fast` | 200ms |
 | `--dur-base` | 500ms |
 | `--dur-slow` | 1100ms |
-| `--hero-interval` | 5000ms |
+| `--hero-interval` | 7000ms |
 | `--marquee-speed` | 40s per loop |
 | Reveal | fade + translateY 24px → 0, once, viewport amount 0.2 |
 
-## Universal component rules
-- Buttons: pill (`999px`) for secondary/nav and rectangle (`0px`) for primary CTA, text + arrow `→`, hover moves arrow 6px right and flips fill/text.
-- Cards: `--surface` bg, 1px `--border`, `--radius-md`, hover lifts border to `--accent`.
-- Image placeholder: `--placeholder` bg, centered mono label (e.g. "HERO IMAGE 1"), keeps the real image's aspect ratio.
-- Links in nav: muted → text on hover, active page = `--accent`.
-- Focus state: 2px `--accent` outline (accessibility).
-- Respect `prefers-reduced-motion`: disable slideshow zoom, marquee, reveals.
+## UNIVERSAL COMPONENT SYSTEM (NO HARDCODING, EVER)
+- **Golden rule:** every visual element on every page is built from ONE shared component in `src/components/ui/`. A design change is made in one place (tokens or the shared component) and updates the whole site.
+- **Forbidden in page/section files:** hex colors, `px` sizes, one-off Tailwind color classes (e.g. `bg-orange-500`), inline `style={{}}` for design, custom per-section button/link/card/badge markup, magic numbers for duration/easing.
+- **Allowed:** shared components + token-based classes only (`bg-surface`, `text-muted`, `rounded-md`, `duration-base`).
+
+| Component | File | Variants / Props | Used for |
+|---|---|---|---|
+| `Button` | `src/components/ui/Button.tsx` | `variant` (`primary`/`secondary`/`ghost`/`link`/`icon`), `size` (`sm`/`md`/`lg`), `href` or `onClick`, `arrow` | All buttons and CTA links |
+| `NavLink` | `src/components/ui/NavLink.tsx` | `active`, `href` | Navbar, mobile menu, dropdown, footer |
+| `IconLink` | `src/components/ui/IconLink.tsx` | `icon`, `label`, `href` | Social and icon+text links |
+| `Container` | `src/components/ui/Container.tsx` | `size` | Centered max-width page wrapper |
+| `Section` | `src/components/ui/Section.tsx` | `id`, `tone`, `fullBleed` | Page section spacing and background |
+| `SectionHeading` | `src/components/ui/SectionHeading.tsx` | `eyebrow`, `title` (`*accent*`), `subtitle`, `align` | Section titles |
+| `Card` | `src/components/ui/Card.tsx` | `variant` (`default`/`interactive`) | Content cards |
+| `Badge` | `src/components/ui/Badge.tsx` | `tone` | Status and category tags |
+| `Stat` | `src/components/ui/Stat.tsx` | `value`, `unit`, `label`, `countUp` | Key numbers and metrics |
+| `NumberedItem` | `src/components/ui/NumberedItem.tsx` | `number`, `title`, `body` | Numbered list/grid blocks |
+| `Tabs` | `src/components/ui/Tabs.tsx` | `items`, `activeId`, `onChange` | Tabbed panels |
+| `Accordion` | `src/components/ui/Accordion.tsx` | `items` | FAQ / expandable items |
+| `ImagePlaceholder` | `src/components/ui/ImagePlaceholder.tsx` | `label`, `aspectRatio`, `src`, `alt`, `priority` | Images and placeholders |
+| `Reveal` | `src/components/ui/Reveal.tsx` | `delay`, `stagger` | Scroll/entrance reveal |
+| `Marquee` | `src/components/ui/Marquee.tsx` | `items`, `speed` | Continuous horizontal strip |
+| `Slideshow` | `src/components/ui/Slideshow.tsx` | `items`, `interval`, `showArrows`, `showCounter`, `showDots` | Hero/media slideshows |
+
+- **Style rules defined ONCE inside each shared component:** one button shape (`primary` rectangle / `secondary` pill), arrow nudge `4px` on hover, `--accent` hover, `2px` `--accent` focus ring; `NavLink` is muted -> text on hover -> `--accent` when active (same component in navbar, mobile menu, dropdown, and footer); `Card` uses `--surface` bg + `1px` `--border` + radius token; `prefers-reduced-motion` handled inside `Reveal`/`Marquee`/`Slideshow` only.
+- **How to add something new:** reuse a component or add a `VARIANT`; only if nothing fits, create a new shared `ui/` component and add it to the table above.
 
 ## Tailwind mapping
 Extend `tailwind.config.ts` so classes like `bg-bg`, `text-muted`, `text-accent`, `font-display`, `rounded-md` read from the CSS variables above. Define variables in `src/styles/globals.css` under `:root`.

@@ -20,7 +20,10 @@
 - Mobile menu: right slide-in drawer (`350ms ease`) + backdrop overlay (`300ms`), body scroll locked, closes on `Escape`, overlay click, or link click.
 
 ## 1. Hero
-- **Slideshow:** 6 images, autoplay every ~5s (VERIFY), crossfade (~1s). Pause when tab hidden.
+- **Slideshow (`ui/Slideshow`):** 6 images, autoplay every ~7s (verified on live site), crossfade (~0.9s–1.3s). Pause when tab hidden.
+- **Manual switching:** prev/next arrows (and dots/counter if the live site has them; live site has 6 bottom progress dots), touch swipe on mobile, left/right arrow keys. (VERIFY controls)
+- **Autoplay behavior:** pauses on hover and when the tab is hidden. After a manual switch, the autoplay timer restarts so the slide is not skipped instantly. (VERIFY)
+- **Preload:** next slide image is preloaded before the switch; first image `priority`, others lazy.
 - **Slow zoom:** active image scales 1 → ~1.08 over its display time (Ken Burns, VERIFY).
 - **Counter:** `01 / 06` updates in sync; number change has small slide/fade (VERIFY).
 - **Text intro:** label, H1, subline, button reveal in sequence on page load (stagger ~120ms, fade up). H1 may reveal per line/word (VERIFY).
@@ -80,8 +83,11 @@
 
 ## Verified values (REA fills this; agent reads before coding)
 ```
-hero interval: ?      hero fade: ?      zoom scale: ?
-reveal distance: ?    reveal duration: ?   stagger: ?
+hero interval: 7000ms   hero fade: 900ms-1300ms ease   zoom scale: 1.05 -> 1.0 (7000ms ease-out)
+hero overlay: 3-way dark gradient (top/bottom/left rgba(5,5,6,0.6..0.88))
+hero controls: 6 bottom progress dots (no prev/next arrows, no counter click, no swipe/keyboard on live site; timer restarts on dot click; no hover pause on live site)
+hero targets: Explore -> #log, Scroll cue -> #mission, fixed 88px navbar overlaps hero
+reveal distance: 24px   reveal duration: 500ms   stagger: 120ms
 marquee speed: ?      count-up duration: ?
 tab change duration: ?   navbar scroll threshold: 24px
 navbar dropdown: 200ms   navbar underline: 250ms   navbar drawer: 350ms
@@ -91,5 +97,5 @@ All-systems toggle behavior: ?
 ```
 
 ## Done checklist (tick per section)
-- [x] Navbar  - [ ] Hero  - [ ] Mission&Vision  - [ ] Journal  - [ ] Marquee  - [ ] MissionLog
+- [x] Navbar  - [x] Hero  - [ ] Mission&Vision  - [ ] Journal  - [ ] Marquee  - [ ] MissionLog
 - [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [ ] Footer

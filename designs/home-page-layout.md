@@ -1,5 +1,7 @@
 # home-page-layout.md — Home Page Structure
 
+Every button, link, card, badge, heading and stat = a shared `ui/` component from `theme.md`. No section-specific styling.
+
 > Reference: https://stesrocketry.in/ (REA reads it; we only copy STRUCTURE).
 > Rule: no real brand text/photos. Use placeholders. Notation: `[Team Logo]`, `[Team Name]`, `[Rocket 1]`, `[Image: description]`, `[Stat Value]`.
 > Text lives in `src/content/home.ts`. One component per section in `src/components/home/`.
@@ -37,6 +39,7 @@
 - Big H1: `[Hero Headline]` (2–4 words).
 - Sub line: `[Hero Subline]`.
 - Button: `Explore →` (scrolls to `#log`).
+- Manual controls: previous/next arrows, clickable counter or dots, swipe on mobile, keyboard arrows (VERIFY exact controls on live site: 6 bottom progress dots; no prev/next arrows, counter click, swipe, or keyboard on live site).
 - Bottom: `Scroll` indicator (scrolls to `#mission`).
 
 ## 2. Mission & Vision (`#mission`)

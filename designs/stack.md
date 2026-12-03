@@ -41,7 +41,7 @@ src/
   app/                 # routes (page.tsx, layout.tsx)
     page.tsx           # Home
   components/
-    ui/                # tiny reusable parts (Button, Section, ImagePlaceholder, Reveal)
+    ui/                # ALL shared design components (see theme.md)
     layout/            # Navbar, Footer
     home/              # one file per home section (Hero.tsx, MissionVision.tsx ...)
   content/
@@ -53,6 +53,7 @@ docs/                  # these md files
 ```
 
 ## Rules
+- Sections only compose components from `components/ui/`. No per-section styling.
 - One section = one component file, max ~150 lines.
 - All text/data in `src/content/home.ts`, never hardcoded inside JSX.
 - Mobile first. Test 375px, 768px, 1280px.
