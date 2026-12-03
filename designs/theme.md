@@ -57,6 +57,7 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `Container` | `src/components/ui/Container.tsx` | `size` | Centered max-width page wrapper |
 | `Section` | `src/components/ui/Section.tsx` | `id`, `tone`, `fullBleed` | Page section spacing and background |
 | `SectionHeading` | `src/components/ui/SectionHeading.tsx` | `eyebrow`, `title` (`*accent*`), `subtitle`, `align` | Section titles |
+| `BlockHeading` | `src/components/ui/BlockHeading.tsx` | `children`, `as` | Large uppercase block titles (e.g. Mission, Vision) |
 | `Card` | `src/components/ui/Card.tsx` | `variant` (`default`/`interactive`) | Content cards |
 | `Badge` | `src/components/ui/Badge.tsx` | `tone` | Status and category tags |
 | `Stat` | `src/components/ui/Stat.tsx` | `value`, `unit`, `label`, `countUp` | Key numbers and metrics |

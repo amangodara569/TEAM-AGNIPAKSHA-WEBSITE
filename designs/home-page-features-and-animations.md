@@ -87,6 +87,8 @@ hero interval: 7000ms   hero fade: 900ms-1300ms ease   zoom scale: 1.05 -> 1.0 (
 hero overlay: 3-way dark gradient (top/bottom/left rgba(5,5,6,0.6..0.88))
 hero controls: 6 bottom progress dots (no prev/next arrows, no counter click, no swipe/keyboard on live site; timer restarts on dot click; no hover pause on live site)
 hero targets: Explore -> #log, Scroll cue -> #mission, fixed 88px navbar overlaps hero
+mission layout: 2-col (4fr 7fr) desktop, 1-col <860px; 4/5 photo + 4/3 bottom-right inset (58% desktop, 54% mobile); Vision indented on desktop
+mission motion: Reveal stagger 120ms on heading, image stack, Mission, Vision; no parallax or image hover effect; bg-bg
 reveal distance: 24px   reveal duration: 500ms   stagger: 120ms
 marquee speed: ?      count-up duration: ?
 tab change duration: ?   navbar scroll threshold: 24px
@@ -97,5 +99,5 @@ All-systems toggle behavior: ?
 ```
 
 ## Done checklist (tick per section)
-- [x] Navbar  - [x] Hero  - [ ] Mission&Vision  - [ ] Journal  - [ ] Marquee  - [ ] MissionLog
+- [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [ ] Journal  - [ ] Marquee  - [ ] MissionLog
 - [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [ ] Footer

@@ -56,4 +56,22 @@ export const homeContent = {
       { label: "Hero Image 6" },
     ],
   },
+  missionVision: {
+    eyebrow: "Who we are",
+    title: "Mission & *Vision*",
+    images: [
+      { label: "[Image: team watching launch]", aspectRatio: "4 / 5" },
+      { label: "[Image: team group photo]", aspectRatio: "4 / 3" },
+    ],
+    blocks: [
+      {
+        heading: "Mission",
+        paragraphs: ["[Mission text 1]", "[Mission text 2]"],
+      },
+      {
+        heading: "Vision",
+        paragraphs: ["[Vision text 1]", "[Vision text 2]"],
+      },
+    ],
+  },
 } as const;
