@@ -15,6 +15,18 @@ export interface MarqueeItem {
   caption: string;
 }
 
+// Single competition row rendered inside the Mission Log table
+export interface MissionLogRow {
+  slug: string;
+  year: string;
+  vehicle: string;
+  competition: string;
+  rank: string;
+  note: string;
+  tier: "best" | "mid";
+  imageLabel: string;
+}
+
 export const homeContent = {
   meta: {
     title: "Team Agnipaksha",
@@ -93,6 +105,60 @@ export const homeContent = {
     { highlight: "[Rank 4]", caption: "[Event · Rocket 4]" },
     { highlight: "[Rank 5]", caption: "[Event · Rocket 5]" },
   ] satisfies readonly MarqueeItem[],
+  missionLog: {
+    eyebrow: "Since [Year]",
+    title: "Mission *Log*",
+    subtitle: "[Mission log subtitle]",
+    arenas: [
+      {
+        name: "[Competition 1 name]",
+        location: "[Location 1]",
+        description: "[Competition 1 description]",
+      },
+      {
+        name: "[Competition 2 name]",
+        location: "[Location 2]",
+        description: "[Competition 2 description]",
+      },
+    ],
+    columns: ["Year", "Vehicle", "Competition", "Result"],
+    rows: [
+      {
+        slug: "rocket-1",
+        year: "[Year 1]",
+        vehicle: "[Rocket 1]",
+        competition: "[Competition 1 · teams count]",
+        rank: "[Rank 1]",
+        note: "[World/Asia note]",
+        tier: "best",
+        imageLabel: "[Image: rocket 1]",
+      },
+      {
+        slug: "rocket-2",
+        year: "[Year 2]",
+        vehicle: "[Rocket 2]",
+        competition: "[Competition 2 · teams count]",
+        rank: "[Rank 2]",
+        note: "[World/Asia note]",
+        tier: "mid",
+        imageLabel: "[Image: rocket 2]",
+      },
+      {
+        slug: "rocket-3",
+        year: "[Year 3]",
+        vehicle: "[Rocket 3]",
+        competition: "[Competition 3 · teams count]",
+        rank: "[Rank 3]",
+        note: "[World/Asia note]",
+        tier: "best",
+        imageLabel: "[Image: rocket 3]",
+      },
+    ] satisfies readonly MissionLogRow[],
+    legend: [
+      { tier: "best" as const, label: "Best results: top 5 or national first" },
+      { tier: "mid" as const, label: "Mid-table: top 10 or regional best" },
+    ],
+  },
   blog: {
     meta: {
       title: "Journal | Team Agnipaksha",
@@ -139,6 +205,7 @@ export const homeContent = {
       },
     ],
     copyright: "© [Year] [Team Name]",
+    wordmark: "AGNIPAKSHA",
     backToTopLabel: "Back to top",
   },
 } as const;

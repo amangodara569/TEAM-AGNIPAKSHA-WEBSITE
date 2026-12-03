@@ -1,6 +1,7 @@
 import { Hero } from "@/components/home/Hero";
 import { Journal } from "@/components/home/Journal";
 import { Marquee } from "@/components/home/Marquee";
+import { MissionLog } from "@/components/home/MissionLog";
 import { MissionVision } from "@/components/home/MissionVision";
 
 // Home page entry composing section components in order
@@ -11,6 +12,7 @@ export default function HomePage() {
       <MissionVision />
       <Journal />
       <Marquee />
+      <MissionLog />
     </main>
   );
 }

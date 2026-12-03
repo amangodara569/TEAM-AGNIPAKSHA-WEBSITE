@@ -163,3 +163,7 @@
 .contact-overlay {
   background: linear-gradient(to top, rgba(6, 6, 6, 0.9), rgba(6, 6, 6, 0) 60%);
 }
+
+.ft-wordmark {
+  font-size: clamp(2rem, 6.3vw, 7rem);
+}

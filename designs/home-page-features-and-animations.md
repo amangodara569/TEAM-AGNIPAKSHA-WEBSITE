@@ -97,6 +97,9 @@ marquee speed: 70s      marquee motion: translateX(0 -> -50%) linear infinite, p
 marquee strip: full-bleed bg-bg, 1px top/bottom border, py-4, 3px dot separator, same across 1280/768/375
 footer layout: bg-bg, 1px top border, 4-col desktop (4.4fr + 2.2fr x 3), 2-col tablet, 1-col mobile; bottom bar with copyright + Back to top
 footer motion: Reveal on grid; link hover muted -> text + slight nudge; Back to top smooth-scrolls to #top
+footer wordmark: full-width above copyright bar, font-display, 6.3vw, gradient text/20 -> transparent, no motion
+missionlog layout: 2-col info cards (1-col mobile); 5-col table desktop (Year, Vehicle, Competition, Result, Thumbnail+Arrow), stacked mobile (<768px)
+missionlog hover: accent bottom rule, name+arrow nudge (500-700ms), thumbnail reveals on hover; 2-dot legend; Reveal stagger 120ms
 count-up duration: ?
 tab change duration: ?   navbar scroll threshold: 24px
 navbar dropdown: 200ms   navbar underline: 250ms   navbar drawer: 350ms
@@ -106,5 +109,5 @@ All-systems toggle behavior: ?
 ```
 
 ## Done checklist (tick per section)
-- [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [x] Marquee  - [ ] MissionLog
+- [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [x] Marquee  - [x] MissionLog
 - [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [x] Footer  - [x] Blog page

@@ -23,6 +23,7 @@ export function Footer() {
     followHeading,
     followLinks,
     copyright,
+    wordmark,
     backToTopLabel,
   } = homeContent.footer;
 
@@ -35,8 +36,8 @@ export function Footer() {
     <footer className="border-t border-border bg-bg">
       <Container>
         <Reveal>
-          <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-4 lg:col-span-5">
+          <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-4 lg:col-span-4">
               <p className="font-display text-xs uppercase tracking-widest text-text">
                 {brandLabel}
               </p>
@@ -47,7 +48,7 @@ export function Footer() {
 
             <nav
               aria-label={exploreAriaLabel}
-              className="flex flex-col items-start gap-3 lg:col-span-3"
+              className="flex flex-col items-start gap-3 lg:col-span-2"
             >
               <h2 className="mb-1 font-display text-xs uppercase tracking-widest text-text">
                 {exploreHeading}
@@ -59,11 +60,15 @@ export function Footer() {
               ))}
             </nav>
 
-            <div className="flex flex-col items-start gap-3 lg:col-span-2">
+            <div className="flex min-w-0 flex-col items-start gap-3 lg:col-span-4">
               <h2 className="mb-1 font-display text-xs uppercase tracking-widest text-text">
                 {contactHeading}
               </h2>
-              <IconLink href={`mailto:${email}`} label={email} />
+              <IconLink
+                href={`mailto:${email}`}
+                label={email}
+                className="break-all"
+              />
               <NavLink href={contactFormHref}>{contactFormLabel}</NavLink>
             </div>
 
@@ -81,6 +86,13 @@ export function Footer() {
             </div>
           </div>
         </Reveal>
+
+        <div
+          aria-hidden="true"
+          className="ft-wordmark select-none overflow-hidden pb-2 text-center font-display leading-none tracking-wide whitespace-nowrap text-transparent bg-gradient-to-b from-text/20 to-transparent bg-clip-text"
+        >
+          {wordmark}
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 text-xs text-muted">
           <span className="font-mono uppercase tracking-widest">
