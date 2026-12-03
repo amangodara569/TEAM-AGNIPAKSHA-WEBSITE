@@ -16,6 +16,7 @@ interface ButtonProps {
   ariaLabel?: string;
   className?: string;
   type?: "button" | "submit" | "reset";
+  disabled?: boolean;
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
@@ -46,9 +47,10 @@ export function Button({
   ariaLabel,
   className,
   type = "button",
+  disabled = false,
 }: ButtonProps) {
   const classes = cn(
-    "group inline-flex items-center gap-3 font-display tracking-widest uppercase whitespace-nowrap transition-colors duration-200",
+    "group inline-flex items-center gap-3 font-display tracking-widest uppercase whitespace-nowrap transition-colors duration-200 disabled:opacity-50",
     VARIANT_CLASSES[variant],
     variant !== "icon" && variant !== "link" && SIZE_CLASSES[size],
     className
@@ -78,6 +80,7 @@ export function Button({
     <button
       type={type}
       onClick={onClick}
+      disabled={disabled}
       aria-label={ariaLabel}
       className={classes}
     >

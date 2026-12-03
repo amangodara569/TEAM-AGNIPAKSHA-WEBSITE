@@ -62,6 +62,8 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `PostCard` | `src/components/ui/PostCard.tsx` | `post`, `layout` (`featured`/`wide`/`default`), `href` | Journal and blog post cards |
 | `PageHeader` | `src/components/ui/PageHeader.tsx` | `eyebrow`, `title`, `subtitle`, `backHref`, `backLabel` | Inner page headers |
 | `PostBody` | `src/components/ui/PostBody.tsx` | `blocks` (`PostBlock[]`) | Structured blog article body |
+| `Input` | `src/components/ui/Input.tsx` | `id`, `label`, `type`, `placeholder`, `required`, `error` | Underline text/email form fields |
+| `Textarea` | `src/components/ui/Textarea.tsx` | `id`, `label`, `placeholder`, `required`, `error` | Underline multi-line message fields |
 | `Badge` | `src/components/ui/Badge.tsx` | `tone` | Status and category tags |
 | `Stat` | `src/components/ui/Stat.tsx` | `value`, `unit`, `label`, `countUp` | Key numbers and metrics |
 | `NumberedItem` | `src/components/ui/NumberedItem.tsx` | `number`, `title`, `body` | Numbered list/grid blocks |

@@ -95,6 +95,8 @@ journal categories: Launch, Avionics, Ground systems, Recovery, Payload, Team, P
 reveal distance: 24px   reveal duration: 500ms   stagger: 120ms
 marquee speed: 70s      marquee motion: translateX(0 -> -50%) linear infinite, pause on hover, edge fade: none
 marquee strip: full-bleed bg-bg, 1px top/bottom border, py-4, 3px dot separator, same across 1280/768/375
+footer layout: bg-bg, 1px top border, 4-col desktop (4.4fr + 2.2fr x 3), 2-col tablet, 1-col mobile; bottom bar with copyright + Back to top
+footer motion: Reveal on grid; link hover muted -> text + slight nudge; Back to top smooth-scrolls to #top
 count-up duration: ?
 tab change duration: ?   navbar scroll threshold: 24px
 navbar dropdown: 200ms   navbar underline: 250ms   navbar drawer: 350ms
@@ -105,4 +107,4 @@ All-systems toggle behavior: ?
 
 ## Done checklist (tick per section)
 - [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [x] Marquee  - [ ] MissionLog
-- [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [ ] Footer  - [x] Blog page
+- [ ] Engine  - [ ] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [x] Footer  - [x] Blog page
