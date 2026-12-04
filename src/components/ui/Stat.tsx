@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { cn } from "@/lib/utils";
 
 interface StatProps {
@@ -24,7 +24,7 @@ export function Stat({
   decimals = 0,
   className,
 }: StatProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldReduceMotion: prefersReducedMotion } = usePreferences();
   const rootRef = useRef<HTMLDivElement>(null);
   const targetNumber = Number.parseFloat(value);
   const canAnimate =

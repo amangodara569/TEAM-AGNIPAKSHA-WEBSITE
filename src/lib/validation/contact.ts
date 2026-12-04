@@ -23,6 +23,8 @@ export const contactSchema = z
       .pipe(z.string().min(1).max(4000)),
     // Honeypot must remain empty; bots filling it are rejected.
     company: z.string().max(0).optional(),
+    // Optional Cloudflare Turnstile token verified when TURNSTILE_SECRET_KEY is configured.
+    turnstileToken: z.string().max(2048).optional(),
   })
   .strict();
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import type { MarqueeItem } from "@/content/home";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +37,7 @@ function MarqueeGroup({
 
 // Reusable horizontal marquee that pauses on hover and stops under reduced motion
 export function Marquee({ items, className }: MarqueeProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldReduceMotion: prefersReducedMotion } = usePreferences();
 
   if (items.length === 0) return null;
 

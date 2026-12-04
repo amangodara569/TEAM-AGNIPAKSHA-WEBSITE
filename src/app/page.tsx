@@ -10,6 +10,7 @@ import { Outreach } from "@/components/home/Outreach";
 import { SponsorPitch } from "@/components/home/SponsorPitch";
 import { Subsystems } from "@/components/home/Subsystems";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { RouteTracker } from "@/components/tracking/RouteTracker";
 import { homeContent } from "@/content/home";
 
 // Home page entry composing all section components in exact layout order
@@ -30,6 +31,7 @@ export default function HomePage() {
   return (
     <main>
       <JsonLd data={faqSchema} />
+      <RouteTracker route="/" />
       <Hero />
       <MissionVision />
       <Journal />

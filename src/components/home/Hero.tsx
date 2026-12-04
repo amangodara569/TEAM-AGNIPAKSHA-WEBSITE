@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { ResumeChip } from "@/components/ui/ResumeChip";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -73,9 +74,12 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.36}>
-            <Button variant="primary" size="lg" href={ctaHref} arrow>
-              {ctaLabel}
-            </Button>
+            <div className="flex flex-wrap items-center gap-4">
+              <Button variant="primary" size="lg" href={ctaHref} arrow>
+                {ctaLabel}
+              </Button>
+              <ResumeChip />
+            </div>
           </Reveal>
         </div>
       </Container>

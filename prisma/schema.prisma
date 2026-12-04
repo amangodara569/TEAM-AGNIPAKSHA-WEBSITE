@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Daily aggregate section-visit counts with zero PII or visitor identifiers.
+model SectionStat {
+  id           String   @id @default(cuid())
+  day          DateTime @db.Date
+  route        String
+  section      String
+  views        Int      @default(0)
+  totalDwellMs Int      @default(0)
+
+  @@unique([day, route, section])
+  @@index([day])
+}

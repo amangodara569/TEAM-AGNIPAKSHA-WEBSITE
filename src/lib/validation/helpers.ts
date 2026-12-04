@@ -4,9 +4,12 @@ export type ParseResult<T> =
   | { ok: true; data: T }
   | { ok: false; error: string; status: 400 | 413 };
 
-// Strip null bytes and trim outer whitespace from user-supplied strings.
+// Strip null/control chars, normalize to NFC, and trim outer whitespace.
 export function cleanString(value: string): string {
-  return value.replace(/\0/g, "").trim();
+  return value
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
+    .normalize("NFC")
+    .trim();
 }
 
 // Allow only relative same-origin paths (rejects protocol-relative //, backslashes, and schemes).
@@ -60,6 +63,11 @@ export async function parseBody<T>(
   schema: ZodType<T>,
   maxBytes = 16_384
 ): Promise<ParseResult<T>> {
+  const contentType = request.headers.get("content-type")?.toLowerCase() ?? "";
+  if (contentType && !contentType.includes("application/json")) {
+    return { ok: false, error: "Unsupported content type.", status: 400 };
+  }
+
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
   if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
     return { ok: false, error: "Request payload too large.", status: 413 };

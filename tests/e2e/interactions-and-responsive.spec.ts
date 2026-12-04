@@ -16,9 +16,11 @@ test.describe("Home and Blog interactions", () => {
   });
 
   test("subsystems tabs and FAQ accordion toggle interactively", async ({ page }) => {
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/", { waitUntil: "load" });
 
-    await page.getByRole("button", { name: /Propulsion/i }).first().click();
+    const propulsionBtn = page.getByRole("button", { name: /Propulsion/i }).first();
+    await propulsionBtn.scrollIntoViewIfNeeded();
+    await propulsionBtn.click();
     await expect(page.getByRole("tabpanel")).toBeVisible();
 
     const firstFaq = page.getByRole("button", { name: "What is the team?" });
@@ -44,8 +46,10 @@ test.describe("Contact form E2E", () => {
       });
     });
 
-    await page.goto("/contact", { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: "Send message" }).click();
+    await page.goto("/contact", { waitUntil: "load" });
+    const submitBtn = page.getByRole("button", { name: "Send message" });
+    await submitBtn.scrollIntoViewIfNeeded();
+    await submitBtn.click();
 
     await expect(page.getByText("Please enter your full name.")).toBeVisible();
     await expect(page.getByText("Please enter a valid email address.")).toBeVisible();

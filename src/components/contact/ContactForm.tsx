@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { contactContent } from "@/content/contact";
+import { contactSchema } from "@/lib/validation/contact";
 
 type SubmitStatus = "idle" | "loading" | "success" | "error";
 
@@ -26,14 +27,22 @@ export function ContactForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<SubmitStatus>("idle");
 
-  // Validate fields before sending the POST request
+  // Validate fields using the shared Zod contactSchema before sending the POST request
   const validate = (): FieldErrors => {
+    const parsed = contactSchema.safeParse({
+      name,
+      email,
+      message,
+    });
+    if (parsed.success) return {};
+
     const nextErrors: FieldErrors = {};
-    if (!name.trim()) nextErrors.name = form.validation.nameRequired;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = form.validation.emailInvalid;
+    for (const issue of parsed.error.issues) {
+      const field = issue.path[0];
+      if (field === "name") nextErrors.name = form.validation.nameRequired;
+      if (field === "email") nextErrors.email = form.validation.emailInvalid;
+      if (field === "message") nextErrors.message = form.validation.messageRequired;
     }
-    if (!message.trim()) nextErrors.message = form.validation.messageRequired;
     return nextErrors;
   };
 

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { MOTION_EASE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +21,7 @@ interface AccordionProps {
 
 // Accessible Q&A accordion allowing one expanded item at a time
 export function Accordion({ items, className }: AccordionProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldReduceMotion: prefersReducedMotion } = usePreferences();
 
   // Store the currently expanded item id (null when all items are collapsed)
   const [openId, setOpenId] = useState<string | null>(null);

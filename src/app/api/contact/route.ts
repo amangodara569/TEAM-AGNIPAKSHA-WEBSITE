@@ -4,7 +4,51 @@ import { checkRateLimit } from "@/lib/security/rate-limit";
 import { contactSchema } from "@/lib/validation/contact";
 import { parseBody } from "@/lib/validation/helpers";
 
-// Validate contact submissions with Zod, byte cap, honeypot, and rate limiting.
+// Verify Cloudflare Turnstile token when TURNSTILE_SECRET_KEY is configured.
+async function verifyTurnstileToken(token: string | undefined): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (!token) return false;
+
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ secret, response: token }),
+  });
+  if (!res.ok) return false;
+  const data = (await res.json()) as { success?: boolean };
+  return Boolean(data.success);
+}
+
+// Send contact email via Resend REST API when keys are configured; no-op locally otherwise.
+async function sendContactEmail(payload: {
+  name: string;
+  email: string;
+  message: string;
+}): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.CONTACT_FROM_EMAIL;
+  const to = process.env.CONTACT_TO_EMAIL;
+  if (!apiKey || !from || !to) return true;
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from,
+      to,
+      reply_to: payload.email,
+      subject: `Contact form: ${payload.name}`,
+      text: `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`,
+    }),
+  });
+  return res.ok;
+}
+
+// Validate contact submissions with Zod, byte cap, honeypot, Turnstile, rate limit, and Resend.
 export const POST = withSafeHandler(async (request: Request) => {
   const clientIp =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
@@ -12,7 +56,7 @@ export const POST = withSafeHandler(async (request: Request) => {
   if (!rate.success) {
     return NextResponse.json(
       { ok: false, error: "Too many requests. Please try again later." },
-      { status: 429 }
+      { status: 429, headers: { "Retry-After": "60" } }
     );
   }
 
@@ -21,6 +65,22 @@ export const POST = withSafeHandler(async (request: Request) => {
     return NextResponse.json(
       { ok: false, error: parsed.error },
       { status: parsed.status }
+    );
+  }
+
+  const turnstileOk = await verifyTurnstileToken(parsed.data.turnstileToken);
+  if (!turnstileOk) {
+    return NextResponse.json(
+      { ok: false, error: "Bot verification failed." },
+      { status: 400 }
+    );
+  }
+
+  const delivered = await sendContactEmail(parsed.data);
+  if (!delivered) {
+    return NextResponse.json(
+      { ok: false, error: "Could not deliver message. Please try again." },
+      { status: 502 }
     );
   }
 

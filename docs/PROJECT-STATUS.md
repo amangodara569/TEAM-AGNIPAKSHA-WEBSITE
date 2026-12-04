@@ -30,7 +30,7 @@
 | Sitemap | Done | `src/app/sitemap.ts` | Lists all routes and blog posts |
 | Robots | Done | `src/app/robots.ts` | Allows `/` and points to `/sitemap.xml` |
 | JSON-LD | Done | `src/components/seo/JsonLd.tsx` | Organization, WebSite, FAQPage, Article schemas |
-| Favicons / manifest | Done | `src/app/manifest.ts` | Web app manifest configured |
+| Favicons / manifest | Done | `src/app/icon.tsx`, `src/app/manifest.ts` | Icon and web app manifest configured |
 | One `h1` per page | Done | `src/app/**/page.tsx` | Single `h1` on every route |
 | Alt texts | Done | `src/components/ui/ImagePlaceholder.tsx` | Explicit `alt` and `aria-label` |
 | `lang` attribute | Done | `src/app/layout.tsx` | `<html lang="en">` set |
@@ -50,7 +50,7 @@
 | Item | Status | Evidence | Note |
 |---|---|---|---|
 | Security headers | Done | `next.config.ts` | `X-Frame-Options`, `nosniff`, `Referrer-Policy` |
-| CSP | Done | `next.config.ts` | Baseline `Content-Security-Policy` configured |
+| CSP | Done | `src/proxy.ts`, `next.config.ts` | Per-request nonce CSP in `proxy.ts` |
 | HSTS | Done | `next.config.ts`, `src/proxy.ts` | `max-age=63072000; includeSubDomains` set |
 | Middleware / proxy | Done | `src/proxy.ts` | Next 16 proxy with method/Origin/probe guards |
 | Rate limiting | Done | `src/lib/security/rate-limit.ts` | Upstash Ratelimit with in-memory fallback |
@@ -92,7 +92,7 @@
 | Item | Status | Evidence | Note |
 |---|---|---|---|
 | GitHub Actions workflows | Done | `.github/workflows/ci.yml` | Runs lint, typecheck, build, tests, LHCI |
-| Dependabot | Missing | `.github/` | No `dependabot.yml` |
+| Dependabot | Done | `.github/dependabot.yml` | Weekly npm and GitHub Actions updates |
 | Pre-commit hooks | Missing | — | No Husky or lint-staged |
 | Branch protection notes | Missing | — | Not documented or configured |
 | Preview + production deploy | Missing | — | Hosting not connected |

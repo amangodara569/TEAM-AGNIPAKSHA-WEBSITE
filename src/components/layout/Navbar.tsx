@@ -109,7 +109,7 @@ export function Navbar() {
                   </button>
                   <div
                     className={cn(
-                      "absolute top-[calc(100%+10px)] -left-4 min-w-[210px] border border-border bg-[#0c0c0e]/80 py-2 backdrop-blur-[22px] backdrop-saturate-150 transition-all duration-200",
+                      "absolute top-[calc(100%+10px)] -left-4 min-w-[210px] border border-border bg-bg/85 py-2 backdrop-blur-xl backdrop-saturate-150 transition-all duration-200",
                       dropdownOpen
                         ? "visible translate-y-0 opacity-100"
                         : "invisible translate-y-1.5 opacity-0"
@@ -189,7 +189,7 @@ export function Navbar() {
         id="mobile-nav-drawer"
         aria-label={nav.mobileAriaLabel}
         className={cn(
-          "fixed inset-y-0 right-0 z-60 flex w-[min(320px,82vw)] flex-col gap-1 bg-[#08080a]/85 px-8 pt-24 pb-8 backdrop-blur-2xl backdrop-saturate-150 transition-transform duration-350 ease-out md:hidden",
+          "fixed inset-y-0 right-0 z-60 flex w-[min(320px,82vw)] flex-col gap-1 bg-bg/90 px-8 pt-24 pb-8 backdrop-blur-2xl backdrop-saturate-150 transition-transform duration-350 ease-out md:hidden",
           mobileOpen ? "translate-x-0" : "translate-x-full"
         )}
       >

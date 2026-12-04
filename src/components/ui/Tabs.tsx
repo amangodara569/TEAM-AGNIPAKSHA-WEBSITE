@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { Button } from "@/components/ui/Button";
 import { MOTION_EASE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,7 @@ export function Tabs({
   renderPreview,
   renderPanel,
 }: TabsProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldReduceMotion: prefersReducedMotion } = usePreferences();
   const activeItem = items.find((item) => item.id === activeId) ?? null;
 
   // Close the detail panel back to the 6-card overview when Escape is pressed

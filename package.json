@@ -18,6 +18,9 @@
     "test:a11y": "playwright test tests/a11y",
     "test:seo": "playwright test tests/seo",
     "test:security": "playwright test tests/security",
+    "report:sections": "node --experimental-strip-types scripts/section-report.ts",
+    "check:env": "node --experimental-strip-types scripts/check-env.ts",
+    "check:placeholders": "node --experimental-strip-types scripts/check-placeholders.ts",
     "test:all": "npm run test:unit && npm run test:components && npm run test:e2e && npm run test:a11y && npm run test:seo && npm run test:security"
   },
   "repository": {

@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import {
   MOTION_DUR_BASE,
   MOTION_EASE,
@@ -16,7 +17,7 @@ interface RevealProps {
 }
 
 export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldReduceMotion: prefersReducedMotion } = usePreferences();
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;

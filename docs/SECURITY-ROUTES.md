@@ -17,8 +17,13 @@
 | `/projects/engines` (`src/app/projects/engines/page.tsx`) | GET | Headers / ignored query | Static engines content | No | No | L |
 | `/projects/motors` (`src/app/projects/motors/page.tsx`) | GET | Headers / ignored query | Static motors content | No | No | L |
 | `/projects/payload` (`src/app/projects/payload/page.tsx`) | GET | Headers / ignored query | Static payload content | No | No | L |
-| `/sponsors` (`src/app/sponsors/page.tsx`) | GET | Headers / ignored query | Static sponsors content | No | No | L |
-| `/api/contact` (`src/app/api/contact/route.ts`) | POST | JSON body (`name`, `email`, `message`), headers (`Origin`/`Content-Length`) | Stubbed response (future email/Turnstile) | Partial (manual regex) | No | H |
+| `/sponsors` (`src/app/sponsors/page.tsx`) | GET | Headers / ignored query | Static sponsors content | No | Yes (`proxy.ts`) | L |
+| `/privacy` (`src/app/privacy/page.tsx`) | GET | Headers / ignored query | Static privacy policy | No | Yes (`proxy.ts`) | L |
+| `/cookies` (`src/app/cookies/page.tsx`) | GET | Headers / ignored query | Static cookie policy | No | Yes (`proxy.ts`) | L |
+| `/api/contact` (`src/app/api/contact/route.ts`) | POST | JSON body (`name`, `email`, `message`, `company`, `turnstileToken`), headers (`Origin`/`Content-Length`/`Content-Type`) | Optional Turnstile + Resend | Yes (Zod strict, 16 KB) | Yes (10/min + proxy) | L |
+| `/api/consent` (`src/app/api/consent/route.ts`) | POST | JSON body (`prefs`, `analytics`), `Origin` | Sets `site_consent` cookie, deletes `site_prefs` if withdrawn | Yes (Zod strict, 2 KB) | Yes (30/min + proxy) | L |
+| `/api/prefs` (`src/app/api/prefs/route.ts`) | POST | JSON body (`motion`, `slideshowAutoplay`, `lastSection`, `topSections`), `site_consent` cookie | Sets `site_prefs` cookie (500 B cap) | Yes (Zod strict, 1 KB) | Yes (30/min + proxy) | L |
+| `/api/track` (`src/app/api/track/route.ts`) | POST | JSON body (`events[]`: route, section, views, dwellMs), `Origin`, `User-Agent` (bot filter only) | Writes aggregate `SectionStat` via `StatsStore` (no IP/UA/ID stored) | Yes (Zod allow-list, 2 KB) | Yes (30/min + proxy) | L |
 | Dynamic segments (`[slug]`, etc.) | — | None in `src/app/` | — | — | — | L |
 | Server actions | — | None in `src/` | — | — | — | L |
 | Metadata routes (`sitemap.ts`, `robots.ts`, `manifest.ts`) | — | None in `src/app/` | — | — | — | L |

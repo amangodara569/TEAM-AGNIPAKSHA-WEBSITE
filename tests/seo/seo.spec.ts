@@ -10,6 +10,8 @@ const ROUTES = [
   "/projects/motors",
   "/projects/payload",
   "/sponsors",
+  "/privacy",
+  "/cookies",
 ] as const;
 
 // Verify metadata, canonicals, Open Graph, Twitter cards, heading order, sitemap, robots, and JSON-LD.

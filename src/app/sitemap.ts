@@ -12,6 +12,8 @@ const STATIC_ROUTES = [
   "/projects/motors",
   "/projects/payload",
   "/sponsors",
+  "/privacy",
+  "/cookies",
 ] as const;
 
 // Generate /sitemap.xml with absolute URLs for all pages and blog post anchors.

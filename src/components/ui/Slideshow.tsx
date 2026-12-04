@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { Button } from "@/components/ui/Button";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import {
@@ -46,7 +47,8 @@ export function Slideshow({
   onIndexChange,
   className,
 }: SlideshowProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const { shouldReduceMotion: prefersReducedMotion, slideshowAutoplay } =
+    usePreferences();
 
   // Track which slide is currently visible
   const [index, setIndex] = useState(0);
@@ -90,13 +92,13 @@ export function Slideshow({
 
   // Go to the next slide on an interval, restarting whenever index changes
   useEffect(() => {
-    if (prefersReducedMotion || isHovered || isHidden || total < 2) return;
+    if (!slideshowAutoplay || prefersReducedMotion || isHovered || isHidden || total < 2) return;
     const timer = setInterval(() => {
       goTo(index + 1);
     }, interval);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, isHovered, isHidden, interval, total, prefersReducedMotion]);
+  }, [index, isHovered, isHidden, interval, total, prefersReducedMotion, slideshowAutoplay]);
 
   // Support left/right arrow keys when focus is inside the slideshow
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

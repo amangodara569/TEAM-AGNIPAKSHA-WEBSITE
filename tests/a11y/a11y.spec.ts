@@ -11,6 +11,8 @@ const ROUTES = [
   "/projects/motors",
   "/projects/payload",
   "/sponsors",
+  "/privacy",
+  "/cookies",
 ] as const;
 
 // Run axe-core across every route and fail on serious or critical violations.

@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import type { ReactNode } from "react";
 import { Barlow, Michroma } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { PreferencesProvider } from "@/components/providers/PreferencesProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CookieBanner } from "@/components/ui/CookieBanner";
+import { CookieSettings } from "@/components/ui/CookieSettings";
 import { homeContent } from "@/content/home";
+import {
+  getServerConsent,
+  getServerPrefs,
+  hasGpcOrDnt,
+} from "@/lib/cookies/server";
 import { getEnv } from "@/lib/env";
 import "@/styles/globals.css";
 
@@ -48,7 +57,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const [cookieStore, headerList] = await Promise.all([cookies(), headers()]);
+  const initialConsent = getServerConsent(cookieStore);
+  const initialPrefs = initialConsent?.prefs
+    ? getServerPrefs(cookieStore)
+    : undefined;
+  const initialGpcOrDnt = hasGpcOrDnt(headerList);
+
   return (
     <html lang="en" className={`${michroma.variable} ${barlow.variable}`}>
       <body>
@@ -68,9 +88,31 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             url: siteUrl,
           }}
         />
-        <Navbar />
-        {children}
-        <Footer />
+        <PreferencesProvider
+          initialConsent={initialConsent}
+          initialPrefs={
+            initialPrefs ?? {
+              motion: "auto",
+              slideshowAutoplay: true,
+              topSections: {},
+            }
+          }
+          initialGpcOrDnt={initialGpcOrDnt}
+        >
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-70 focus:bg-bg focus:px-4 focus:py-2 focus:font-display focus:text-xs focus:uppercase focus:tracking-widest focus:text-text focus:border focus:border-accent"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <div id="main-content" tabIndex={-1}>
+            {children}
+          </div>
+          <Footer />
+          <CookieBanner />
+          <CookieSettings />
+        </PreferencesProvider>
       </body>
     </html>
   );

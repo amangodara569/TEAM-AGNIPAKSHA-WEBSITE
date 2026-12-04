@@ -54,7 +54,10 @@ describe("validation helpers", () => {
   it("parseBody rejects oversized payloads, malformed JSON, and extra keys", async () => {
     const bigReq = new Request("http://localhost/api/contact", {
       method: "POST",
-      headers: { "content-length": "50000" },
+      headers: {
+        "content-type": "application/json",
+        "content-length": "50000",
+      },
       body: "{}",
     });
     const bigRes = await parseBody(bigReq, contactSchema, 16_384);

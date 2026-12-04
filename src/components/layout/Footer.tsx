@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { IconLink } from "@/components/ui/IconLink";
@@ -10,6 +11,7 @@ import { homeContent } from "@/content/home";
 
 // Global footer mounted once in RootLayout so it renders on every page
 export function Footer() {
+  const { openSettings } = usePreferences();
   const {
     brandLabel,
     description,
@@ -98,10 +100,17 @@ export function Footer() {
           <span className="font-mono uppercase tracking-widest">
             {copyright}
           </span>
-          <Button variant="link" onClick={scrollToTop}>
-            <span>{backToTopLabel}</span>
-            <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-6">
+            <NavLink href="/privacy">Privacy</NavLink>
+            <NavLink href="/cookies">Cookies</NavLink>
+            <Button variant="link" onClick={openSettings}>
+              Cookie settings
+            </Button>
+            <Button variant="link" onClick={scrollToTop}>
+              <span>{backToTopLabel}</span>
+              <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />
+            </Button>
+          </div>
         </div>
       </Container>
     </footer>
