@@ -69,7 +69,7 @@ export function Navbar() {
         <div className="flex h-full items-center gap-7 px-[var(--gutter)] pt-3">
           <Link
             href="/"
-            aria-label={nav.homeAriaLabel}
+            aria-label={`${nav.brandLabel} - ${nav.homeAriaLabel}`}
             className="shrink-0 font-display text-xs tracking-[0.14em] uppercase text-text"
           >
             {nav.brandLabel}

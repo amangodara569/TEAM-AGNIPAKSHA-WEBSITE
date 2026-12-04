@@ -9,6 +9,7 @@ import { contactContent } from "@/content/contact";
 export const metadata: Metadata = {
   title: contactContent.meta.title,
   description: contactContent.meta.description,
+  alternates: { canonical: "/contact" },
 };
 
 // Contact Us page matching the 2-column split layout without any "Get in touch" button

@@ -4,22 +4,25 @@
 > Tools: Framer Motion + Tailwind. Respect `prefers-reduced-motion`. Animate only `transform` and `opacity` (fast, no layout jump).
 
 ## Global
-| Feature | Behavior |
-|---|---|
-| Smooth scroll | Anchor links (`#log`, `#mission`) scroll smoothly. Offset by navbar height. |
+
+| Feature       | Behavior                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Smooth scroll | Anchor links (`#log`, `#mission`) scroll smoothly. Offset by navbar height.                                              |
 | Scroll reveal | Every section heading, card, row fades up (opacity 0→1, y 24→0), once, when 20% visible. Cards in a group stagger ~80ms. |
-| Accent word | `<em>` words in H2 are italic + accent color. |
-| Navbar | Fixed. Transparent at top; after small scroll gets dark blurred background + border (VERIFY). Active link highlighted. |
-| Section order | Matches `home-page-layout.md`. |
-| Responsive | Mobile first; hamburger under `md`. |
+| Accent word   | `<em>` words in H2 are italic + accent color.                                                                            |
+| Navbar        | Fixed. Transparent at top; after small scroll gets dark blurred background + border (VERIFY). Active link highlighted.   |
+| Section order | Matches `home-page-layout.md`.                                                                                           |
+| Responsive    | Mobile first; hamburger under `md`.                                                                                      |
 
 ## 0. Navbar
+
 - Header backdrop: dissolving gradient mask (`backdrop-filter: blur(18px) saturate(150%)`), transitions from `rgba(5,5,6,0.7)` to `rgba(5,5,6,0.88)` after `24px` scroll (`300ms ease`).
 - Nav links: `2px` bottom underline scales `X(0 -> 1)` from left (`250ms ease`).
 - Projects dropdown: opens on hover (desktop) / click or Enter/Space (keyboard & mobile), `opacity 0 -> 1` and `translateY(6px -> 0)` (`200ms`), `backdrop-filter: blur(22px)`, closes on outside click or `Escape`.
 - Mobile menu: right slide-in drawer (`350ms ease`) + backdrop overlay (`300ms`), body scroll locked, closes on `Escape`, overlay click, or link click.
 
 ## 1. Hero
+
 - **Slideshow (`ui/Slideshow`):** 6 images, autoplay every ~7s (verified on live site), crossfade (~0.9s–1.3s). Pause when tab hidden.
 - **Manual switching:** prev/next arrows (and dots/counter if the live site has them; live site has 6 bottom progress dots), touch swipe on mobile, left/right arrow keys. (VERIFY controls)
 - **Autoplay behavior:** pauses on hover and when the tab is hidden. After a manual switch, the autoplay timer restarts so the slide is not skipped instantly. (VERIFY)
@@ -32,30 +35,36 @@
 - **Preload:** first image `priority`; others lazy.
 
 ## 2. Mission & Vision
+
 - Two images reveal with fade/slide; may have slight parallax on scroll (VERIFY).
 - Text blocks reveal in stagger.
 
 ## 3. Journal
+
 - Cards stagger in. Hover: border/accent shift, `Read` arrow moves right, slight lift (VERIFY).
 - If horizontal scroll: drag/scroll-snap on mobile (VERIFY layout).
 
 ## 4. Marquee
+
 - Infinite left-moving loop using CSS `translateX(0 → -50%)` on a duplicated track, linear, ~40s (VERIFY).
 - Pauses on hover (VERIFY). Edge fade mask left/right (VERIFY).
 
 ## 5. Mission Log
+
 - Rows reveal in stagger.
 - Row hover: background tint, arrow `→` shifts right, thumbnail appears or brightens (VERIFY: image reveal on hover vs always visible).
 - Each row is a link to `/projects#rocket-n`.
 - Mobile: table collapses to stacked cards.
 
 ## 6. Engine showcase
+
 - Video: autoplay muted loop only when in view (IntersectionObserver); pause when out of view. Poster shown first.
 - **Count-up** on big thrust numbers when visible (0 → value, ~1.2s, ease-out) (VERIFY).
 - Status badges: colored by state (Foundation / Flown / In development).
 - Cards stagger in; hover lifts border to accent.
 
 ## 7. Subsystems (most complex, build carefully)
+
 - **Tabs:** click tab → panel crossfades (~300ms). Active tab gets accent number + underline/indicator that slides (VERIFY). Keyboard: arrow keys switch tabs.
 - **SVG schematic:** line-art per subsystem (6 SVGs). Parts drawn with stroke; labels (e.g. NOSECONE, AVIONICS BAY…) are placeholders `[Part 1..N]`.
   - On tab change, strokes draw in (stroke-dashoffset) (VERIFY).
@@ -65,23 +74,29 @@
 - Placeholder SVG for now: simple rocket outline with `[Part N]` labels; replace later.
 
 ## 8. Sponsor pitch
+
 - 4 numbered cards stagger; number turns accent on hover.
 - Two buttons: primary filled, secondary outline; arrow nudge on hover.
 
 ## 9. Outreach
+
 - Big numerals 01–03 fade up in stagger; optional line draw between blocks (VERIFY).
 
 ## 10. About + FAQ
+
 - Static list or accordion (VERIFY). If accordion: one open at a time, height animates, `+`/`−` rotates.
 - Add FAQ JSON-LD schema later in Phase 3 (SEO).
 
 ## 11. CTA band
+
 - Text reveals on scroll; button arrow nudge on hover.
 
 ## 12. Footer
+
 - Links hover → accent. `Back to top ↑` smooth-scrolls to top.
 
 ## Verified values (REA fills this; agent reads before coding)
+
 ```
 hero interval: 7000ms   hero fade: 900ms-1300ms ease   zoom scale: 1.05 -> 1.0 (7000ms ease-out)
 hero overlay: 3-way dark gradient (top/bottom/left rgba(5,5,6,0.6..0.88))
@@ -113,4 +128,7 @@ All-systems toggle behavior: starts as 6-card bento overview; clicking a card op
 
 ## Done checklist (tick per section)
 - [x] Navbar  - [x] Hero  - [x] Mission&Vision  - [x] Journal  - [x] Marquee  - [x] MissionLog
-- [x] Engine  - [x] Subsystems  - [ ] Sponsor  - [ ] Outreach  - [ ] AboutFaq  - [ ] CtaBand  - [x] Footer  - [x] Blog page
+- [x] Engine  - [x] Subsystems  - [x] Sponsor  - [x] Outreach  - [x] AboutFaq  - [x] CtaBand  - [x] Footer  - [x] Blog page
+
+- [x] Navbar - [x] Hero - [x] Mission&Vision - [x] Journal - [x] Marquee - [x] MissionLog
+- [x] Engine - [x] Subsystems - [ ] Sponsor - [ ] Outreach - [ ] AboutFaq - [ ] CtaBand - [x] Footer - [x] Blog page

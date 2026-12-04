@@ -6,6 +6,7 @@ import { membersContent } from "@/content/members";
 export const metadata: Metadata = {
   title: membersContent.meta.title,
   description: membersContent.meta.description,
+  alternates: { canonical: "/members" },
 };
 
 // Members page rendering PageHeader and the GSAP-animated MembersView

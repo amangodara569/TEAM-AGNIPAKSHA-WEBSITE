@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUp } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -13,6 +14,7 @@ import { getPosts } from "@/content/posts";
 export const metadata: Metadata = {
   title: homeContent.blog.meta.title,
   description: homeContent.blog.meta.description,
+  alternates: { canonical: "/blog" },
 };
 
 // All Posts page rendering all 7 journal entries as anchor-linked sections
@@ -23,6 +25,17 @@ export default function BlogPage() {
 
   return (
     <main id="top">
+      {posts.map((post) => (
+        <JsonLd
+          key={`ld-${post.slug}`}
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: post.title,
+            description: post.excerpt,
+          }}
+        />
+      ))}
       <PageHeader
         eyebrow={eyebrow}
         title={title}

@@ -1,0 +1,5 @@
+{
+  "http://127.0.0.1:3100/": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796363973491-32602.report.html",
+  "http://127.0.0.1:3100/blog": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796363975265-69291.report.html",
+  "http://127.0.0.1:3100/contact": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796363977231-17053.report.html"
+}

@@ -16,6 +16,7 @@ import { sponsorsContent } from "@/content/sponsors";
 export const metadata: Metadata = {
   title: sponsorsContent.meta.title,
   description: sponsorsContent.meta.description,
+  alternates: { canonical: "/sponsors" },
 };
 
 // Sponsors page rendering each tier heading directly above its sponsor slot grid

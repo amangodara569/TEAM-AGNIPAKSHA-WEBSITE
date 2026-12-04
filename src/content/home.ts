@@ -72,7 +72,8 @@ export interface SubsystemItem {
 export const homeContent = {
   meta: {
     title: "Team Agnipaksha",
-    description: "Team Agnipaksha website foundation.",
+    description:
+      "Team Agnipaksha is the student rocketry and aerospace engineering team at VIT Bhopal University.",
   },
   nav: {
     brandLabel: "[Team Logo]",
@@ -373,6 +374,77 @@ export const homeContent = {
         ],
       },
     ] satisfies readonly SubsystemItem[],
+  },
+  sponsorPitch: {
+    eyebrow: "Partners",
+    title: "Why sponsor *us*",
+    subtitle: "[Sponsor tagline]",
+    cards: [
+      { number: "01", title: "Brand visibility", body: "[Sponsor reason 1]" },
+      {
+        number: "02",
+        title: "Industry leadership",
+        body: "[Sponsor reason 2]",
+      },
+      { number: "03", title: "Talent pipeline", body: "[Sponsor reason 3]" },
+      { number: "04", title: "Recognition", body: "[Sponsor reason 4]" },
+    ],
+    primaryCtaLabel: "Partner with us",
+    primaryCtaHref: "/contact",
+    secondaryCtaLabel: "Our sponsors",
+    secondaryCtaHref: "/sponsors",
+  },
+  outreach: {
+    eyebrow: "Outreach",
+    title: "Spreading STEM *knowledge*",
+    items: [
+      { number: "01", title: "Junior high schools", body: "[Outreach text 1]" },
+      { number: "02", title: "STEM events", body: "[Outreach text 2]" },
+      { number: "03", title: "Recruitment drives", body: "[Outreach text 3]" },
+    ],
+  },
+  aboutFaq: {
+    eyebrow: "About",
+    title: "About [Team Name] *Rocketry*",
+    items: [
+      { id: "faq-1", question: "What is the team?", answer: "[Answer text 1]" },
+      {
+        id: "faq-2",
+        question: "How does the team compete?",
+        answer: "[Answer text 2]",
+      },
+      {
+        id: "faq-3",
+        question: "Which rockets have been built?",
+        answer: "[Answer text 3]",
+      },
+      {
+        id: "faq-4",
+        question: "What engines and motors are built?",
+        answer: "[Answer text 4]",
+      },
+      {
+        id: "faq-5",
+        question: "What avionics and payloads are developed?",
+        answer: "[Answer text 5]",
+      },
+      {
+        id: "faq-6",
+        question: "Which competitions does the team enter?",
+        answer: "[Answer text 6]",
+      },
+      {
+        id: "faq-7",
+        question: "How can someone join, sponsor, or contact?",
+        answer: "[Answer text 7]",
+      },
+    ],
+  },
+  ctaBand: {
+    statementLead: "Don't just watch history.",
+    statementAccent: "Become a part of it.",
+    ctaLabel: "Get in touch",
+    ctaHref: "/contact",
   },
   blog: {
     meta: {

@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { homeContent } from "@/content/home";
+import { projectItems } from "@/content/projects";
 import { cn } from "@/lib/utils";
 
 // Mission Log section with 2 competition cards, 3 vehicle rows, and 2-dot legend
@@ -49,12 +50,16 @@ export function MissionLog() {
             <span className="col-span-4">{columns[3]}</span>
           </div>
 
-          {rows.map((row, index) => (
-            <Reveal key={row.slug} delay={0.08 * index}>
-              <Link
-                href={`/projects#${row.slug}`}
-                className="group relative grid grid-cols-1 items-center gap-3 border-b border-border py-6 transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 hover:bg-surface/40 hover:after:scale-x-100 md:grid-cols-12 md:gap-4"
-              >
+          {rows.map((row, index) => {
+            const hasProjectTarget = projectItems.some(
+              (item) => item.id === row.slug
+            );
+            return (
+              <Reveal key={row.slug} delay={0.08 * index}>
+                <Link
+                  href={hasProjectTarget ? `/projects#${row.slug}` : "/projects"}
+                  className="group relative grid grid-cols-1 items-center gap-3 border-b border-border py-6 transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 hover:bg-surface/40 hover:after:scale-x-100 md:grid-cols-12 md:gap-4"
+                >
                 <span className="font-display text-xs tracking-widest text-muted transition-colors group-hover:text-text md:col-span-2">
                   {row.year}
                 </span>
@@ -99,7 +104,8 @@ export function MissionLog() {
                 </div>
               </Link>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
 
         <Reveal delay={0.15}>
