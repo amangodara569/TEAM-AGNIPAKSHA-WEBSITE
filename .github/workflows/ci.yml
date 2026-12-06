@@ -102,14 +102,14 @@ jobs:
       # Upload coverage and Playwright traces/screenshots even when a suite fails.
       - name: Upload coverage report
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: coverage/
 
       - name: Upload Playwright report and failure artifacts
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: |
