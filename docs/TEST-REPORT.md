@@ -18,7 +18,7 @@
 | `tests/e2e` (Chromium + Pixel 7, 3x repeat) | 144 | 0 | 0 | 48 tests x 3 runs, 0 flaky |
 | `tests/seo` (Chromium + Pixel 7) | 26 | 0 | 0 | All 11 routes, canonical, OG/Twitter, sitemap, robots, JSON-LD pass |
 | `tests/security` (Chromium + Pixel 7) | 28 | 0 | 0 | Nonce CSP, HSTS, COOP, `no-store`, 400 Host, 414 URL, 403/405/404 pass |
-| `tests/a11y` (Chromium + Pixel 7) | 19 | 5 | 0 | 5 mid-fade `color-contrast` hits on scroll-reveal elements at `domcontentloaded` |
+| `tests/a11y` (Chromium + Pixel 7) | 24 | 0 | 0 | All 11 routes + keyboard Tab flow pass with `reducedMotion: "reduce"` |
 | `npx lhci autorun` | Partial | 1 | 0 | Prior full run: `/blog` & `/contact` Perf `100` (`759ms` LCP); `/` Perf `88` (`3840ms` LCP); latest re-run hit Windows HeadlessChrome `NO_NAVSTART` on `/blog` |
 
 ## Coverage (`npm run test:coverage`, Vitest `v8`)

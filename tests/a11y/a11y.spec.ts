@@ -15,11 +15,14 @@ const ROUTES = [
   "/cookies",
 ] as const;
 
+// Settle scroll-reveal opacity animations so axe measures true token contrast.
+test.use({ reducedMotion: "reduce" });
+
 // Run axe-core across every route and fail on serious or critical violations.
 test.describe("Accessibility audit", () => {
   for (const route of ROUTES) {
     test(`${route} has no serious or critical axe violations`, async ({ page }) => {
-      await page.goto(route, { waitUntil: "domcontentloaded" });
+      await page.goto(route, { waitUntil: "load" });
       const results = await new AxeBuilder({ page }).analyze();
       const blocking = results.violations.filter(
         (v) => v.impact === "serious" || v.impact === "critical"

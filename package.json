@@ -1,6 +1,9 @@
 {
   "name": "team-website",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -17,7 +20,7 @@
     "test:e2e": "playwright test tests/e2e",
     "test:a11y": "playwright test tests/a11y",
     "test:seo": "playwright test tests/seo",
-    "test:security": "playwright test tests/security",
+    "test:security": "playwright test tests/security --workers=1",
     "report:sections": "node --experimental-strip-types scripts/section-report.ts",
     "check:env": "node --experimental-strip-types scripts/check-env.ts",
     "check:placeholders": "node --experimental-strip-types scripts/check-placeholders.ts",

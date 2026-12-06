@@ -14,6 +14,9 @@ const ROUTES = [
   "/cookies",
 ] as const;
 
+// Run security tests serially so in-memory rate-limit counters never race across workers.
+test.describe.configure({ mode: "serial" });
+
 // Security headers, method/origin enforcement, scanner probe 404s, and safe error responses.
 test.describe("Security checks", () => {
   for (const route of ROUTES) {
