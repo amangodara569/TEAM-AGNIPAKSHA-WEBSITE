@@ -20,7 +20,7 @@ export function SponsorPitch() {
   } = homeContent.sponsorPitch;
 
   return (
-    <Section id="sponsor" tone="base" className="border-t border-border">
+    <Section id="sponsor" tone="base" belowFold className="border-t border-border">
       <Container>
         <Reveal>
           <SectionHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />

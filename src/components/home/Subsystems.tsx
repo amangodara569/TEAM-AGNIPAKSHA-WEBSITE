@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SubsystemSchematic } from "@/components/home/SubsystemSchematic";
+import dynamic from "next/dynamic";
 import { BlockHeading } from "@/components/ui/BlockHeading";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,6 +9,15 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Tabs } from "@/components/ui/Tabs";
 import { homeContent } from "@/content/home";
+
+// Lazy-load below-the-fold SVG schematic animations to reduce initial mobile JS
+const SubsystemSchematic = dynamic(
+  () =>
+    import("@/components/home/SubsystemSchematic").then(
+      (mod) => mod.SubsystemSchematic
+    ),
+  { ssr: false }
+);
 
 // Rocket Subsystems section with 6-card overview, in-place detail view, and SVG schematics
 export function Subsystems() {
@@ -26,7 +35,7 @@ export function Subsystems() {
   }));
 
   return (
-    <Section id="subsystems" tone="base">
+    <Section id="subsystems" tone="base" belowFold>
       <Container>
         <Reveal>
           <SectionHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />

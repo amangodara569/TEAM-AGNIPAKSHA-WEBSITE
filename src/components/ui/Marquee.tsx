@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
+import { useMobileHints } from "@/hooks/useMobileHints";
 import type { MarqueeItem } from "@/content/home";
 import { cn } from "@/lib/utils";
 
@@ -35,13 +37,30 @@ function MarqueeGroup({
   );
 }
 
-// Reusable horizontal marquee that pauses on hover and stops under reduced motion
+// Reusable horizontal marquee that pauses off-screen/on-hover and stops under reduced motion or Save-Data
 export function Marquee({ items, className }: MarqueeProps) {
   const { shouldReduceMotion: prefersReducedMotion } = usePreferences();
+  const { isSaveData } = useMobileHints();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+
+  // Pause CSS marquee animation when scrolled off screen so low-end phones save battery
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry) setInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   if (items.length === 0) return null;
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || isSaveData) {
     return (
       <div className={cn("border-y border-border bg-bg py-4", className)}>
         <div className="flex flex-wrap items-center justify-center gap-y-2 px-5">
@@ -53,12 +72,13 @@ export function Marquee({ items, className }: MarqueeProps) {
 
   return (
     <div
+      ref={rootRef}
       className={cn(
         "marquee-root overflow-hidden border-y border-border bg-bg py-4",
         className
       )}
     >
-      <div className="marquee-track">
+      <div className={cn("marquee-track", !inView && "is-paused")}>
         <MarqueeGroup items={items} />
         {/* Duplicate the list once so the strip loops without a gap */}
         <MarqueeGroup items={items} ariaHidden />

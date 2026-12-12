@@ -26,7 +26,7 @@ const michroma = Michroma({
 
 const barlow = Barlow({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-barlow",
   display: "swap",
 });
@@ -106,7 +106,8 @@ export default async function RootLayout({
             Skip to content
           </a>
           <Navbar />
-          <div id="main-content" tabIndex={-1}>
+          {/* Reserve at least 100svh so streaming content never shifts the footer into view */}
+          <div id="main-content" tabIndex={-1} className="hero-min-h">
             {children}
           </div>
           <Footer />

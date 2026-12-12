@@ -85,6 +85,8 @@ export function ContactForm() {
         name="name"
         label={form.nameLabel}
         placeholder={form.namePlaceholder}
+        autoComplete="name"
+        enterKeyHint="next"
         value={name}
         onChange={setName}
         required
@@ -96,6 +98,9 @@ export function ContactForm() {
         type="email"
         label={form.emailLabel}
         placeholder={form.emailPlaceholder}
+        autoComplete="email"
+        inputMode="email"
+        enterKeyHint="next"
         value={email}
         onChange={setEmail}
         required
@@ -106,6 +111,7 @@ export function ContactForm() {
         name="message"
         label={form.messageLabel}
         placeholder={form.messagePlaceholder}
+        enterKeyHint="send"
         value={message}
         onChange={setMessage}
         required
@@ -119,6 +125,7 @@ export function ContactForm() {
           size="lg"
           arrow
           disabled={status === "loading"}
+          className="w-full sm:w-auto"
         >
           {status === "loading" ? form.sendingLabel : form.submitLabel}
         </Button>

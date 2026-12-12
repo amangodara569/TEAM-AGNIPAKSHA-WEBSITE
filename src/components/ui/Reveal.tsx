@@ -1,37 +1,71 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
-import {
-  MOTION_DUR_BASE,
-  MOTION_EASE,
-  REVEAL_OFFSET_Y,
-  REVEAL_VIEWPORT_AMOUNT,
-} from "@/lib/constants";
+import { useMobileHints } from "@/hooks/useMobileHints";
+import { cn } from "@/lib/utils";
 
 interface RevealProps {
   children: ReactNode;
   delay?: number;
+  immediate?: boolean;
   className?: string;
 }
 
-export function Reveal({ children, delay = 0, className }: RevealProps) {
+// Lightweight GPU-only scroll reveal using CSS tokens and IntersectionObserver (no Framer Motion)
+export function Reveal({
+  children,
+  delay = 0,
+  immediate = false,
+  className,
+}: RevealProps) {
   const { shouldReduceMotion: prefersReducedMotion } = usePreferences();
+  const { isMobileViewport, isSaveData } = useMobileHints();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const skipMotion = immediate || prefersReducedMotion || isSaveData;
 
-  if (prefersReducedMotion) {
+  // Visible immediately when motion is skipped; otherwise triggered when scrolled into view
+  const [visible, setVisible] = useState(skipMotion);
+
+  // Observe when the element enters the viewport so off-screen reveals play once
+  useEffect(() => {
+    if (skipMotion || visible) return;
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [skipMotion, visible]);
+
+  if (skipMotion) {
     return <div className={className}>{children}</div>;
   }
 
+  // Use shorter mobile stagger delays so fast phone scrolling never feels sluggish
+  const effectiveDelay = isMobileViewport ? Math.min(delay * 0.5, 0.16) : delay;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: REVEAL_OFFSET_Y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: REVEAL_VIEWPORT_AMOUNT }}
-      transition={{ duration: MOTION_DUR_BASE, ease: MOTION_EASE, delay }}
-      className={className}
+    <div
+      ref={rootRef}
+      style={
+        effectiveDelay > 0 ? { transitionDelay: `${effectiveDelay}s` } : undefined
+      }
+      className={cn(visible ? "reveal-visible" : "reveal-hidden", className)}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

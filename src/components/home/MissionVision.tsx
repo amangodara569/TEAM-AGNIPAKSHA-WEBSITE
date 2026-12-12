@@ -13,7 +13,7 @@ export function MissionVision() {
   const [primaryImage, insetImage] = images;
 
   return (
-    <Section id="mission" tone="base">
+    <Section id="mission" tone="base" belowFold>
       <Container>
         <Reveal>
           <SectionHeading eyebrow={eyebrow} title={title} />
@@ -21,18 +21,20 @@ export function MissionVision() {
 
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-center lg:gap-20">
           <Reveal delay={0.12} className="lg:col-span-5">
-            <div className="relative mb-12 mr-6 max-w-md lg:mb-0 lg:mr-0 lg:max-w-none">
+            <div className="relative mb-12 mr-4 max-w-md sm:mr-6 lg:mb-0 lg:mr-0 lg:max-w-none">
               <ImagePlaceholder
                 label={primaryImage.label}
                 aspectRatio={primaryImage.aspectRatio}
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="rounded-none"
               />
 
               {/* Secondary inset photo overlapping the bottom-right corner */}
-              <div className="absolute -right-6 -bottom-10 z-10 w-7/12 border border-border shadow-2xl ring-4 ring-bg">
+              <div className="absolute -right-4 -bottom-10 z-10 w-7/12 border border-border shadow-2xl ring-4 ring-bg sm:-right-6">
                 <ImagePlaceholder
                   label={insetImage.label}
                   aspectRatio={insetImage.aspectRatio}
+                  sizes="(max-width: 1024px) 55vw, 25vw"
                   className="rounded-none border-0"
                 />
               </div>

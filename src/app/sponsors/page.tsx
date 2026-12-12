@@ -76,6 +76,7 @@ export default function SponsorsPage() {
                             src={item.logoSrc}
                             alt={item.name}
                             aspectRatio="3 / 2"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           />
                           <div className="flex items-center justify-between gap-2 font-display text-xs uppercase tracking-widest text-text group-hover:text-accent">
                             <span>{item.name}</span>

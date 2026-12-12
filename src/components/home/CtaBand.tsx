@@ -10,7 +10,7 @@ export function CtaBand() {
     homeContent.ctaBand;
 
   return (
-    <Section tone="base" className="border-t border-border">
+    <Section tone="base" belowFold className="border-t border-border">
       <Container>
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">

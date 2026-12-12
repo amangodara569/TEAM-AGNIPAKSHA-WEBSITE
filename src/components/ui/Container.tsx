@@ -15,7 +15,7 @@ const SIZE_CLASSES: Record<ContainerSize, string> = {
   wide: "max-w-screen-2xl",
 };
 
-// Centered max-width wrapper with responsive side padding
+// Centered max-width wrapper with responsive side padding down to 320px phones
 export function Container({
   children,
   size = "default",
@@ -24,7 +24,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full px-5 md:px-8",
+        "mx-auto w-full px-4 sm:px-5 md:px-8",
         SIZE_CLASSES[size],
         className
       )}

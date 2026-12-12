@@ -11,8 +11,9 @@ interface IconLinkProps {
   className?: string;
 }
 
+// Keep icon links at least 44px tall, semibold for legibility, and wrap long emails safely
 const LINK_CLASSES =
-  "group inline-flex items-center gap-1.5 font-display text-xs uppercase tracking-widest text-muted transition-colors duration-200 hover:text-accent";
+  "group inline-flex min-h-[var(--touch-target)] max-w-full items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-widest text-text/85 [overflow-wrap:anywhere] transition-colors duration-200 hover:text-accent";
 
 // Shared link handling external URLs in a new tab, mailto/# in place, and internal routes via Link
 export function IconLink({

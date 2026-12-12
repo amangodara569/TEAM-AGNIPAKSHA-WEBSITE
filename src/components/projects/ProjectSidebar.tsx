@@ -1,19 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import type { ProjectItem } from "@/content/projects";
-import { MOTION_EASE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 interface ProjectSidebarProps {
   items: readonly ProjectItem[];
 }
 
-// Sticky scrollspy sidebar with animated accent bar on desktop and horizontal pills on mobile
+// Sticky scrollspy sidebar with CSS accent bar on desktop and 44px horizontal snap pills on mobile
 export function ProjectSidebar({ items }: ProjectSidebarProps) {
-  const prefersReducedMotion = useReducedMotion();
-
   // Track which project slug is currently in the middle band of the screen
   const [activeSlug, setActiveSlug] = useState(items[0]?.slug ?? "");
 
@@ -47,7 +43,7 @@ export function ProjectSidebar({ items }: ProjectSidebarProps) {
   return (
     <nav
       aria-label="Project index"
-      className="no-scrollbar flex gap-4 overflow-x-auto border-b border-border pb-3 lg:sticky lg:top-28 lg:flex-col lg:gap-1.5 lg:self-start lg:overflow-visible lg:border-b-0 lg:pb-0"
+      className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto border-b border-border pb-3 lg:sticky lg:top-28 lg:flex-col lg:gap-1.5 lg:self-start lg:overflow-visible lg:border-b-0 lg:pb-0"
     >
       {items.map((item) => {
         const isActive = item.slug === activeSlug;
@@ -57,24 +53,20 @@ export function ProjectSidebar({ items }: ProjectSidebarProps) {
             key={item.id}
             href={`#${item.slug}`}
             className={cn(
-              "relative shrink-0 py-2 pl-5 transition-all duration-300 lg:shrink",
+              "relative flex min-h-[var(--touch-target)] shrink-0 snap-start flex-col justify-center py-2 pl-5 transition-all duration-300 lg:shrink",
               isActive ? "pl-7 text-text" : "text-muted hover:text-text"
             )}
           >
             {isActive && (
-              <motion.span
-                layoutId={
-                  prefersReducedMotion ? undefined : "project-sidebar-bar"
-                }
+              <span
                 aria-hidden="true"
-                transition={{ duration: 0.35, ease: MOTION_EASE }}
-                className="absolute top-1/2 left-0 h-0.5 w-4 -translate-y-1/2 bg-accent"
+                className="absolute top-1/2 left-0 h-0.5 w-4 -translate-y-1/2 bg-accent transition-all duration-300"
               />
             )}
             <span className="block font-mono text-xs tracking-widest">
               {item.year}
             </span>
-            <span className="mt-1 block font-display text-xs uppercase tracking-wider">
+            <span className="mt-1 block font-display text-xs font-semibold uppercase tracking-wider">
               {item.name}
             </span>
           </a>

@@ -12,8 +12,8 @@ export function Badge({ children, tone = "muted", className }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 font-display text-xs uppercase tracking-widest",
-        tone === "accent" ? "text-accent" : "text-muted",
+        "inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest",
+        tone === "accent" ? "text-accent" : "text-text/85",
         className
       )}
     >

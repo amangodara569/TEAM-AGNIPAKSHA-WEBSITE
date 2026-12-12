@@ -7,14 +7,14 @@ interface CardProps {
   className?: string;
 }
 
-// Shared card container merging into OLED black with a larger radius and subtle border
+// Shared card container merging into OLED black with hover lift gated to hover-capable devices
 export function Card({ children, variant = "default", className }: CardProps) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-md border border-border bg-surface p-6",
+        "overflow-hidden rounded-md border border-border bg-surface p-5 sm:p-6",
         variant === "interactive" &&
-          "transition-all duration-300 hover:-translate-y-1 hover:border-accent",
+          "hover-lift transition-all duration-300",
         className
       )}
     >

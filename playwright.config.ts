@@ -42,7 +42,13 @@ const projects = IS_CI
 // Run Playwright suites against a production server on an isolated port.
 export default defineConfig({
   testDir: "./tests",
-  testMatch: ["e2e/**/*.spec.ts", "a11y/**/*.spec.ts", "seo/**/*.spec.ts", "security/**/*.spec.ts"],
+  testMatch: [
+    "e2e/**/*.spec.ts",
+    "mobile/**/*.spec.ts",
+    "a11y/**/*.spec.ts",
+    "seo/**/*.spec.ts",
+    "security/**/*.spec.ts",
+  ],
   fullyParallel: true,
   forbidOnly: IS_CI,
   retries: IS_CI ? 1 : 0,

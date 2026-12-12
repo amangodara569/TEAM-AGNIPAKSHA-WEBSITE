@@ -59,7 +59,8 @@ export function SectionHeading({
         )}
       </div>
 
-      <h2 className="mt-5 font-display text-3xl leading-tight uppercase tracking-wide text-text md:text-5xl lg:text-6xl">
+      {/* Fluid clamp heading prevents long words from overflowing 320px screens */}
+      <h2 className="mt-5 break-words font-display text-[length:var(--heading-h2)] leading-tight uppercase tracking-wide text-text">
         {renderAccentTitle(title)}
       </h2>
 

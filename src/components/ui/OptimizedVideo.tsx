@@ -2,13 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Volume2, VolumeX } from "lucide-react";
+import { Play, Volume2, VolumeX } from "lucide-react";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { useMobileHints } from "@/hooks/useMobileHints";
 import { cn } from "@/lib/utils";
 
 interface OptimizedVideoProps {
   webmSrc?: string;
   mp4Src?: string;
+  mobileWebmSrc?: string;
+  mobileMp4Src?: string;
   posterSrc?: string;
   aspectRatio?: string;
   label: string;
@@ -16,10 +19,12 @@ interface OptimizedVideoProps {
   className?: string;
 }
 
-// Reusable video player that prevents CLS, pauses off-screen/hidden, and lets users toggle sound
+// Reusable video player that prevents CLS, pauses off-screen, and waits for a tap on mobile/Save-Data
 export function OptimizedVideo({
   webmSrc,
   mp4Src,
+  mobileWebmSrc,
+  mobileMp4Src,
   posterSrc,
   aspectRatio = "21 / 8",
   label,
@@ -27,33 +32,43 @@ export function OptimizedVideo({
   className,
 }: OptimizedVideoProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { isMobileViewport, isCoarsePointer, isSaveData } = useMobileHints();
   const containerRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Track whether at least 25% of the video container is visible in the viewport
   const [inView, setInView] = useState(false);
 
+  // Require an explicit user tap before downloading/playing video on phones or Save-Data
+  const [userTappedPlay, setUserTappedPlay] = useState(false);
+
   // Start muted so browsers allow scroll-based autoplay; user can unmute with one click
   const [isMuted, setIsMuted] = useState(true);
 
-  const hasVideo = Boolean(webmSrc || mp4Src);
+  const activeWebm =
+    isMobileViewport && mobileWebmSrc ? mobileWebmSrc : webmSrc;
+  const activeMp4 = isMobileViewport && mobileMp4Src ? mobileMp4Src : mp4Src;
+  const hasVideo = Boolean(activeWebm || activeMp4);
+  const requireTapToPlay = isMobileViewport || isCoarsePointer || isSaveData;
+  const showPlayer =
+    hasVideo && !prefersReducedMotion && (!requireTapToPlay || userTappedPlay);
 
   // Observe container visibility so video plays only when scrolled into view
   useEffect(() => {
     const el = containerRef.current;
-    if (!el || !hasVideo) return;
+    if (!el || !showPlayer) return;
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
       { threshold: 0.25 }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [hasVideo]);
+  }, [showPlayer]);
 
   // Play when visible and tab is active; pause when hidden or reduced motion is enabled
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !hasVideo) return;
+    if (!video || !showPlayer) return;
 
     const syncPlayback = () => {
       if (prefersReducedMotion || document.hidden || !inView) {
@@ -66,7 +81,7 @@ export function OptimizedVideo({
     syncPlayback();
     document.addEventListener("visibilitychange", syncPlayback);
     return () => document.removeEventListener("visibilitychange", syncPlayback);
-  }, [hasVideo, inView, prefersReducedMotion]);
+  }, [inView, prefersReducedMotion, showPlayer]);
 
   // Toggle audio on user click (browsers require a click gesture before unmuting)
   const toggleSound = () => {
@@ -80,16 +95,22 @@ export function OptimizedVideo({
     }
   };
 
+  // Start playback immediately after a mobile/Save-Data user taps the poster play button
+  const handleTapPlay = () => {
+    setUserTappedPlay(true);
+    setInView(true);
+  };
+
   return (
     <figure
       ref={containerRef}
       style={{ aspectRatio }}
       className={cn(
-        "relative w-full overflow-hidden border border-border bg-bg",
+        "relative min-h-[220px] w-full overflow-hidden border border-border bg-bg sm:min-h-0",
         className
       )}
     >
-      {hasVideo && !prefersReducedMotion ? (
+      {showPlayer ? (
         <video
           ref={videoRef}
           muted={isMuted}
@@ -100,13 +121,14 @@ export function OptimizedVideo({
           aria-label={label}
           className="h-full w-full object-cover"
         >
-          {webmSrc && <source src={webmSrc} type="video/webm" />}
-          {mp4Src && <source src={mp4Src} type="video/mp4" />}
+          {activeWebm && <source src={activeWebm} type="video/webm" />}
+          {activeMp4 && <source src={activeMp4} type="video/mp4" />}
         </video>
       ) : (
         <ImagePlaceholder
           label={label}
           src={posterSrc}
+          sizes="100vw"
           fill
           className="rounded-none border-0"
         />
@@ -117,13 +139,26 @@ export function OptimizedVideo({
         className="engine-overlay pointer-events-none absolute inset-0"
       />
 
-      {hasVideo && !prefersReducedMotion && (
+      {/* Show a clear 44px+ Play button over the poster when mobile/Save-Data defers video load */}
+      {hasVideo && !prefersReducedMotion && requireTapToPlay && !userTappedPlay && (
+        <button
+          type="button"
+          onClick={handleTapPlay}
+          aria-label={`Play video: ${label}`}
+          className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-accent bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:bg-accent hover:text-bg md:right-7 md:bottom-6"
+        >
+          <Play aria-hidden="true" className="h-4 w-4 text-accent" />
+          <span>Play video</span>
+        </button>
+      )}
+
+      {showPlayer && (
         <button
           type="button"
           onClick={toggleSound}
           aria-pressed={!isMuted}
           aria-label={isMuted ? "Unmute video" : "Mute video"}
-          className="absolute right-5 bottom-5 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-bg/75 px-4 font-mono text-xs uppercase tracking-widest text-text backdrop-blur-sm transition-colors duration-200 hover:border-accent hover:text-accent md:right-7 md:bottom-6"
+          className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-border bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:border-accent hover:text-accent md:right-7 md:bottom-6"
         >
           {isMuted ? (
             <VolumeX aria-hidden="true" className="h-4 w-4" />
@@ -135,11 +170,11 @@ export function OptimizedVideo({
       )}
 
       {caption && (
-        <figcaption className="pointer-events-none absolute bottom-5 left-6 z-10 space-y-1.5 md:bottom-6 md:left-7">
-          <span className="block font-display text-lg uppercase tracking-wide text-text md:text-2xl">
+        <figcaption className="pointer-events-none absolute bottom-4 left-4 z-10 max-w-[60%] space-y-1 md:bottom-6 md:left-7 md:max-w-none">
+          <span className="block font-display text-sm uppercase tracking-wide text-text sm:text-lg md:text-2xl">
             {label}
           </span>
-          <span className="block font-mono text-xs uppercase tracking-widest text-accent">
+          <span className="block font-mono text-[11px] uppercase tracking-widest text-accent sm:text-xs">
             {caption}
           </span>
         </figcaption>

@@ -53,21 +53,24 @@ export function MemberTrack({ members }: MemberTrackProps) {
 
   if (!isHorizontalDesktop) {
     return (
-      <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3 xl:grid-cols-5">
-        {members.map((member) => (
-          <div
-            key={member.id}
-            className="member-stagger w-72 shrink-0 snap-start md:w-auto"
-          >
-            <MemberCard member={member} />
-          </div>
-        ))}
+      // Clip outer wrapper so horizontal touch scrolling stays contained inside the section
+      <div className="min-w-0 overflow-x-clip">
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3 xl:grid-cols-5">
+          {members.map((member) => (
+            <div
+              key={member.id}
+              className="member-stagger w-[min(18rem,78vw)] shrink-0 snap-start md:w-auto"
+            >
+              <MemberCard member={member} />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
 
   return (
-    <div ref={containerRef} className="overflow-x-clip">
+    <div ref={containerRef} className="min-w-0 overflow-x-clip">
       <div
         ref={trackRef}
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:gap-6 md:overflow-visible md:pb-0"
@@ -75,7 +78,7 @@ export function MemberTrack({ members }: MemberTrackProps) {
         {members.map((member) => (
           <div
             key={member.id}
-            className="member-stagger w-72 shrink-0 snap-start md:w-64"
+            className="member-stagger w-[min(18rem,78vw)] shrink-0 snap-start md:w-64"
           >
             <MemberCard member={member} />
           </div>

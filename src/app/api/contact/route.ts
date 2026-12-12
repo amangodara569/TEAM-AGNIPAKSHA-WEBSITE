@@ -1,8 +1,19 @@
 import { NextResponse } from "next/server";
+import { Resend } from "resend";
 import { withSafeHandler } from "@/lib/security/handler";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import { contactSchema } from "@/lib/validation/contact";
 import { parseBody } from "@/lib/validation/helpers";
+
+// Escape HTML characters so user-submitted text cannot inject markup into the email body.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 // Verify Cloudflare Turnstile token when TURNSTILE_SECRET_KEY is configured.
 async function verifyTurnstileToken(token: string | undefined): Promise<boolean> {
@@ -20,32 +31,36 @@ async function verifyTurnstileToken(token: string | undefined): Promise<boolean>
   return Boolean(data.success);
 }
 
-// Send contact email via Resend REST API when keys are configured; no-op locally otherwise.
+// Send contact email via the Resend SDK when keys are configured; no-op locally/in CI otherwise.
 async function sendContactEmail(payload: {
   name: string;
   email: string;
   message: string;
 }): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !from || !to) return true;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.CONTACT_FROM_EMAIL?.trim() || "onboarding@resend.dev";
+  const to = process.env.CONTACT_TO_EMAIL?.trim();
+  if (!apiKey || !to) return true;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
+  // Create the Resend client at request time using the server-only API key from env.
+  const resend = new Resend(apiKey);
+  const safeName = escapeHtml(payload.name);
+  const safeEmail = escapeHtml(payload.email);
+  const safeMessage = escapeHtml(payload.message).replace(/\r?\n/g, "<br />");
+
+  try {
+    const { error } = await resend.emails.send({
       from,
       to,
-      reply_to: payload.email,
+      replyTo: payload.email,
       subject: `Contact form: ${payload.name}`,
       text: `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`,
-    }),
-  });
-  return res.ok;
+      html: `<p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p>${safeMessage}</p>`,
+    });
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 // Validate contact submissions with Zod, byte cap, honeypot, Turnstile, rate limit, and Resend.

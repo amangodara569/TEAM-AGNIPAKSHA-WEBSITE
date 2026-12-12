@@ -10,7 +10,7 @@ export function AboutFaq() {
   const { eyebrow, title, items } = homeContent.aboutFaq;
 
   return (
-    <Section id="about" tone="base" className="border-t border-border">
+    <Section id="about" tone="base" belowFold className="border-t border-border">
       <Container>
         <Reveal>
           <SectionHeading eyebrow={eyebrow} title={title} />

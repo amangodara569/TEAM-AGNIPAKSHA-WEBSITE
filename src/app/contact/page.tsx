@@ -20,14 +20,14 @@ export default function ContactPage() {
     <main>
       <Section
         fullBleed
-        className="grid min-h-screen grid-cols-1 py-0 lg:grid-cols-12"
+        className="hero-min-h grid grid-cols-1 py-0 lg:grid-cols-12"
       >
-        <div className="relative flex min-h-96 items-end overflow-hidden bg-bg-alt lg:col-span-6 lg:min-h-screen">
+        <div className="relative flex min-h-64 items-end overflow-hidden bg-bg-alt sm:min-h-80 lg:col-span-6 lg:min-h-screen">
           <div className="absolute inset-0">
             <ImagePlaceholder
               label={hero.imageLabel}
               fill
-              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="rounded-none border-0"
             />
             <div
@@ -36,42 +36,43 @@ export default function ContactPage() {
             />
           </div>
 
-          <div className="relative z-10 px-6 pb-16 pt-32 md:px-12 lg:px-16 lg:pb-20">
-            <Reveal>
-              <h1 className="font-display text-3xl leading-snug uppercase tracking-wide text-text md:text-5xl">
+          <div className="relative z-10 px-4 pt-24 pb-10 sm:px-6 md:px-12 lg:px-16 lg:pb-20">
+            {/* Render contact headline immediately on mobile for fast LCP */}
+            <Reveal immediate>
+              <h1 className="break-words font-display text-[length:var(--heading-h1)] leading-snug uppercase tracking-wide text-text lg:text-5xl">
                 {hero.headline}
               </h1>
-              <p className="mt-5 font-display text-xs uppercase tracking-widest text-muted">
+              <p className="mt-4 font-display text-xs uppercase tracking-widest text-muted">
                 {hero.subline}
               </p>
             </Reveal>
           </div>
         </div>
 
-        <div className="flex flex-col justify-center bg-bg px-6 py-16 md:px-12 lg:col-span-6 lg:px-16 lg:pt-32 lg:pb-20">
-          <Reveal delay={0.12}>
-            <p className="mb-10 font-display text-xs uppercase tracking-widest text-muted">
+        <div className="flex min-w-0 flex-col justify-center bg-bg px-4 py-12 sm:px-6 sm:py-16 md:px-12 lg:col-span-6 lg:px-16 lg:pt-32 lg:pb-20">
+          <Reveal immediate>
+            <p className="mb-8 font-display text-xs uppercase tracking-widest text-muted sm:mb-10">
               {form.lede}
             </p>
             <ContactForm />
           </Reveal>
 
-          <Reveal delay={0.24}>
-            <div className="mt-12 flex max-w-xl flex-wrap gap-x-10 gap-y-5 border-t border-border pt-6 font-display text-xs uppercase tracking-widest text-muted">
-              <div>
-                <span className="mb-1.5 block font-semibold text-text">
+          <Reveal delay={0.16}>
+            <div className="mt-10 flex max-w-xl flex-wrap gap-x-8 gap-y-4 border-t border-border pt-6 font-display text-xs uppercase tracking-widest text-muted sm:mt-12 sm:gap-x-10 sm:gap-y-5">
+              <div className="min-w-0">
+                <span className="mb-1 block font-semibold text-text">
                   {details.phoneLabel}
                 </span>
                 <a
                   href={`tel:${details.phone.replace(/\s+/g, "")}`}
-                  className="transition-colors hover:text-accent"
+                  className="inline-flex min-h-[var(--touch-target)] items-center transition-colors hover:text-accent"
                 >
                   {details.phone}
                 </a>
               </div>
 
-              <div>
-                <span className="mb-1.5 block font-semibold text-text">
+              <div className="min-w-0 max-w-full">
+                <span className="mb-1 block font-semibold text-text">
                   {details.emailLabel}
                 </span>
                 <IconLink
@@ -80,15 +81,17 @@ export default function ContactPage() {
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <span className="mb-1.5 block font-semibold text-text">
                   {details.locationLabel}
                 </span>
-                <span>{details.location}</span>
+                <span className="inline-flex min-h-[var(--touch-target)] items-center">
+                  {details.location}
+                </span>
               </div>
 
-              <div>
-                <span className="mb-1.5 block font-semibold text-text">
+              <div className="min-w-0">
+                <span className="mb-1 block font-semibold text-text">
                   {details.followLabel}
                 </span>
                 <div className="flex flex-wrap items-center gap-4">

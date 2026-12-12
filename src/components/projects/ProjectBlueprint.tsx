@@ -18,12 +18,13 @@ export function ProjectBlueprint({
     <article id={item.slug} className="scroll-mt-28 space-y-8">
       <Reveal>
         <div className="group overflow-hidden rounded-md border border-border">
-          <div className="transition-transform duration-700 group-hover:scale-105">
+          <div className="hover-zoom-target">
             <ImagePlaceholder
               label={item.imageLabel}
               src={item.imageSrc}
               alt={item.name}
               aspectRatio="16 / 9"
+              sizes="(max-width: 1024px) 100vw, 70vw"
               priority={priority}
               className="rounded-none border-0"
             />

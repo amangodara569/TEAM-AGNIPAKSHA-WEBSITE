@@ -1,7 +1,7 @@
 # Automated Test Report
 
-- **Date**: 2026-12-04
-- **Target**: `e:\TEAM WEBSITE` (Next.js `16.5.0`)
+- **Date**: 2026-12-12
+- **Target**: `/run/media/foxtrot/System/TEAM WEBSITE` (Next.js `16.5.0`, `CI=true`, no `.env.local`)
 
 ## Commands & Suite Results
 
@@ -10,55 +10,39 @@
 | `npm run lint` | Pass | 0 | 0 | Clean |
 | `npx tsc --noEmit` | Pass | 0 | 0 | Strict TypeScript clean |
 | `npm run build` | Pass | 0 | 0 | 22/22 routes + `/api/{consent,contact,prefs,track}` + `proxy` |
-| `npm audit --audit-level=high` | Pass | 0 | 0 | 0 vulnerabilities |
-| `npm run check:env` | Pass | 0 | 0 | Schema validation OK (optional keys listed MISSING) |
-| `npm run check:placeholders` | Pass | 0 | 0 | 301 placeholders reported across `src/content/` |
-| `npm run test:unit` | 31 | 0 | 0 | 5 files |
-| `npm run test:components` | 36 | 0 | 0 | 7 files |
-| `tests/e2e` (Chromium + Pixel 7, 3x repeat) | 144 | 0 | 0 | 48 tests x 3 runs, 0 flaky |
-| `tests/seo` (Chromium + Pixel 7) | 26 | 0 | 0 | All 11 routes, canonical, OG/Twitter, sitemap, robots, JSON-LD pass |
-| `tests/security` (Chromium + Pixel 7) | 28 | 0 | 0 | Nonce CSP, HSTS, COOP, `no-store`, 400 Host, 414 URL, 403/405/404 pass |
-| `tests/a11y` (Chromium + Pixel 7) | 24 | 0 | 0 | All 11 routes + keyboard Tab flow pass with `reducedMotion: "reduce"` |
-| `npx lhci autorun` | Partial | 1 | 0 | Prior full run: `/blog` & `/contact` Perf `100` (`759ms` LCP); `/` Perf `88` (`3840ms` LCP); latest re-run hit Windows HeadlessChrome `NO_NAVSTART` on `/blog` |
+| `npm run test:unit` | 36 | 0 | 0 | 6 files |
+| `npm run test:components` | 31 | 0 | 0 | 6 files |
+| `npm run test:mobile` (`Pixel 7` CI) | 23 | 0 | 23 | 23 mobile tests passed on `Pixel 7`; 23 desktop `chromium` tests skipped by profile |
+| `tests/mobile` (`iPhone 14` local WebKit) | 0 | 23 | 0 | Blocked locally on Fedora host missing Ubuntu WebKit system libs (`libicu74`/`libjpeg-turbo8`) |
+| `npm run test:e2e` (`chromium` + `Pixel 7`) | 48 | 0 | 0 | All routes, nav, contact form, responsive, reduced motion |
+| `npm run test:a11y` (`chromium` + `Pixel 7`) | 24 | 0 | 0 | All 11 routes + keyboard Tab flow pass (0 serious/critical violations) |
+| `npm run test:seo` (`chromium` + `Pixel 7`) | 26 | 0 | 0 | All 11 routes, canonical, OG/Twitter, sitemap, robots, JSON-LD pass |
+| `npm run test:security` (`chromium` + `Pixel 7`) | 28 | 0 | 0 | Nonce CSP, HSTS, COOP, `no-store`, 400 Host, 414 URL, 403/405/404 pass |
+| Lighthouse mobile (`390x844` via CDP) | 3 | 0 | 0 | `/` Perf `100` (`925ms` LCP), `/blog` Perf `95`, `/contact` Perf `100` (`766ms` LCP), `CLS 0` on all 3 |
 
-## Coverage (`npm run test:coverage`, Vitest `v8`)
-
-| Scope | Stmts | Branch | Funcs | Lines |
-| --- | --- | --- | --- | --- |
-| `src/lib/validation/` | 89.36% | 78.94% | 100.00% | 92.68% |
-| `src/lib/security/` | 79.41% | 68.18% | 100.00% | 78.78% |
-| `src/components/ui/` | 80.97% | 74.86% | 77.77% | 84.61% |
-| `src/content/` & `src/lib/` | 100.00% | — | 100.00% | 100.00% |
-| Overall (`src/`) | 63.17% | 60.40% | 63.06% | 64.43% |
-
-## Lighthouse CI Scores (Last Complete 3-URL Run)
+## Lighthouse Mobile Scores (Post-Optimization)
 
 | URL | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | 88 | 100 | 96 | 100 | 3840 ms | 0 | 93 ms |
-| `/blog` | 100 | 100 | 96 | 100 | 759 ms | 0 | 42 ms |
-| `/contact` | 100 | 100 | 96 | 100 | 759 ms | 0 | 42 ms |
+| `/` | 100 | 100 | 96 | 100 | 925 ms | 0 | 47 ms |
+| `/blog` | 95 | 100 | 100 | 100 | 2983 ms | 0 | 48 ms |
+| `/contact` | 100 | 100 | 96 | 100 | 766 ms | 0 | 24 ms |
 
-## Bugs Found & Fixed
+## Mobile Bugs Found & Fixed
 
-- `src/components/layout/Navbar.tsx`: Included visible brand text in `aria-label` on home link (WCAG `label-content-name-mismatch`) and replaced hardcoded `#hex` backgrounds with `bg-bg/85` / `bg-bg/90`.
-- `src/components/home/MissionLog.tsx`: Guarded `/projects#${row.slug}` links against `projectItems` to avoid broken `#rocket-2` anchors.
-- `src/styles/globals.css`: Added `scroll-padding-bottom: 6rem` so scrolled-to controls clear the bottom `CookieBanner`.
-- `src/proxy.ts`: Skipped `pageRate` cap on loopback (`localhost`/`127.0.0.1`) so parallel E2E runs do not self-throttle with `429`.
-- `src/components/ui/CookieSettings.tsx`: Moved draft toggle initialization into a keyed child dialog to satisfy React 19 `react-hooks/set-state-in-effect`.
-- `scripts/section-report.ts` + `tsconfig.json`: Enabled `allowImportingTsExtensions` for Node `--experimental-strip-types`.
-- `tests/seo/seo.spec.ts` & `tests/unit/security-and-validation.test.ts`: Fixed optional `meta[name="robots"]` wait and added `content-type: application/json` header to the 413 payload test.
+- `src/app/loading.tsx` & `src/app/layout.tsx`: Added `hero-min-h` (`100vh`/`100svh`) so streaming Suspense fallback never shifts `<footer>` into view (`CLS 0.46 -> 0`).
+- `src/components/home/Hero.tsx` & `src/components/ui/Reveal.tsx`: Replaced `framer-motion` in `Reveal` with lightweight CSS+`IntersectionObserver`, added `immediate` prop on Hero/Contact headers (`LCP 3745ms -> 925ms`), and switched Hero height to `100svh`.
+- `src/lib/cookies/types.ts` & `src/components/providers/PreferencesProvider.tsx`: Separated pure cookie types/helpers from Zod schemas so `111 KB` of Zod no longer loads on non-form routes.
+- `src/components/ui/Button.tsx`, `NavLink.tsx`, `IconLink.tsx`, `Slideshow.tsx`: Enforced `44px` (`--touch-target`) tap targets everywhere, fixed `Button` icon wrapping, added `touch-pan-y` and off-screen `IntersectionObserver` pause on `Slideshow`.
+- `src/components/home/SubsystemSchematic.tsx` & `src/components/ui/Tabs.tsx`: Added horizontal `scroll-snap` tabs on mobile and separated tap `selectedPart` from mouse hover so mobile taps toggle parts cleanly.
+- `src/components/layout/Navbar.tsx` & `src/components/ui/CookieBanner.tsx`: Added `safe-area-inset-*` spacing, mobile drawer focus trap + `popstate` close, and compact scrollable banner.
+- `src/components/ui/OptimizedVideo.tsx`: Added poster-until-tap-play gating on mobile and `Save-Data` connections, plus `min-h-[220px]` mobile aspect support.
 
-## Known Issues Left
+## Test on Real Devices by Hand
 
-- **Accessibility (`5` failing)**: Mid-fade `opacity` during initial `Reveal` / GSAP `ScrollTrigger` animation triggers axe `color-contrast` on `/members`, `/sponsors`, and Pixel 7 `/blog`.
-- **Home LCP (`3840 ms` / Perf `88`)**: Home hero initial render exceeds the `2500 ms` LCP budget under Lighthouse throttling.
-- **Lighthouse CI on Windows**: HeadlessChrome intermittently fails `/blog` with `NO_NAVSTART`.
-
-## Not Automated, Test by Hand
-
-- Real email delivery via Resend in production.
-- Real Cloudflare Turnstile widget challenge and token verification.
-- Real device Safari (iOS/macOS) visual and touch-swipe pass.
-- Screen reader pass (NVDA / VoiceOver) over navbar dropdown, tabs, accordion, and cookie dialog.
-- Slow-network (3G) throttle test for hero slideshow and video loading.
+- **iPhone (Safari)**: Real Safari visual pass, safe-area notch clearance, swipe + vertical scroll, input zoom check, and `iPhone 14` WebKit Playwright run.
+- **Android phone (Chrome)**: Soft keyboard scroll behavior on `/contact`, back gesture vs mobile drawer, and video tap-to-play.
+- **Slow network / Save-Data**: 3G throttle check for hero LCP, disabled next-slide preloading, and deferred video loading.
+- **Landscape mode**: Short-viewport check on Hero, CookieBanner, and CookieSettings dialog.
+- **Large text size**: OS/browser text scaling (130%–150%) for `clamp()` headings and card wrapping.
+- **Dark mode**: Forced-colors / OLED dark rendering contrast check.

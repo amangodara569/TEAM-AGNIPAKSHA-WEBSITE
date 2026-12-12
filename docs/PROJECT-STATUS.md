@@ -7,7 +7,7 @@
 | 404 page | Missing | `src/app/` | Uses Next default; no `not-found.tsx` |
 | Error page | Missing | `src/app/` | No `error.tsx` or `global-error.tsx` |
 | Loading states | Partial | `src/components/contact/ContactForm.tsx` | Form has loading; no route `loading.tsx` |
-| Responsive check | Partial | `src/components/` | Mobile-first CSS; no automated test |
+| Responsive check | Done | `src/components/`, `tests/mobile/` | Mobile-first tokens + automated 11-route Playwright mobile suite |
 | Shared `ui/` components | Done | `src/components/ui/` | 0 hardcoded hex/style/px in sections |
 
 ## 2. Content and Data
@@ -39,12 +39,12 @@
 | Item | Status | Evidence | Note |
 |---|---|---|---|
 | `next/image` everywhere | Done | `src/components/ui/ImagePlaceholder.tsx` | Wraps `next/image` with `fill` |
-| `priority` only on hero | Partial | `src/app/contact/page.tsx` | Also set on Contact/Projects top media |
-| Image sizes | Done | `src/components/ui/ImagePlaceholder.tsx` | `sizes="100vw"` + fixed `aspectRatio` |
+| `priority` only on hero | Done | `src/components/ui/Slideshow.tsx` | Only Hero slide 0 uses `priority`; inner pages lazy |
+| Image sizes | Done | `src/components/ui/ImagePlaceholder.tsx` | Responsive `sizes` per layout + fixed `aspectRatio` |
 | `next/font` | Done | `src/app/layout.tsx` | Self-hosted Michroma and Barlow |
-| Lazy video | Done | `src/components/ui/OptimizedVideo.tsx` | `preload="none"` + `IntersectionObserver` |
-| Bundle size | Partial | `next build` | Build passes; no analyzer check |
-| Lighthouse notes | Missing | — | Not measured yet |
+| Lazy video | Done | `src/components/ui/OptimizedVideo.tsx` | `preload="none"`, `IntersectionObserver`, and mobile/Save-Data tap-to-play |
+| Bundle size | Done | `docs/MOBILE-AUDIT.md` | Zod/Framer Motion removed from global layout; `SubsystemSchematic` dynamic |
+| Lighthouse notes | Done | `docs/MOBILE-AUDIT.md` | Mobile Perf `100` (`/`), `95` (`/blog`), `100` (`/contact`); `CLS 0` |
 
 ## 5. Security
 | Item | Status | Evidence | Note |
@@ -84,9 +84,9 @@
 ## 8. Testing
 | Item | Status | Evidence | Note |
 |---|---|---|---|
-| Unit tests | Done | `tests/unit/`, `vitest.config.ts` | 29 unit + 28 component tests passing |
-| E2E (Playwright) | Done | `tests/e2e/`, `playwright.config.ts` | 40 E2E tests (120 3x runs) passing |
-| Test count | Done | `docs/TEST-REPORT.md` | 57 Vitest + 86 Playwright E2E/SEO/security |
+| Unit tests | Done | `tests/unit/`, `vitest.config.ts` | 36 unit + 31 component tests passing |
+| E2E (Playwright) | Done | `tests/e2e/`, `tests/mobile/` | 48 E2E + 23 Pixel 7 mobile tests passing |
+| Test count | Done | `docs/TEST-REPORT.md` | 67 Vitest + 149 Playwright (mobile/E2E/SEO/a11y/security) passing |
 
 ## 9. CI/CD
 | Item | Status | Evidence | Note |

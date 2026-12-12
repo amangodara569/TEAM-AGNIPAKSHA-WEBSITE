@@ -26,14 +26,16 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "rounded-full border border-border bg-transparent text-text hover:border-text hover:bg-text hover:text-bg",
   ghost:
     "border border-transparent bg-transparent text-text hover:border-border hover:bg-surface",
-  link: "border-0 bg-transparent px-0 text-text hover:text-accent",
-  icon: "rounded-full border border-border bg-bg/70 text-text hover:border-accent hover:text-accent min-h-11 min-w-11 justify-center p-0",
+  // Keep inline link buttons at least 44px tall for reliable phone taps
+  link: "min-h-[var(--touch-target)] border-0 bg-transparent px-0 py-2 text-text hover:text-accent",
+  icon: "rounded-full border border-border bg-bg/70 text-text hover:border-accent hover:text-accent min-h-[var(--touch-target)] min-w-[var(--touch-target)] justify-center p-0",
 };
 
+// Enforce the 44px minimum touch target height across all button sizes
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-9 px-4 text-xs",
-  md: "h-11 px-6 text-xs",
-  lg: "h-12 px-8 text-sm",
+  sm: "min-h-[var(--touch-target)] px-4 py-2 text-xs",
+  md: "min-h-[var(--touch-target)] px-6 py-2.5 text-xs",
+  lg: "min-h-12 px-6 py-3 text-xs sm:px-8 sm:text-sm",
 };
 
 // Shared button and CTA link component using theme tokens
@@ -50,19 +52,20 @@ export function Button({
   disabled = false,
 }: ButtonProps) {
   const classes = cn(
-    "group inline-flex items-center gap-3 font-display tracking-widest uppercase whitespace-nowrap transition-colors duration-200 disabled:opacity-50",
+    "group inline-flex max-w-full items-center justify-center gap-2.5 font-display font-semibold tracking-widest uppercase text-center transition-colors duration-200 disabled:opacity-50",
     VARIANT_CLASSES[variant],
     variant !== "icon" && variant !== "link" && SIZE_CLASSES[size],
     className
   );
 
+  // Keep children directly inside the flex container so icons and text stay on one row
   const content = (
     <>
-      <span>{children}</span>
+      {children}
       {arrow && (
         <ArrowRight
           aria-hidden="true"
-          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
         />
       )}
     </>

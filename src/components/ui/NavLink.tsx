@@ -19,8 +19,9 @@ export function NavLink({
   return (
     <Link
       href={href}
+      // Enforce 44px minimum touch height and semibold weight for clear legibility
       className={cn(
-        "inline-block font-display text-xs uppercase tracking-widest transition-all duration-200 hover:translate-x-1 hover:text-text",
+        "inline-flex min-h-[var(--touch-target)] items-center font-display text-xs font-semibold uppercase tracking-widest transition-all duration-200 hover:translate-x-1 hover:text-text",
         active ? "text-accent" : "text-muted",
         className
       )}

@@ -17,7 +17,7 @@ export function MissionLog() {
     homeContent.missionLog;
 
   return (
-    <Section id="log" tone="base">
+    <Section id="log" tone="base" belowFold>
       <Container>
         <Reveal>
           <SectionHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />
@@ -87,12 +87,13 @@ export function MissionLog() {
                     </span>
                   </div>
 
-                  {/* Thumbnail reveals on hover on desktop while remaining hidden on mobile */}
-                  <div className="flex items-center gap-4">
-                    <div className="hidden w-28 opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:block">
+                  {/* Always show compact thumbnail on touch screens; hover-reveal on desktop */}
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    <div className="w-20 shrink-0 opacity-90 transition-opacity duration-500 md:w-28 md:opacity-0 md:group-hover:opacity-100">
                       <ImagePlaceholder
                         label={row.imageLabel}
                         aspectRatio="16 / 9"
+                        sizes="112px"
                         className="rounded-none"
                       />
                     </div>

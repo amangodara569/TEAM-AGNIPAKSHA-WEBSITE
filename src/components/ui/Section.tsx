@@ -8,6 +8,7 @@ interface SectionProps {
   id?: string;
   tone?: SectionTone;
   fullBleed?: boolean;
+  belowFold?: boolean;
   className?: string;
 }
 
@@ -16,12 +17,13 @@ const TONE_CLASSES: Record<SectionTone, string> = {
   alt: "bg-bg-alt",
 };
 
-// Page section wrapper handling background tone and vertical spacing
+// Page section wrapper handling background tone, mobile vertical spacing, and off-screen paint skipping
 export function Section({
   children,
   id,
   tone = "base",
   fullBleed = false,
+  belowFold = false,
   className,
 }: SectionProps) {
   return (
@@ -29,7 +31,8 @@ export function Section({
       id={id}
       className={cn(
         TONE_CLASSES[tone],
-        !fullBleed && "py-20 md:py-32",
+        !fullBleed && "py-14 md:py-32",
+        belowFold && "below-fold-section",
         className
       )}
     >

@@ -8,6 +8,7 @@ interface ImagePlaceholderProps {
   alt?: string;
   priority?: boolean;
   fill?: boolean;
+  sizes?: string;
   className?: string;
 }
 
@@ -19,6 +20,7 @@ export function ImagePlaceholder({
   alt,
   priority = false,
   fill = false,
+  sizes = "(max-width: 768px) 100vw, 50vw",
   className,
 }: ImagePlaceholderProps) {
   if (src) {
@@ -36,7 +38,7 @@ export function ImagePlaceholder({
           alt={alt ?? label}
           fill
           priority={priority}
-          sizes="100vw"
+          sizes={sizes}
           className="object-cover"
         />
       </div>

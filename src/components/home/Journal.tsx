@@ -25,7 +25,7 @@ export function Journal() {
   const posts = getPosts();
 
   return (
-    <Section id="journal" tone="base">
+    <Section id="journal" tone="base" belowFold>
       <Container>
         <Reveal>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">

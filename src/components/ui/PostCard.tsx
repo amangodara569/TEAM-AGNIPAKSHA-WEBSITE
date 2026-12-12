@@ -34,9 +34,10 @@ export function PostCard({
         )}
       >
         {isFeatured && post.imageLabel && (
-          <div className="absolute inset-0 z-0 opacity-35 transition-transform duration-500 group-hover:scale-105">
+          <div className="hover-zoom-target absolute inset-0 z-0 opacity-35">
             <ImagePlaceholder
               label={post.imageLabel}
+              sizes="(max-width: 768px) 100vw, 50vw"
               fill
               className="border-0 rounded-none"
             />
@@ -46,11 +47,15 @@ export function PostCard({
         {!isFeatured && post.imageLabel && (
           <div
             className={cn(
-              "mb-4 overflow-hidden transition-transform duration-500 group-hover:scale-105",
+              "hover-zoom-target mb-4 overflow-hidden",
               isWide && "md:order-2 md:mb-0 md:w-1/3 md:shrink-0"
             )}
           >
-            <ImagePlaceholder label={post.imageLabel} aspectRatio="16 / 9" />
+            <ImagePlaceholder
+              label={post.imageLabel}
+              aspectRatio="16 / 9"
+              sizes="(max-width: 768px) 100vw, 33vw"
+            />
           </div>
         )}
 

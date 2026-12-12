@@ -35,10 +35,11 @@ export function Hero() {
   const counterText = `${padTwo(slideIndex + 1)} / ${padTwo(heroSlides.length)}`;
 
   return (
+    // Use hero-min-h (100svh with 100vh fallback) so the browser bar never clips controls
     <Section
       id="top"
       fullBleed
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-24"
+      className="hero-min-h relative flex items-center overflow-hidden pt-[calc(var(--nav-height)+1.5rem)] pb-24"
     >
       <div className="absolute inset-0">
         <Slideshow
@@ -53,28 +54,29 @@ export function Hero() {
       </div>
 
       <Container className="relative z-10 pointer-events-none">
-        <div className="max-w-4xl space-y-6 pointer-events-auto">
-          <Reveal>
+        <div className="max-w-4xl space-y-4 pointer-events-auto sm:space-y-6">
+          {/* Render hero intro immediately (no initial opacity:0) so LCP paints on first frame */}
+          <Reveal immediate>
             <p className="flex items-center gap-4 font-display text-xs uppercase tracking-widest text-text">
               <span>{heroLabel}</span>
               <span className="font-mono text-accent">{counterText}</span>
             </p>
           </Reveal>
 
-          <Reveal delay={0.12}>
-            <h1 className="font-display text-4xl leading-tight uppercase tracking-wide text-text md:text-6xl lg:text-7xl">
+          <Reveal immediate>
+            <h1 className="break-words font-display text-[length:var(--heading-h1)] leading-tight uppercase tracking-wide text-text">
               {heroHeadline}
             </h1>
           </Reveal>
 
-          <Reveal delay={0.24}>
+          <Reveal immediate>
             <p className="max-w-xl text-base text-muted md:text-lg">
               {heroSubline}
             </p>
           </Reveal>
 
-          <Reveal delay={0.36}>
-            <div className="flex flex-wrap items-center gap-4">
+          <Reveal immediate>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <Button variant="primary" size="lg" href={ctaHref} arrow>
                 {ctaLabel}
               </Button>
@@ -87,7 +89,7 @@ export function Hero() {
       <Link
         href={scrollHref}
         aria-label={scrollAriaLabel}
-        className="absolute right-5 bottom-8 z-20 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-text md:right-8"
+        className="absolute right-4 bottom-6 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 px-2 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-text md:right-8 md:bottom-8"
       >
         <span>{scrollLabel}</span>
         <ArrowDown

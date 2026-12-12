@@ -23,7 +23,7 @@ export function EngineShowcase() {
   const highlightNote = cards.find((card) => card.highlight)?.highlight;
 
   return (
-    <Section id="engine" tone="base">
+    <Section id="engine" tone="base" belowFold>
       <Container>
         <Reveal>
           <SectionHeading eyebrow={eyebrow} title={title} subtitle={subtitle} />

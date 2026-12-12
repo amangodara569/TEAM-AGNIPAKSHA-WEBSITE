@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as postConsent } from "@/app/api/consent/route";
 import { POST as postTrack } from "@/app/api/track/route";
 import {
@@ -18,11 +18,58 @@ import {
   getServerPrefs,
   hasGpcOrDnt,
 } from "@/lib/cookies/server";
+import { getRedisClient, resetRedisClient } from "@/lib/redis";
 import { trackBatchSchema } from "@/lib/tracking/schemas";
-import { DevStore, resetDevStatsStore } from "@/lib/tracking/store";
+import {
+  DevStore,
+  getStatsStore,
+  RedisStore,
+  resetDevStatsStore,
+} from "@/lib/tracking/store";
+
+const { mockPipeline, mockScan, mockDel } = vi.hoisted(() => {
+  const pipeline = {
+    hincrby: vi.fn(),
+    expire: vi.fn(),
+    hgetall: vi.fn(),
+    exec: vi.fn<() => Promise<unknown[]>>(async () => []),
+  };
+  return {
+    mockPipeline: pipeline,
+    mockScan: vi.fn(async () => ["0", [] as string[]]),
+    mockDel: vi.fn(async () => 0),
+  };
+});
+
+// Mock Upstash Redis client so unit tests verify RedisStore logic without real network calls.
+vi.mock("@upstash/redis", () => ({
+  Redis: class MockRedis {
+    pipeline = () => mockPipeline;
+    scan = mockScan;
+    del = mockDel;
+  },
+}));
+
+const savedRedisEnv = {
+  url: process.env.UPSTASH_REDIS_REST_URL,
+  token: process.env.UPSTASH_REDIS_REST_TOKEN,
+  db: process.env.DATABASE_URL,
+};
+
+beforeEach(() => {
+  delete process.env.UPSTASH_REDIS_REST_URL;
+  delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  delete process.env.DATABASE_URL;
+  resetRedisClient();
+  vi.clearAllMocks();
+});
 
 afterEach(() => {
   resetDevStatsStore();
+  resetRedisClient();
+  process.env.UPSTASH_REDIS_REST_URL = savedRedisEnv.url;
+  process.env.UPSTASH_REDIS_REST_TOKEN = savedRedisEnv.token;
+  process.env.DATABASE_URL = savedRedisEnv.db;
 });
 
 // Consent and preference Zod schemas, caps, and cookie helpers.
@@ -190,5 +237,32 @@ describe("section tracking validation and DevStore", () => {
       })
     );
     expect(botRes.status).toBe(204);
+  });
+
+  it("selects RedisStore when Upstash env keys are configured and aggregates daily hashes", async () => {
+    expect(getRedisClient()).toBeNull();
+    expect(getStatsStore()).toBeInstanceOf(DevStore);
+
+    process.env.UPSTASH_REDIS_REST_URL = "https://example.upstash.io";
+    process.env.UPSTASH_REDIS_REST_TOKEN = "test-token";
+    resetRedisClient();
+
+    expect(getRedisClient()).not.toBeNull();
+    const store = getStatsStore();
+    expect(store).toBeInstanceOf(RedisStore);
+
+    await store.recordBatch([
+      { route: "/", section: "top", views: 2, dwellMs: 5000 },
+    ]);
+    expect(mockPipeline.hincrby).toHaveBeenCalledTimes(2);
+    expect(mockPipeline.expire).toHaveBeenCalledTimes(1);
+
+    mockPipeline.exec.mockResolvedValueOnce([
+      { "/|top:views": 4, "/|top:dwell": 10000 },
+    ]);
+    const top = await store.getTopSections(1);
+    expect(top).toEqual([
+      { route: "/", section: "top", views: 4, avgDwellMs: 2500 },
+    ]);
   });
 });

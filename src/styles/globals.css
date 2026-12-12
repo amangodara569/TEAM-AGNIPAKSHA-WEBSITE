@@ -7,7 +7,8 @@
   --surface: #000000;
   --border: rgba(255, 255, 255, 0.12);
   --text: #f2f2f2;
-  --text-muted: rgba(242, 242, 242, 0.62);
+  /* Slightly higher muted contrast so thin display glyphs stay readable on OLED black */
+  --text-muted: rgba(242, 242, 242, 0.76);
   --accent: #ff7a1a;
   --accent-soft: rgba(255, 122, 26, 0.15);
   --placeholder: #2a2b2e;
@@ -28,7 +29,27 @@
   --dur-slow: 1100ms;
   --hero-interval: 7000ms;
   --marquee-speed: 70s;
-  --gutter: clamp(20px, 7vw, 140px);
+  --gutter: clamp(16px, 5vw, 140px);
+
+  /* Mobile layout, touch target, tap highlight, and fluid heading tokens */
+  --nav-height: 4rem;
+  --touch-target: 44px;
+  --tap-highlight: rgba(255, 122, 26, 0.22);
+  --heading-h1: clamp(2rem, 7.2vw, 7rem);
+  --heading-h2: clamp(1.6rem, 4.8vw, 4rem);
+  --heading-block: clamp(1.45rem, 4.5vw, 3.75rem);
+  --dur-reveal: 320ms;
+  --reveal-y: 12px;
+}
+
+/* Expand navbar height and reveal motion distance on tablet and desktop screens */
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 5.5rem;
+    --gutter: clamp(20px, 7vw, 140px);
+    --dur-reveal: 500ms;
+    --reveal-y: 24px;
+  }
 }
 
 @theme inline {
@@ -52,20 +73,27 @@
 }
 
 @layer base {
+  /* Prevent horizontal overflow, add pull-to-refresh containment, and offset anchor jumps for navbar + cookie banner */
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
-    scroll-padding-bottom: 6rem;
-    font-synthesis: none;
+    scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 0.5rem);
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    /* Allow weight synthesis so single-weight Michroma renders bold/semibold UI labels cleanly */
+    font-synthesis: weight;
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: var(--tap-highlight);
   }
 
+  /* Match html horizontal clipping on body so off-screen tracks never stretch document width */
   body {
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
   }
 
   :focus-visible {
@@ -159,8 +187,73 @@
   animation: marquee var(--marquee-speed) linear infinite;
 }
 
-.marquee-root:hover .marquee-track {
+/* Pause marquee when hovered or scrolled off-screen to save mobile battery */
+.marquee-root:hover .marquee-track,
+.marquee-track.is-paused {
   animation-play-state: paused;
+}
+
+/* Use svh with vh fallback so mobile browser address bars do not cut off hero content */
+.hero-min-h {
+  min-height: 100vh;
+}
+
+@supports (height: 100svh) {
+  .hero-min-h {
+    min-height: 100svh;
+  }
+}
+
+/* Skip off-screen layout and paint work for below-the-fold sections without causing CLS */
+@supports (content-visibility: auto) {
+  .below-fold-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+}
+
+/* Lightweight GPU-only scroll reveal transitions controlled by theme motion tokens */
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y), 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease),
+    transform var(--dur-reveal) var(--ease);
+}
+
+/* Reduce GPU blur cost on touch/low-end mobile devices while keeping readability */
+@media (pointer: coarse) {
+  .site-header-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.72) 62%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+/* Gate hover lift and zoom effects to devices with a true hover pointer */
+@media (hover: hover) {
+  .hover-lift:hover {
+    transform: translateY(-0.25rem);
+    border-color: var(--accent);
+  }
+
+  .hover-zoom-target {
+    transition: transform var(--dur-base) var(--ease);
+  }
+
+  .group:hover .hover-zoom-target {
+    transform: scale(1.05);
+  }
 }
 
 .contact-overlay {

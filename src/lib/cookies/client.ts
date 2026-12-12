@@ -3,13 +3,13 @@ import {
   PREFS_COOKIE_NAME,
 } from "@/lib/cookies/constants";
 import {
-  consentSchema,
   DEFAULT_PREFS,
-  prefsSchema,
+  parseClientConsent,
+  parseClientPrefs,
   type ConsentInput,
   type SiteConsent,
   type SitePrefs,
-} from "@/lib/cookies/schemas";
+} from "@/lib/cookies/types";
 
 // Read a single non-HttpOnly cookie value from document.cookie safely.
 function readBrowserCookie(name: string): string | null {
@@ -31,28 +31,18 @@ export function isBrowserPrivacyEnabled(): boolean {
   return nav.globalPrivacyControl === true || navigator.doNotTrack === "1";
 }
 
-// Read and validate site_consent on the client.
+// Read and validate site_consent on the client without shipping Zod to the browser.
 export function getClientConsent(): SiteConsent | null {
   const raw = readBrowserCookie(CONSENT_COOKIE_NAME);
   if (!raw) return null;
-  try {
-    const parsed = consentSchema.safeParse(JSON.parse(raw));
-    return parsed.success ? parsed.data : null;
-  } catch {
-    return null;
-  }
+  return parseClientConsent(raw);
 }
 
-// Read and validate site_prefs on the client.
+// Read and validate site_prefs on the client without shipping Zod to the browser.
 export function getClientPrefs(): SitePrefs {
   const raw = readBrowserCookie(PREFS_COOKIE_NAME);
   if (!raw) return DEFAULT_PREFS;
-  try {
-    const parsed = prefsSchema.safeParse(JSON.parse(raw));
-    return parsed.success ? parsed.data : DEFAULT_PREFS;
-  } catch {
-    return DEFAULT_PREFS;
-  }
+  return parseClientPrefs(raw);
 }
 
 // Persist consent choices via the validated server route so cookie flags are set cleanly.

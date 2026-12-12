@@ -60,6 +60,12 @@ jobs:
         timeout-minutes: 5
         run: npm run test:e2e
 
+      - name: Run Playwright Mobile suite
+        id: mobile
+        if: always()
+        timeout-minutes: 5
+        run: npm run test:mobile
+
       - name: Run Playwright Accessibility suite
         id: a11y
         if: always()
@@ -94,6 +100,7 @@ jobs:
             echo "| Suite | Outcome |"
             echo "| --- | --- |"
             echo "| E2E | ${{ steps.e2e.outcome }} |"
+            echo "| Mobile | ${{ steps.mobile.outcome }} |"
             echo "| Accessibility | ${{ steps.a11y.outcome }} |"
             echo "| SEO | ${{ steps.seo.outcome }} |"
             echo "| Security | ${{ steps.security.outcome }} |"

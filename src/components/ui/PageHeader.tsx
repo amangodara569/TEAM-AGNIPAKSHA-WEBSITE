@@ -36,11 +36,11 @@ export function PageHeader({
   backLabel = "Back to home",
 }: PageHeaderProps) {
   return (
-    <Section tone="base" className="pt-36 pb-14 md:pt-44 md:pb-20">
+    <Section tone="base" className="pt-24 pb-12 md:pt-44 md:pb-20">
       <Container>
-        <div className="space-y-6">
+        <div className="space-y-5 md:space-y-6">
           <Button variant="secondary" size="sm" href={backHref}>
-            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
             <span>{backLabel}</span>
           </Button>
 
@@ -48,7 +48,8 @@ export function PageHeader({
             {eyebrow}
           </p>
 
-          <h1 className="font-display text-4xl leading-tight uppercase tracking-wide text-text md:text-6xl lg:text-7xl">
+          {/* Fluid clamp H1 scales smoothly from 320px phones up to desktop */}
+          <h1 className="break-words font-display text-[length:var(--heading-h1)] leading-tight uppercase tracking-wide text-text">
             {renderAccentTitle(title)}
           </h1>
 

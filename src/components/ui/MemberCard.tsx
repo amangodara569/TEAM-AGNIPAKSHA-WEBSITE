@@ -87,12 +87,13 @@ export function MemberCard({
         )}
       >
         <div className="overflow-hidden md:col-span-4">
-          <div className="transition-transform duration-500 group-hover:scale-105">
+          <div className="hover-zoom-target">
             <ImagePlaceholder
               label={member.name}
               src={member.photoSrc}
               alt={member.name}
               aspectRatio="4 / 5"
+              sizes="(max-width: 768px) 100vw, 33vw"
             />
           </div>
         </div>
@@ -155,6 +156,7 @@ export function MemberCard({
                 src={member.photoSrc}
                 alt={member.name}
                 aspectRatio="4 / 5"
+                sizes="(max-width: 768px) 288px, 260px"
               />
             </div>
             <h3 className="font-display text-sm uppercase tracking-wide text-text">

@@ -23,7 +23,7 @@ import {
   type ConsentInput,
   type SiteConsent,
   type SitePrefs,
-} from "@/lib/cookies/schemas";
+} from "@/lib/cookies/types";
 
 interface PreferencesContextValue {
   consent: SiteConsent | null;

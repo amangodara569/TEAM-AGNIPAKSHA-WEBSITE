@@ -30,8 +30,20 @@ export function SubsystemSchematic({
 }: SubsystemSchematicProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  // Track which schematic part is hovered or focused to highlight it across SVG and labels
+  // Track mouse/keyboard hover highlight separately from click/tap selection so touch taps do not double-toggle
   const [hoveredPart, setHoveredPart] = useState<string | null>(null);
+  const [selectedPart, setSelectedPart] = useState<string | null>(null);
+  const activePartId = selectedPart ?? hoveredPart;
+
+  // Only enable hover highlights on true hover pointers so mobile taps do not trigger sticky hover
+  const handleHover = (partId: string | null) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover)").matches
+    ) {
+      setHoveredPart(partId);
+    }
+  };
 
   const activeParts =
     parts.length > 0
@@ -60,8 +72,8 @@ export function SubsystemSchematic({
 
           {activeParts.map((part, index) => {
             const d = PART_SHAPES[index % PART_SHAPES.length];
-            const isHighlighted = hoveredPart === part.id;
-            const isDimmed = hoveredPart !== null && !isHighlighted;
+            const isHighlighted = activePartId === part.id;
+            const isDimmed = activePartId !== null && !isHighlighted;
 
             return (
               <motion.path
@@ -78,8 +90,12 @@ export function SubsystemSchematic({
                   delay: index * 0.08,
                   ease: MOTION_EASE,
                 }}
-                onMouseEnter={() => !previewOnly && setHoveredPart(part.id)}
-                onMouseLeave={() => !previewOnly && setHoveredPart(null)}
+                onMouseEnter={() => !previewOnly && handleHover(part.id)}
+                onMouseLeave={() => !previewOnly && handleHover(null)}
+                onClick={() =>
+                  !previewOnly &&
+                  setSelectedPart((prev) => (prev === part.id ? null : part.id))
+                }
                 className={cn(
                   "transition-opacity duration-200",
                   !previewOnly && "cursor-pointer",
@@ -100,17 +116,22 @@ export function SubsystemSchematic({
 
           <div className="flex flex-wrap gap-2">
             {parts.map((part) => {
-              const isHighlighted = hoveredPart === part.id;
+              const isSelected = selectedPart === part.id;
+              const isHighlighted = activePartId === part.id;
               return (
                 <button
                   key={part.id}
                   type="button"
-                  onMouseEnter={() => setHoveredPart(part.id)}
-                  onMouseLeave={() => setHoveredPart(null)}
+                  aria-pressed={isSelected}
+                  onMouseEnter={() => handleHover(part.id)}
+                  onMouseLeave={() => handleHover(null)}
                   onFocus={() => setHoveredPart(part.id)}
                   onBlur={() => setHoveredPart(null)}
+                  onClick={() =>
+                    setSelectedPart((prev) => (prev === part.id ? null : part.id))
+                  }
                   className={cn(
-                    "border px-2.5 py-1 font-mono text-xs uppercase tracking-wider transition-colors duration-200",
+                    "inline-flex min-h-[var(--touch-target)] items-center border px-3 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-200",
                     isHighlighted
                       ? "border-accent text-accent"
                       : "border-border text-muted hover:text-text"

@@ -40,10 +40,10 @@ export function Footer() {
         <Reveal>
           <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-4 lg:col-span-4">
-              <p className="font-display text-xs uppercase tracking-widest text-text">
+              <p className="font-display text-xs font-semibold uppercase tracking-widest text-text">
                 {brandLabel}
               </p>
-              <p className="max-w-sm text-sm leading-relaxed text-muted">
+              <p className="max-w-sm text-sm leading-relaxed text-text/80">
                 {description}
               </p>
             </div>
@@ -52,7 +52,7 @@ export function Footer() {
               aria-label={exploreAriaLabel}
               className="flex flex-col items-start gap-3 lg:col-span-2"
             >
-              <h2 className="mb-1 font-display text-xs uppercase tracking-widest text-text">
+              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-text">
                 {exploreHeading}
               </h2>
               {exploreLinks.map((item) => (
@@ -63,7 +63,7 @@ export function Footer() {
             </nav>
 
             <div className="flex min-w-0 flex-col items-start gap-3 lg:col-span-4">
-              <h2 className="mb-1 font-display text-xs uppercase tracking-widest text-text">
+              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-text">
                 {contactHeading}
               </h2>
               <IconLink
@@ -75,7 +75,7 @@ export function Footer() {
             </div>
 
             <div className="flex flex-col items-start gap-3 lg:col-span-2">
-              <h2 className="mb-1 font-display text-xs uppercase tracking-widest text-text">
+              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-text">
                 {followHeading}
               </h2>
               {followLinks.map((social) => (

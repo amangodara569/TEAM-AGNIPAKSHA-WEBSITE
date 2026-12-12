@@ -1,5 +1,5 @@
 import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { getRedisClient } from "@/lib/redis";
 
 export interface RateLimitResult {
   success: boolean;
@@ -15,15 +15,14 @@ let upstashLimiter: Ratelimit | null | undefined;
 function getUpstashLimiter(): Ratelimit | null {
   if (upstashLimiter !== undefined) return upstashLimiter;
 
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) {
+  const redis = getRedisClient();
+  if (!redis) {
     upstashLimiter = null;
     return null;
   }
 
   upstashLimiter = new Ratelimit({
-    redis: new Redis({ url, token }),
+    redis,
     limiter: Ratelimit.slidingWindow(10, "60 s"),
     analytics: false,
   });
@@ -38,12 +37,22 @@ export async function checkRateLimit(
 ): Promise<RateLimitResult> {
   const remote = getUpstashLimiter();
   if (remote) {
-    const res = await remote.limit(key);
-    return {
-      success: res.success,
-      remaining: res.remaining,
-      reset: res.reset,
-    };
+    try {
+      // Bound remote Redis latency so unreachable networks fall back to memory within 800ms.
+      const res = await Promise.race([
+        remote.limit(key),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error("Rate limit timeout")), 800)
+        ),
+      ]);
+      return {
+        success: res.success,
+        remaining: res.remaining,
+        reset: res.reset,
+      };
+    } catch {
+      // Fall back to in-memory rate limiting if Upstash Redis is unreachable.
+    }
   }
 
   const now = Date.now();

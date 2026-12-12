@@ -48,10 +48,10 @@ export function ProjectsShell({ category }: ProjectsShellProps) {
                   href={cat.href}
                   aria-current={isCurrent ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-full border px-5 font-display text-xs uppercase tracking-widest transition-colors duration-200",
+                    "inline-flex min-h-11 items-center gap-2 rounded-full border px-5 font-display text-xs font-semibold uppercase tracking-widest transition-colors duration-200",
                     isCurrent
                       ? "border-accent bg-accent-soft text-text"
-                      : "border-border text-muted hover:border-text/40 hover:text-text"
+                      : "border-border text-text/85 hover:border-text/40 hover:text-text"
                   )}
                 >
                   <span>{cat.label}</span>
@@ -71,12 +71,8 @@ export function ProjectsShell({ category }: ProjectsShellProps) {
             </div>
 
             <div className="space-y-24 lg:col-span-9">
-              {items.map((item, index) => (
-                <ProjectBlueprint
-                  key={item.id}
-                  item={item}
-                  priority={index === 0}
-                />
+              {items.map((item) => (
+                <ProjectBlueprint key={item.id} item={item} />
               ))}
             </div>
           </div>

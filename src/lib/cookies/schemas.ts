@@ -6,6 +6,13 @@ import {
   MAX_TOP_SECTIONS,
   type KnownSectionId,
 } from "@/lib/cookies/constants";
+import {
+  DEFAULT_PREFS,
+  incrementTopSections,
+  type ConsentInput,
+  type SiteConsent,
+  type SitePrefs,
+} from "@/lib/cookies/types";
 
 const sectionIdSchema = z.enum(KNOWN_SECTIONS as [KnownSectionId, ...KnownSectionId[]]);
 
@@ -26,9 +33,6 @@ export const consentInputSchema = z
     analytics: z.boolean(),
   })
   .strict();
-
-export type SiteConsent = z.infer<typeof consentSchema>;
-export type ConsentInput = z.infer<typeof consentInputSchema>;
 
 const knownSectionSet = new Set<string>(KNOWN_SECTIONS);
 
@@ -56,27 +60,4 @@ export const prefsSchema = z
     { message: "Preferences cookie exceeds size limit." }
   );
 
-export type SitePrefs = z.infer<typeof prefsSchema>;
-
-export const DEFAULT_PREFS: SitePrefs = {
-  motion: "auto",
-  slideshowAutoplay: true,
-  topSections: {},
-};
-
-// Increment a section's visit count and keep only the top 6 most-visited sections.
-export function incrementTopSections(
-  current: Partial<Record<KnownSectionId, number>>,
-  sectionId: KnownSectionId
-): Partial<Record<KnownSectionId, number>> {
-  const next: Partial<Record<KnownSectionId, number>> = {
-    ...current,
-    [sectionId]: Math.min(10_000, (current[sectionId] ?? 0) + 1),
-  };
-
-  const sorted = Object.entries(next)
-    .sort(([, a], [, b]) => (b ?? 0) - (a ?? 0))
-    .slice(0, MAX_TOP_SECTIONS);
-
-  return Object.fromEntries(sorted) as Partial<Record<KnownSectionId, number>>;
-}
+export { DEFAULT_PREFS, incrementTopSections, type ConsentInput, type SiteConsent, type SitePrefs };

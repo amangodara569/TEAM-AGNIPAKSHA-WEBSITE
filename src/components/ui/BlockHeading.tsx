@@ -5,12 +5,12 @@ interface BlockHeadingProps {
   className?: string;
 }
 
-// Shared large uppercase block heading for sub-blocks like Mission and Vision
+// Shared large uppercase block heading scaling cleanly on small phones via theme token
 export function BlockHeading({ children, className }: BlockHeadingProps) {
   return (
     <h3
       className={cn(
-        "font-display text-3xl leading-none uppercase tracking-wide text-text md:text-5xl lg:text-6xl",
+        "break-words font-display text-[length:var(--heading-block)] leading-none uppercase tracking-wide text-text",
         className
       )}
     >

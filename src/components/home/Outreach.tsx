@@ -10,7 +10,7 @@ export function Outreach() {
   const { eyebrow, title, items } = homeContent.outreach;
 
   return (
-    <Section id="outreach" tone="base" className="border-t border-border">
+    <Section id="outreach" tone="base" belowFold className="border-t border-border">
       <Container>
         <Reveal>
           <SectionHeading eyebrow={eyebrow} title={title} />

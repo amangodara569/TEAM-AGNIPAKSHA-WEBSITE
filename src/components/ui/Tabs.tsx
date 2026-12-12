@@ -91,7 +91,7 @@ export function Tabs({
               <span className="block font-mono text-xs tracking-widest text-muted">
                 {item.number}
               </span>
-              <span className="mt-4 block font-display text-lg uppercase tracking-wide text-text">
+              <span className="mt-4 block font-display text-lg font-semibold uppercase tracking-wide text-text">
                 {item.label}
               </span>
               <span className="mt-2 block text-sm text-muted">
@@ -116,8 +116,64 @@ export function Tabs({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-2 lg:grid-cols-12">
-      <div className="relative border border-border bg-bg-alt p-6 md:p-8 lg:col-span-8">
+    <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+      {/* On mobile, show horizontally scrollable snap tabs above the detail panel for thumb switching */}
+      <div
+        role="tablist"
+        aria-label="Rocket subsystems"
+        className="no-scrollbar order-first flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 lg:order-last lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0"
+      >
+        {items.map((item, index) => {
+          const isSelected = item.id === activeItem.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={(e) => {
+                onChange(isSelected ? null : item.id);
+                e.currentTarget.scrollIntoView({
+                  behavior: prefersReducedMotion ? "auto" : "smooth",
+                  inline: "center",
+                  block: "nearest",
+                });
+              }}
+              onKeyDown={(e) => handleTabKeyDown(e, index)}
+              className={cn(
+                "flex min-h-[var(--touch-target)] shrink-0 snap-start items-center justify-between gap-3 border px-4 py-2.5 text-left transition-colors duration-200 lg:min-h-14 lg:flex-1 lg:px-5 lg:py-3",
+                isSelected
+                  ? "border-accent bg-surface text-text"
+                  : "border-border bg-bg-alt text-text/85 hover:border-text/40 hover:text-text"
+              )}
+            >
+              <span className="flex items-center gap-3 lg:gap-4">
+                <span
+                  className={cn(
+                    "font-mono text-xs tracking-widest",
+                    isSelected ? "text-accent" : "text-muted"
+                  )}
+                >
+                  {item.number}
+                </span>
+                <span className="font-display text-xs font-semibold uppercase tracking-wider whitespace-nowrap">
+                  {item.label}
+                </span>
+              </span>
+
+              <Plus
+                aria-hidden="true"
+                className={cn(
+                  "h-4 w-4 shrink-0 transition-transform duration-300",
+                  isSelected && "rotate-45 text-accent"
+                )}
+              />
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="relative min-w-0 border border-border bg-bg-alt p-5 sm:p-6 md:p-8 lg:col-span-8">
         <div className="mb-6 flex justify-end">
           <Button
             variant="ghost"
@@ -142,54 +198,6 @@ export function Tabs({
             {renderPanel(activeItem)}
           </motion.div>
         </AnimatePresence>
-      </div>
-
-      <div
-        role="tablist"
-        aria-label="Rocket subsystems"
-        className="flex flex-col gap-2 lg:col-span-4"
-      >
-        {items.map((item, index) => {
-          const isSelected = item.id === activeItem.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => onChange(isSelected ? null : item.id)}
-              onKeyDown={(e) => handleTabKeyDown(e, index)}
-              className={cn(
-                "flex min-h-14 flex-1 items-center justify-between gap-4 border px-5 py-3 text-left transition-colors duration-200",
-                isSelected
-                  ? "border-accent bg-surface text-text"
-                  : "border-border bg-bg-alt text-muted hover:border-text/40 hover:text-text"
-              )}
-            >
-              <span className="flex items-center gap-4">
-                <span
-                  className={cn(
-                    "font-mono text-xs tracking-widest",
-                    isSelected ? "text-accent" : "text-muted"
-                  )}
-                >
-                  {item.number}
-                </span>
-                <span className="font-display text-xs uppercase tracking-wider">
-                  {item.label}
-                </span>
-              </span>
-
-              <Plus
-                aria-hidden="true"
-                className={cn(
-                  "h-4 w-4 shrink-0 transition-transform duration-300",
-                  isSelected && "rotate-45 text-accent"
-                )}
-              />
-            </button>
-          );
-        })}
       </div>
     </div>
   );

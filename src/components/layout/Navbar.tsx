@@ -7,16 +7,29 @@ import { ChevronDown } from "lucide-react";
 import { homeContent } from "@/content/home";
 import { cn } from "@/lib/utils";
 
+// Keep navbar links full brightness and semibold so thin display glyphs stay legible on OLED black
 const NAV_LINK_CLASS =
-  "relative inline-flex items-center gap-1.5 py-2.5 font-display text-[10px] leading-none tracking-[0.11em] uppercase whitespace-nowrap text-text/78 transition-colors duration-200 hover:text-text after:absolute after:inset-x-0 after:bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-text after:transition-transform after:duration-250 after:ease-out hover:after:scale-x-100";
+  "relative inline-flex min-h-[var(--touch-target)] items-center gap-1.5 py-2 font-display text-xs font-semibold leading-none tracking-[0.1em] uppercase whitespace-nowrap text-text transition-colors duration-200 hover:text-accent after:absolute after:inset-x-0 after:bottom-1 after:h-[2px] after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-250 after:ease-out hover:after:scale-x-100";
 
+// Global fixed header with compact mobile bar, safe-area padding, and focus-trapped drawer
 export function Navbar() {
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Close menus during render when the route changes (handles link clicks and back/forward navigation)
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setDropdownOpen(false);
+    setMobileOpen(false);
+  }
+
+  // Track page scroll passively so header backdrop strengthens without blocking scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -24,6 +37,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close dropdown and mobile drawer on Escape, outside click, or browser back gesture
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -39,38 +53,89 @@ export function Navbar() {
         setDropdownOpen(false);
       }
     };
+    const onPopState = () => {
+      setDropdownOpen(false);
+      setMobileOpen(false);
+    };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("popstate", onPopState);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("popstate", onPopState);
     };
   }, []);
 
+  // Lock background scroll and trap keyboard focus inside the mobile drawer while open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    document.documentElement.style.overflow = mobileOpen ? "hidden" : "";
+
+    if (!mobileOpen) {
+      return () => {
+        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
+      };
+    }
+
+    const drawer = drawerRef.current;
+    const focusables = drawer?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    focusables?.[0]?.focus();
+
+    const onTrapKey = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !focusables || focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onTrapKey);
+    const triggerButton = menuButtonRef.current;
+
     return () => {
+      document.removeEventListener("keydown", onTrapKey);
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      triggerButton?.focus();
     };
   }, [mobileOpen]);
+
+  // Only trigger hover open/close on mouse devices so touch screens use click cleanly
+  const handleDropdownHover = (open: boolean) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover)").matches
+    ) {
+      setDropdownOpen(open);
+    }
+  };
 
   const { nav } = homeContent;
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 h-[88px]">
+      <header className="fixed inset-x-0 top-0 z-50 h-[calc(var(--nav-height)+env(safe-area-inset-top,0px))]">
         <div
           aria-hidden="true"
           className={cn(
-            "site-header-backdrop pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+46px)]",
+            "site-header-backdrop pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+32px)] md:h-[calc(100%+46px)]",
             scrolled && "is-solid"
           )}
         />
-        <div className="flex h-full items-center gap-7 px-[var(--gutter)] pt-3">
+        <div className="flex h-full items-center gap-6 px-[var(--gutter)] pt-[env(safe-area-inset-top,0px)] md:pt-2">
           <Link
             href="/"
             aria-label={`${nav.brandLabel} - ${nav.homeAriaLabel}`}
-            className="shrink-0 font-display text-xs tracking-[0.14em] uppercase text-text"
+            className="inline-flex min-h-[var(--touch-target)] shrink-0 items-center font-display text-sm font-semibold tracking-[0.12em] uppercase text-text"
           >
             {nav.brandLabel}
           </Link>
@@ -85,8 +150,8 @@ export function Navbar() {
                   key={item.label}
                   ref={dropdownRef}
                   className="relative"
-                  onMouseEnter={() => setDropdownOpen(true)}
-                  onMouseLeave={() => setDropdownOpen(false)}
+                  onMouseEnter={() => handleDropdownHover(true)}
+                  onMouseLeave={() => handleDropdownHover(false)}
                 >
                   <button
                     type="button"
@@ -109,7 +174,7 @@ export function Navbar() {
                   </button>
                   <div
                     className={cn(
-                      "absolute top-[calc(100%+10px)] -left-4 min-w-[210px] border border-border bg-bg/85 py-2 backdrop-blur-xl backdrop-saturate-150 transition-all duration-200",
+                      "absolute top-[calc(100%+8px)] -left-4 min-w-[210px] border border-border bg-bg/95 py-2 transition-all duration-200 md:backdrop-blur-xl md:backdrop-saturate-150",
                       dropdownOpen
                         ? "visible translate-y-0 opacity-100"
                         : "invisible translate-y-1.5 opacity-0"
@@ -120,7 +185,7 @@ export function Navbar() {
                         key={sub.label}
                         href={sub.href}
                         onClick={() => setDropdownOpen(false)}
-                        className="block px-5 py-2.5 font-display text-[9px] leading-none tracking-[0.1em] uppercase text-muted transition-colors duration-200 hover:bg-white/7 hover:text-text"
+                        className="flex min-h-[var(--touch-target)] items-center px-5 font-display text-[11px] font-semibold leading-none tracking-[0.09em] uppercase text-text/90 transition-colors duration-200 hover:bg-white/7 hover:text-accent"
                       >
                         {sub.label}
                       </Link>
@@ -143,6 +208,7 @@ export function Navbar() {
           </nav>
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
@@ -150,7 +216,7 @@ export function Navbar() {
               mobileOpen ? nav.closeMenuAriaLabel : nav.openMenuAriaLabel
             }
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="ml-auto flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-[5px] md:hidden"
+            className="ml-auto flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] flex-col items-center justify-center gap-[5px] md:hidden"
           >
             <span
               className={cn(
@@ -186,19 +252,25 @@ export function Navbar() {
       />
 
       <nav
+        ref={drawerRef}
         id="mobile-nav-drawer"
         aria-label={nav.mobileAriaLabel}
+        aria-hidden={!mobileOpen}
         className={cn(
-          "fixed inset-y-0 right-0 z-60 flex w-[min(320px,82vw)] flex-col gap-1 bg-bg/90 px-8 pt-24 pb-8 backdrop-blur-2xl backdrop-saturate-150 transition-transform duration-350 ease-out md:hidden",
-          mobileOpen ? "translate-x-0" : "translate-x-full"
+          "fixed inset-y-0 right-0 z-60 flex w-[min(320px,84vw)] flex-col gap-1 overflow-y-auto overscroll-contain bg-bg/98 px-6 pt-[calc(var(--nav-height)+1.25rem+env(safe-area-inset-top,0px))] pb-[calc(2rem+env(safe-area-inset-bottom,0px))] transition-transform duration-300 ease-out md:hidden",
+          mobileOpen ? "visible translate-x-0" : "invisible translate-x-full"
         )}
       >
         {nav.links.map((item) => (
           <div key={item.label} className="flex flex-col">
             <Link
               href={item.href}
+              tabIndex={mobileOpen ? 0 : -1}
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center font-display text-xs tracking-[0.11em] uppercase text-text/85 transition-colors hover:text-text"
+              className={cn(
+                "flex min-h-[var(--touch-target)] items-center font-display text-xs font-semibold tracking-[0.11em] uppercase transition-colors hover:text-accent",
+                pathname === item.href ? "text-accent" : "text-text"
+              )}
             >
               {item.label}
             </Link>
@@ -208,8 +280,12 @@ export function Navbar() {
                   <Link
                     key={sub.label}
                     href={sub.href}
+                    tabIndex={mobileOpen ? 0 : -1}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center font-display text-[10px] tracking-[0.1em] uppercase text-muted transition-colors hover:text-text"
+                    className={cn(
+                      "flex min-h-[var(--touch-target)] items-center font-display text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors hover:text-accent",
+                      pathname === sub.href ? "text-accent" : "text-text/85"
+                    )}
                   >
                     {sub.label}
                   </Link>
