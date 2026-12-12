@@ -1,34 +1,76 @@
-# Dependencies
+# Dependencies: installed packages and Yarn cache files stay off GitHub
 node_modules/
+.pnp
+.pnp.js
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
 
-# Next.js build output
+# Next.js build: compiled output and TypeScript incremental cache
 .next/
 out/
+dist/
 build/
-
-# TypeScript
-next-env.d.ts
 *.tsbuildinfo
 
-# Environment files
+# Secrets and env: never commit keys, certificates, or local env files
 .env
-.env.local
-.env.*.local
+.env.*
+# Keep the empty template tracked so contributors know which variables exist
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+secrets/
 
-# Testing & coverage
+# Tests and reports: generated test artifacts, coverage, and Lighthouse outputs
 coverage/
 playwright-report/
 test-results/
+blob-report/
+playwright/.cache/
 .lighthouseci/
+lhci-reports/
+.nyc_output/
 
-# Vercel & logs
-.vercel
+# Deployment tools: local Vercel and Turborepo state
+.vercel/
+.turbo/
+
+# Cache and logs: linter caches and package manager debug logs
+cache/
+.eslintcache
+*.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 
-# OS files
+# OS and editor junk: system metadata and personal editor folders
 .DS_Store
 Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# AI and agent tools: ignore local tool caches/scratch while keeping AGENTS.md tracked
+/.agent/
+/.gemini/
+/.claude/
+/.cursor/
+
+# Local data: local SQLite/dev databases and temporary scratch files
+*.db
+*.sqlite
+prisma/dev.db
+*.local.json
+tmp/
+.tmp/
+
+# Husky: ignore generated helper scripts while keeping actual hook files tracked
+.husky/_/
+
+# Generated type files: Next.js auto-generates this file during build/typegen
+next-env.d.ts
