@@ -113,9 +113,22 @@ export function MemberCard({
           <p className="max-w-prose text-sm leading-relaxed text-muted">
             {member.bio}
           </p>
-          {member.linkedinUrl ? (
-            <div className="pt-2">
-              <IconLink href={member.linkedinUrl} label="LinkedIn" />
+          {/* Render available contact/social links for Team Lead and Department Heads */}
+          {member.linkedinUrl || member.instagramUrl || member.email ? (
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              {member.linkedinUrl && (
+                <IconLink href={member.linkedinUrl} label="LinkedIn" />
+              )}
+              {member.instagramUrl && (
+                <IconLink href={member.instagramUrl} label="Instagram" />
+              )}
+              {member.email && (
+                <IconLink
+                  href={`mailto:${member.email}`}
+                  label="Email"
+                  icon={<Mail aria-hidden="true" className="h-4 w-4" />}
+                />
+              )}
             </div>
           ) : (
             <span className="inline-block pt-2 font-mono text-xs uppercase tracking-widest text-muted">

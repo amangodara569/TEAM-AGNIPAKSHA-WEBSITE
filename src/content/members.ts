@@ -35,6 +35,19 @@ function createMemberSlots(prefix: string): readonly Member[] {
   }));
 }
 
+// Edit Propulsion Lead details here (add photo under public/images/members/ and replace sample links)
+export const propulsionLead: Member = {
+  id: "propulsion-head",
+  name: "Shreyas Hiregoudar",
+  role: "Propulsion Lead",
+  batch: "2024",
+  bio:"kalwa ",
+  photoSrc: undefined, // Add a file under public/images/members/ and set e.g. "/images/members/shreyas.webp"
+  email: "shreyas.24bas10056@vitbhopal.ac.in",
+  linkedinUrl: "https://www.linkedin.com/in/shreyas-hiregoudar-0958b22a0",
+  instagramUrl: "https://www.instagram.com/shreyas.propulsion",
+};
+
 export const membersContent = {
   meta: {
     title: "Members | Team Agnipaksha",
@@ -67,14 +80,32 @@ export const membersContent = {
       id: "propulsion",
       eyebrow: "01",
       title: "*Propulsion*",
-      head: {
-        id: "propulsion-head",
-        name: "[Head Name]",
-        role: "Head",
-        batch: "2026",
-        bio: "[Short bio]",
-      },
-      members: createMemberSlots("propulsion"),
+      head: propulsionLead,
+      // Place real department members first, followed by remaining placeholder slots
+      members: [
+        {
+          id: "propulsion-nishita-khadilkar",
+          name: "Nishita Khadilkar",
+          role: "Member",
+          batch: "2025",
+          bio: "[Short bio]",
+          email: "nishita.25bas10081@vitbhopal.ac.in",
+          linkedinUrl:
+            "https://www.linkedin.com/in/nishita-khadilkar-42a389272",
+          instagramUrl: "https://www.instagram.com/nishitakhadilkar",
+        },
+        {
+          id: "propulsion-sagar-bhagwani",
+          name: "Sagar Bhagwani",
+          role: "Member",
+          batch: "2024",
+          bio: "[Short bio]",
+          email: "sagar.24bas10013@vitbhopal.ac.in",
+          linkedinUrl: "https://www.linkedin.com/in/sagar-bhagwani-a978b7342",
+          instagramUrl: "https://www.instagram.com/sagar_pvt_1728",
+        },
+        ...createMemberSlots("propulsion").slice(2),
+      ],
     },
     {
       id: "simulations",
@@ -87,7 +118,21 @@ export const membersContent = {
         batch: "2026",
         bio: "[Short bio]",
       },
-      members: createMemberSlots("simulations"),
+      // Place real department members first, followed by remaining placeholder slots
+      members: [
+        {
+          id: "simulations-harshvardhan-singh",
+          name: "Harshvardhan Singh",
+          role: "Member",
+          batch: "2026",
+          bio: "[Short bio]",
+          email: "harshsingh.isb@gmail.com",
+          linkedinUrl:
+            "https://www.linkedin.com/in/harshvardhan-singh-aa9a5326a",
+          instagramUrl: "https://www.instagram.com/real_harshu17",
+        },
+        ...createMemberSlots("simulations").slice(1),
+      ],
     },
     {
       id: "avionics",
@@ -100,7 +145,19 @@ export const membersContent = {
         batch: "2026",
         bio: "[Short bio]",
       },
-      members: createMemberSlots("avionics"),
+      // Place real department members first, followed by remaining placeholder slots
+      members: [
+        {
+          id: "avionics-madhu-sah",
+          name: "Madhu",
+          role: "Member",
+          batch: "2026",
+          bio: "[Short bio]",
+          linkedinUrl: "https://www.linkedin.com/in/madhu-sah-67b478380",
+          instagramUrl: "https://www.instagram.com/themadhusah",
+        },
+        ...createMemberSlots("avionics").slice(1),
+      ],
     },
     {
       id: "structures-aerodynamics",
@@ -113,7 +170,40 @@ export const membersContent = {
         batch: "2026",
         bio: "[Short bio]",
       },
-      members: createMemberSlots("structures"),
+      // Place real department members first, followed by remaining placeholder slots
+      members: [
+        {
+          id: "structures-tanishq-loharuka",
+          name: "Tanishq Loharuka",
+          role: "Member",
+          batch: "2025",
+          bio: "[Short bio]",
+          email: "tanishq.25bme10004@vitbhopal.ac.in",
+          linkedinUrl:
+            "https://www.linkedin.com/in/tanishqloharuka606825362",
+          instagramUrl: "https://www.instagram.com/tanishqloharuka",
+        },
+        {
+          id: "structures-yash-rane",
+          name: "Yash Rane",
+          role: "Member",
+          batch: "2025",
+          bio: "[Short bio]",
+          email: "yash.25bas10042@vitbhopal.ac.in",
+          linkedinUrl: "https://www.linkedin.com/in/raneyash21/",
+          instagramUrl: "https://www.instagram.com/yashr4ne/",
+        },
+        {
+          id: "structures-uttam-savaliya",
+          name: "Uttam Savaliya",
+          role: "Member",
+          batch: "2026",
+          bio: "[Short bio]",
+          linkedinUrl: "https://www.linkedin.com/in/uttam-savaliya-3b0839378",
+          instagramUrl: "https://www.instagram.com/uttam_savaliya_07_",
+        },
+        ...createMemberSlots("structures").slice(3),
+      ],
     },
     {
       id: "software-groundstation",
@@ -126,7 +216,20 @@ export const membersContent = {
         batch: "2026",
         bio: "[Short bio]",
       },
-      members: createMemberSlots("software"),
+      // Place real department members first, followed by remaining placeholder slots
+      members: [
+        {
+          id: "software-kalash-srivastava",
+          name: "Kalash Srivastava",
+          role: "Member",
+          batch: "2026",
+          bio: "[Short bio]",
+          linkedinUrl:
+            "https://www.linkedin.com/in/kalash-srivastava-75a848426",
+          email: "kalash.26bce10792@vitbhopal.ac.in",
+        },
+        ...createMemberSlots("software").slice(1),
+      ],
     },
   ] satisfies readonly MemberGroup[],
 } as const;
