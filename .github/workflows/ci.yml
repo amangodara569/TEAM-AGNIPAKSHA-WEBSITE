@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 25
     steps:
       # Check out repository using Node 24 action runtime.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # Set up Node 22 LTS matching package.json engines using Node 24 action runtime.
       - uses: actions/setup-node@v5
