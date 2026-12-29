@@ -21,10 +21,41 @@ function getClientIp(request: NextRequest): string {
   return request.headers.get("x-real-ip") ?? "unknown";
 }
 
-// Build an allow-listed Host set from NEXT_PUBLIC_SITE_URL plus local dev/test hosts.
+// All production domains that are allowed to serve this site.
+// Add any new custom domain here so our Host security check does not block it.
+const PRODUCTION_HOSTS = [
+  "agnipaksha.space",
+  "www.agnipaksha.space",
+  "team-agnipaksha.vercel.app",
+];
+
+// Build an allow-listed Host set from our verified domains, env vars, and local dev/test hosts.
 function getAllowedHosts(): Set<string> {
+  // Read the main site URL from env (e.g. "https://agnipaksha.space") and extract its host.
   const siteHost = new URL(getEnv().NEXT_PUBLIC_SITE_URL).host.toLowerCase();
-  return new Set([siteHost, "localhost", "127.0.0.1"]);
+
+  // Include both the bare domain and its "www." version automatically.
+  const siteHostPair = siteHost.startsWith("www.")
+    ? siteHost.slice(4)
+    : `www.${siteHost}`;
+
+  // Vercel automatically sets these hostnames for preview and production deployments.
+  const vercelHosts = [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]
+    .filter((host): host is string => Boolean(host))
+    .map((host) => host.toLowerCase());
+
+  return new Set([
+    siteHost,
+    siteHostPair,
+    ...PRODUCTION_HOSTS,
+    ...vercelHosts,
+    "localhost",
+    "127.0.0.1",
+  ]);
 }
 
 // Build per-request CSP with a cryptographic nonce for scripts.

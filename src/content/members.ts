@@ -41,12 +41,64 @@ export const propulsionLead: Member = {
   name: "Shreyas Hiregoudar",
   role: "Propulsion Lead",
   batch: "2024",
-  bio:"kalwa ",
+  bio: "kalwa ",
   photoSrc: undefined, // Add a file under public/images/members/ and set e.g. "/images/members/shreyas.webp"
   email: "shreyas.24bas10056@vitbhopal.ac.in",
   linkedinUrl: "https://www.linkedin.com/in/shreyas-hiregoudar-0958b22a0",
   instagramUrl: "https://www.instagram.com/shreyas.propulsion",
 };
+// Edit Simulations Lead details here (add photo under public/images/members/)
+export const simulationsLead: Member = {
+  id: "simulations-head",
+  name: "Soham Choudhary",
+  role: "Simulations Lead",
+  batch: "2024",
+  bio: "simulations leader ",
+  photoSrc: undefined,
+  email: "soham.24bas10028@vitbhopal.ac.in",
+  linkedinUrl: "",
+  instagramUrl: "",
+};
+
+// Edit Avionics Lead details here (add photo under public/images/members/)
+export const avionicsLead: Member = {
+  id: "avionics-head",
+  name: "Kushagra Srivastava",
+  role: "Avionics Lead",
+  batch: "2024",
+  bio: "clg email, linkedin, instagram not present",
+  photoSrc: undefined,
+  email: "kushagra.24bec10052@vitbhopal.ac.in",
+  linkedinUrl: "",
+  instagramUrl: "",
+};
+
+// Edit Structures and Aerodynamics Lead details here (add photo under public/images/members/)
+export const structuresLead: Member = {
+  id: "structures-head",
+  name: "Anushka Pandey",
+  role: "Structures Lead",
+  batch: "2024",
+  bio: "clg email, linkedin, instagram not present",
+  photoSrc: undefined,
+  email: "anushka.24bas10056@vitbhopal.ac.in",
+  linkedinUrl: "",
+  instagramUrl: "",
+};
+
+// Edit Software & Groundstation Lead details here (add photo under public/images/members/)
+export const softwareLead: Member = {
+  id: "software-head",
+  name: "Aman Godara",
+  role: "Software & Groundstation Lead",
+  batch: "2024",
+  bio: "[Short bio]",
+  photoSrc: undefined,
+  email: undefined,
+  linkedinUrl: undefined,
+  instagramUrl: undefined,
+};
+
 
 export const membersContent = {
   meta: {
@@ -111,13 +163,7 @@ export const membersContent = {
       id: "simulations",
       eyebrow: "02",
       title: "*Simulations*",
-      head: {
-        id: "simulations-head",
-        name: "[Head Name]",
-        role: "Head",
-        batch: "2026",
-        bio: "[Short bio]",
-      },
+      head: simulationsLead,
       // Place real department members first, followed by remaining placeholder slots
       members: [
         {
@@ -138,13 +184,7 @@ export const membersContent = {
       id: "avionics",
       eyebrow: "03",
       title: "*Avionics*",
-      head: {
-        id: "avionics-head",
-        name: "[Head Name]",
-        role: "Head",
-        batch: "2026",
-        bio: "[Short bio]",
-      },
+      head: avionicsLead,
       // Place real department members first, followed by remaining placeholder slots
       members: [
         {
@@ -163,13 +203,7 @@ export const membersContent = {
       id: "structures-aerodynamics",
       eyebrow: "04",
       title: "Structures and *Aerodynamics*",
-      head: {
-        id: "structures-head",
-        name: "[Head Name]",
-        role: "Head",
-        batch: "2026",
-        bio: "[Short bio]",
-      },
+      head: structuresLead,
       // Place real department members first, followed by remaining placeholder slots
       members: [
         {
@@ -209,13 +243,7 @@ export const membersContent = {
       id: "software-groundstation",
       eyebrow: "05",
       title: "Software & *Groundstation*",
-      head: {
-        id: "software-head",
-        name: "[Head Name]",
-        role: "Head",
-        batch: "2026",
-        bio: "[Short bio]",
-      },
+      head: softwareLead,
       // Place real department members first, followed by remaining placeholder slots
       members: [
         {
