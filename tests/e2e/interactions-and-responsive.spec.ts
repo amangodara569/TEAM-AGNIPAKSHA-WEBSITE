@@ -5,11 +5,11 @@ test.describe("Home and Blog interactions", () => {
   test("hero slideshow manual controls update counter and Explore/Scroll anchors exist", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
-    const counter = page.locator("text=/01 \\/ 06/");
+    const counter = page.locator("text=/01 \\/ 04/");
     await expect(counter).toBeVisible();
 
     await page.getByRole("button", { name: "Next slide" }).click();
-    await expect(page.locator("text=/02 \\/ 06/")).toBeVisible();
+    await expect(page.locator("text=/02 \\/ 04/")).toBeVisible();
 
     await expect(page.locator("#log")).toBeAttached();
     await expect(page.locator("#mission")).toBeAttached();
@@ -80,9 +80,9 @@ test.describe("Responsive and reduced motion", () => {
     const page = await context.newPage();
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
-    await expect(page.locator("text=/01 \\/ 06/")).toBeVisible();
+    await expect(page.locator("text=/01 \\/ 04/")).toBeVisible();
     await page.waitForTimeout(1500);
-    await expect(page.locator("text=/01 \\/ 06/")).toBeVisible();
+    await expect(page.locator("text=/01 \\/ 04/")).toBeVisible();
 
     await context.close();
   });

@@ -117,7 +117,7 @@ test.describe("Mobile interactions and UX", () => {
     page,
   }) => {
     await page.goto("/", { waitUntil: "load" });
-    await expect(page.locator("text=/01 \\/ 06/")).toBeVisible();
+    await expect(page.locator("text=/01 \\/ 04/")).toBeVisible();
 
     const carousel = page.getByRole("region", { name: "Hero slideshow" });
     const touchAction = await carousel.evaluate(
@@ -144,7 +144,7 @@ test.describe("Mobile interactions and UX", () => {
         })
       );
     });
-    await expect(page.locator("text=/02 \\/ 06/")).toBeVisible();
+    await expect(page.locator("text=/02 \\/ 04/")).toBeVisible();
 
     // Vertical scroll must still advance page scrollY cleanly.
     await page.evaluate(() => window.scrollTo(0, 500));

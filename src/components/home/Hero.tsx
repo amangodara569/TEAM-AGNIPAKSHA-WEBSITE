@@ -19,7 +19,8 @@ function padTwo(value: number): string {
 // Full-screen Hero section with background slideshow, staggered intro, and scroll cue
 export function Hero() {
   const {
-    heroLabel,
+    // Commented out while heroLabel is hidden in src/content/home.ts
+    // heroLabel,
     heroHeadline,
     heroSubline,
     ctaLabel,
@@ -58,7 +59,7 @@ export function Hero() {
           {/* Render hero intro immediately (no initial opacity:0) so LCP paints on first frame */}
           <Reveal immediate>
             <p className="flex items-center gap-4 font-display text-xs uppercase tracking-widest text-text">
-              <span>{heroLabel}</span>
+              {/* <span>{heroLabel}</span> */}
               <span className="font-mono text-accent">{counterText}</span>
             </p>
           </Reveal>

@@ -103,21 +103,37 @@ export const homeContent = {
     ] satisfies readonly NavItem[],
   },
   hero: {
-    heroLabel: "[Team Name]",
-    heroHeadline: "[Hero Headline]",
-    heroSubline: "[Hero Subline]",
+    // Commented out so the small team name eyebrow does not show above the headline
+    // heroLabel: "[Team Name]",
+    heroHeadline: "MEET AGNIPAKSHA",
+    heroSubline: "STUDENT ROCKETRY TEAM",
     ctaLabel: "Explore",
     ctaHref: "#log",
     scrollLabel: "Scroll",
     scrollHref: "#mission",
     scrollAriaLabel: "Scroll to mission and vision",
+    // Hero background slides pointing to the photos saved in public/images/home/
     heroSlides: [
-      { label: "Hero Image 1" },
-      { label: "Hero Image 2" },
-      { label: "Hero Image 3" },
-      { label: "Hero Image 4" },
-      { label: "Hero Image 5" },
-      { label: "Hero Image 6" },
+      {
+        label: "Hero Image 1",
+        src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.04.jpeg",
+        alt: "Team Agnipaksha rocketry showcase 1",
+      },
+      {
+        label: "Hero Image 2",
+        src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05.jpeg",
+        alt: "Team Agnipaksha rocketry showcase 2",
+      },
+      {
+        label: "Hero Image 3",
+        src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05 (1).jpeg",
+        alt: "Team Agnipaksha rocketry showcase 3",
+      },
+      {
+        label: "Hero Image 4",
+        src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05 (2).jpeg",
+        alt: "Team Agnipaksha rocketry showcase 4",
+      },
     ],
   },
   missionVision: {
