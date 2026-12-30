@@ -209,6 +209,19 @@
   }
 }
 
+/* On desktop screens, stretch the hero container to full viewport height while letting phones stack cleanly */
+@media (min-width: 768px) {
+  .hero-desktop-h {
+    min-height: 100vh;
+  }
+
+  @supports (height: 100svh) {
+    .hero-desktop-h {
+      min-height: 100svh;
+    }
+  }
+}
+
 /* Skip off-screen layout and paint work for below-the-fold sections without causing CLS */
 @supports (content-visibility: auto) {
   .below-fold-section {

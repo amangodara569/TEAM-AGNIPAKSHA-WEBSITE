@@ -37,13 +37,14 @@ export function Hero() {
   const counterText = `${padTwo(slideIndex + 1)} / ${padTwo(heroSlides.length)}`;
 
   return (
-    // Use hero-min-h (100svh with 100vh fallback) so the browser bar never clips controls
+    // Stack photo above text on mobile so widescreen photos are uncropped; full-screen overlay on desktop
     <Section
       id="top"
       fullBleed
-      className="hero-min-h relative flex items-center overflow-hidden pt-[calc(var(--nav-height)+1.5rem)] pb-24"
+      className="hero-desktop-h relative flex flex-col overflow-hidden pt-[calc(var(--nav-height)+env(safe-area-inset-top,0px))] pb-14 md:flex-row md:items-center md:pt-[calc(var(--nav-height)+1.5rem)] md:pb-24"
     >
-      <div className="absolute inset-0">
+      {/* Keep a 16:9 frame on mobile so team photos look just like the original image without zooming */}
+      <div className="relative aspect-video w-full shrink-0 md:aspect-auto md:absolute md:inset-0 md:h-full">
         {/* Disable pauseOnHover on the full-screen background so cursor position does not freeze auto-sliding */}
         <Slideshow
           items={heroSlides}
@@ -53,12 +54,15 @@ export function Hero() {
         />
         <div
           aria-hidden="true"
-          className="hero-overlay pointer-events-none absolute inset-0"
+          className="hero-overlay pointer-events-none absolute inset-0 hidden md:block"
         />
       </div>
 
       {/* Use wide container and max-w-6xl so the hero sits further left and keeps AGNIPAKSHA on one line */}
-      <Container size="wide" className="relative z-10 pointer-events-none">
+      <Container
+        size="wide"
+        className="relative z-10 pt-6 pointer-events-none md:pt-0"
+      >
         <div className="max-w-6xl space-y-4 pointer-events-auto sm:space-y-6">
           {/* Render hero intro immediately (no initial opacity:0) so LCP paints on first frame */}
           <Reveal immediate>
@@ -96,7 +100,7 @@ export function Hero() {
       <Link
         href={scrollHref}
         aria-label={scrollAriaLabel}
-        className="absolute right-4 bottom-6 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 px-2 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-text md:right-8 md:bottom-8"
+        className="absolute right-4 bottom-3 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 px-2 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-text md:right-8 md:bottom-8"
       >
         <span>{scrollLabel}</span>
         <ArrowDown

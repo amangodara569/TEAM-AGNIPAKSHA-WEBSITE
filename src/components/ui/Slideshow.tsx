@@ -182,6 +182,8 @@ export function Slideshow({
               priority={i === 0}
               sizes="100vw"
               fill
+              // Show the uncropped original photo on mobile phones, and full-bleed cover on desktop
+              imageClassName="object-contain md:object-cover"
             />
           </div>
         );
@@ -194,8 +196,8 @@ export function Slideshow({
       )}
 
       {showArrows && total > 1 && (
-        // Place arrows at bottom-thumb reach on mobile so they never overlap Hero text; side-center on desktop
-        <div className="pointer-events-none absolute right-4 bottom-20 z-20 flex items-center gap-2 md:inset-x-8 md:top-1/2 md:right-8 md:bottom-auto md:-translate-y-1/2 md:justify-between">
+        // Keep arrows tucked near the bottom-right corner on mobile so they do not cover faces; side-center on desktop
+        <div className="pointer-events-none absolute right-2 bottom-2 z-20 flex items-center gap-2 md:inset-x-8 md:top-1/2 md:right-8 md:bottom-auto md:-translate-y-1/2 md:justify-between">
           <Button
             variant="icon"
             ariaLabel="Previous slide"
@@ -219,7 +221,7 @@ export function Slideshow({
         <div
           role="tablist"
           aria-label="Choose slide"
-          className="absolute bottom-6 left-3 z-20 flex flex-wrap items-center md:bottom-8 md:left-6"
+          className="absolute bottom-1 left-2 z-20 flex flex-wrap items-center md:bottom-8 md:left-6"
         >
           {items.map((item, i) => {
             const active = i === index;

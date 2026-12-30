@@ -10,6 +10,8 @@ interface ImagePlaceholderProps {
   fill?: boolean;
   sizes?: string;
   className?: string;
+  // Allows callers like the mobile hero slideshow to preserve the full uncropped photo
+  imageClassName?: string;
 }
 
 // Renders a real Next Image when src is provided, or a sized placeholder box
@@ -22,6 +24,7 @@ export function ImagePlaceholder({
   fill = false,
   sizes = "(max-width: 768px) 100vw, 50vw",
   className,
+  imageClassName,
 }: ImagePlaceholderProps) {
   if (src) {
     return (
@@ -40,7 +43,7 @@ export function ImagePlaceholder({
           fill
           priority={priority}
           sizes={sizes}
-          className="object-cover"
+          className={imageClassName ?? "object-cover"}
         />
       </div>
     );
