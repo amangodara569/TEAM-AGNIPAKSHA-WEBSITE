@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { Button } from "@/components/ui/Button";
@@ -14,6 +15,7 @@ export function Footer() {
   const { openSettings } = usePreferences();
   const {
     brandLabel,
+    brandLogoSrc,
     description,
     exploreHeading,
     exploreAriaLabel,
@@ -40,9 +42,20 @@ export function Footer() {
         <Reveal>
           <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-4 lg:col-span-4">
-              <p className="font-display text-xs font-semibold uppercase tracking-widest text-text">
-                {brandLabel}
-              </p>
+              {/* Show the team emblem alongside the team name in the footer */}
+              <div className="flex items-center gap-3">
+                <Image
+                  src={brandLogoSrc}
+                  alt={brandLabel}
+                  width={40}
+                  height={40}
+                  sizes="40px"
+                  className="h-10 w-10 rounded-full object-cover"
+                />
+                <p className="font-display text-xs font-semibold uppercase tracking-widest text-text">
+                  {brandLabel}
+                </p>
+              </div>
               <p className="max-w-sm text-sm leading-relaxed text-text/80">
                 {description}
               </p>

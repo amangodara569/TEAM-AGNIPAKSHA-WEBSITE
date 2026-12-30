@@ -36,6 +36,8 @@
   --touch-target: 44px;
   --tap-highlight: rgba(255, 122, 26, 0.22);
   --heading-h1: clamp(2rem, 7.2vw, 7rem);
+  /* Slightly tighter fluid scale for the hero headline so long team names stay on one line */
+  --heading-hero: clamp(1.55rem, 5.2vw, 4.75rem);
   --heading-h2: clamp(1.6rem, 4.8vw, 4rem);
   --heading-block: clamp(1.45rem, 4.5vw, 3.75rem);
   --dur-reveal: 320ms;

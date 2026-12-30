@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
@@ -134,10 +135,18 @@ export function Navbar() {
         <div className="flex h-full items-center gap-6 px-[var(--gutter)] pt-[env(safe-area-inset-top,0px)] md:pt-2">
           <Link
             href="/"
-            aria-label={`${nav.brandLabel} - ${nav.homeAriaLabel}`}
-            className="inline-flex min-h-[var(--touch-target)] shrink-0 items-center font-display text-sm font-semibold tracking-[0.12em] uppercase text-text"
+            aria-label={nav.homeAriaLabel}
+            className="inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] shrink-0 items-center justify-center"
           >
-            {nav.brandLabel}
+            {/* Render the circular team emblem in place of the text placeholder */}
+            <Image
+              src={nav.brandLogoSrc}
+              alt={nav.brandLabel}
+              width={48}
+              height={48}
+              sizes="48px"
+              className="h-10 w-10 rounded-full object-cover md:h-12 md:w-12"
+            />
           </Link>
 
           <nav

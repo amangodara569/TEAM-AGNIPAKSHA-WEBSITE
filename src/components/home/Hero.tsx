@@ -54,8 +54,9 @@ export function Hero() {
         />
       </div>
 
-      <Container className="relative z-10 pointer-events-none">
-        <div className="max-w-4xl space-y-4 pointer-events-auto sm:space-y-6">
+      {/* Use wide container and max-w-6xl so the hero sits further left and keeps AGNIPAKSHA on one line */}
+      <Container size="wide" className="relative z-10 pointer-events-none">
+        <div className="max-w-6xl space-y-4 pointer-events-auto sm:space-y-6">
           {/* Render hero intro immediately (no initial opacity:0) so LCP paints on first frame */}
           <Reveal immediate>
             <p className="flex items-center gap-4 font-display text-xs uppercase tracking-widest text-text">
@@ -65,7 +66,8 @@ export function Hero() {
           </Reveal>
 
           <Reveal immediate>
-            <h1 className="break-words font-display text-[length:var(--heading-h1)] leading-tight uppercase tracking-wide text-text">
+            {/* Use --heading-hero so AGNIPAKSHA stays on a single line across phone and desktop widths */}
+            <h1 className="break-words font-display text-[length:var(--heading-hero)] leading-tight uppercase tracking-wide text-text">
               {heroHeadline}
             </h1>
           </Reveal>
