@@ -13,11 +13,11 @@ Every button, link, card, badge, heading and stat = a shared `ui/` component fro
 | 0 | Navbar | `layout/Navbar` | – |
 | 1 | Hero | `home/Hero` | `top` |
 | 2 | Mission & Vision | `home/MissionVision` | `mission` |
-| 3 | Journal (blog cards) | `home/Journal` | `journal` |
+| – | Journal (blog cards): removed from the page, component kept | `home/Journal` | `journal` |
 | 4 | Achievements marquee | `home/Marquee` | – |
 | 5 | Mission Log (table) | `home/MissionLog` | `log` |
 | 6 | Engine showcase | `home/EngineShowcase` | `engine` |
-| 7 | Rocket subsystems | `home/Subsystems` | `subsystems` |
+| – | Rocket subsystems: removed from the page, component kept | `home/Subsystems` | `subsystems` |
 | 8 | Why sponsor us | `home/SponsorPitch` | `sponsor` |
 | 9 | Outreach | `home/Outreach` | `outreach` |
 | 10 | About + FAQ | `home/AboutFaq` | `about` |

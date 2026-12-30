@@ -70,7 +70,11 @@ export default async function RootLayout({
   const initialGpcOrDnt = hasGpcOrDnt(headerList);
 
   return (
-    <html lang="en" className={`${michroma.variable} ${barlow.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${michroma.variable} ${barlow.variable}`}
+    >
       <body>
         <JsonLd
           data={{

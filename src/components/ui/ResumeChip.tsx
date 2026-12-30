@@ -2,7 +2,10 @@
 
 import { ArrowRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
-import { KNOWN_SECTION_LABELS } from "@/lib/cookies/constants";
+import {
+  KNOWN_SECTION_LABELS,
+  REMOVED_SECTIONS,
+} from "@/lib/cookies/constants";
 
 // Subtle home shortcut allowing returning consented visitors to jump back to their last section.
 export function ResumeChip() {
@@ -13,6 +16,7 @@ export function ResumeChip() {
   }
 
   const sectionId = prefs.lastSection;
+  if (REMOVED_SECTIONS.has(sectionId)) return null;
   const label = KNOWN_SECTION_LABELS[sectionId];
   if (!label) return null;
 

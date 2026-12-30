@@ -152,7 +152,8 @@ test.describe("Mobile interactions and UX", () => {
     expect(scrollY).toBeGreaterThan(200);
   });
 
-  test("subsystems tabs scroll horizontally, select active tab, and toggle schematic part on tap", async ({
+  // Skipped while the Subsystems section is off the home page; re-enable it if the section returns
+  test.skip("subsystems tabs scroll horizontally, select active tab, and toggle schematic part on tap", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "load" });

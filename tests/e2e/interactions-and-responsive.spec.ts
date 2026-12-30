@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// Home interactive sections: hero slideshow, subsystems tabs, FAQ accordion, and blog deep link.
+// Home interactive sections: hero slideshow, FAQ accordion, and blog deep link.
 test.describe("Home and Blog interactions", () => {
   test("hero slideshow manual controls update counter and Explore/Scroll anchors exist", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -15,13 +15,11 @@ test.describe("Home and Blog interactions", () => {
     await expect(page.locator("#mission")).toBeAttached();
   });
 
-  test("subsystems tabs and FAQ accordion toggle interactively", async ({ page }) => {
+  test("FAQ accordion toggles and removed sections stay off the page", async ({ page }) => {
     await page.goto("/", { waitUntil: "load" });
 
-    const propulsionBtn = page.getByRole("button", { name: /Propulsion/i }).first();
-    await propulsionBtn.scrollIntoViewIfNeeded();
-    await propulsionBtn.click();
-    await expect(page.getByRole("tabpanel")).toBeVisible();
+    await expect(page.locator("#journal")).toHaveCount(0);
+    await expect(page.locator("#subsystems")).toHaveCount(0);
 
     const firstFaq = page.getByRole("button", { name: "What is the team?" });
     await expect(firstFaq).toHaveAttribute("aria-expanded", "false");

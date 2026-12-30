@@ -82,7 +82,7 @@ describe("CookieBanner, CookieSettings, and ResumeChip", () => {
     render(
       <PreferencesProvider
         initialConsent={{ v: 1, prefs: true, analytics: false, ts: 1 }}
-        initialPrefs={{ ...DEFAULT_PREFS, lastSection: "journal", motion: "reduced" }}
+        initialPrefs={{ ...DEFAULT_PREFS, lastSection: "log", motion: "reduced" }}
       >
         <ResumeChip />
         <Reveal>
@@ -90,7 +90,7 @@ describe("CookieBanner, CookieSettings, and ResumeChip", () => {
         </Reveal>
       </PreferencesProvider>
     );
-    expect(screen.getByRole("button", { name: /Continue: Journal/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Continue: Mission Log/i })).toBeInTheDocument();
     expect(screen.getByText("Reduced motion block")).toBeInTheDocument();
   });
 });

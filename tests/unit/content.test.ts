@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contactContent } from "@/content/contact";
+import { homeContent } from "@/content/home";
 import { membersContent } from "@/content/members";
 import { getPosts } from "@/content/posts";
 import { projectCategories, projectItems } from "@/content/projects";
@@ -53,6 +54,22 @@ describe("projects content", () => {
       expect(validCategories.has(item.category)).toBe(true);
       expect(item.name.trim().length).toBeGreaterThan(0);
       expect(item.specs.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+// Mission Log rows must link to a project that exists, or to the home engine section.
+describe("mission log content", () => {
+  it("links every row to a real target", () => {
+    const targets = new Set([
+      "#engine",
+      ...projectItems.map((item) => {
+        const category = projectCategories.find((c) => c.id === item.category);
+        return `${category?.href}#${item.slug}`;
+      }),
+    ]);
+    for (const row of homeContent.missionLog.rows) {
+      expect(targets).toContain(row.href);
     }
   });
 });
