@@ -25,9 +25,10 @@ export function ImagePlaceholder({
 }: ImagePlaceholderProps) {
   if (src) {
     return (
+      // Use black bg-bg behind real photos so they never flash a grey placeholder color while switching
       <div
         className={cn(
-          "relative overflow-hidden bg-placeholder",
+          "relative overflow-hidden bg-bg",
           fill ? "h-full w-full" : "w-full rounded-md border border-border",
           className
         )}

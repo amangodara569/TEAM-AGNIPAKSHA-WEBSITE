@@ -2,19 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { Button } from "@/components/ui/Button";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { useMobileHints } from "@/hooks/useMobileHints";
-import {
-  HERO_SLIDE_INTERVAL_MS,
-  HERO_ZOOM_DURATION,
-  HERO_ZOOM_SCALE,
-  MOTION_DUR_SLOW,
-  MOTION_EASE,
-} from "@/lib/constants";
+import { HERO_SLIDE_INTERVAL_MS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export interface SlideItem {
@@ -50,7 +42,6 @@ export function Slideshow({
 }: SlideshowProps) {
   const { shouldReduceMotion: prefersReducedMotion, slideshowAutoplay } =
     usePreferences();
-  const { isCoarsePointer, isSaveData } = useMobileHints();
 
   // Track which slide is currently visible
   const [index, setIndex] = useState(0);
@@ -70,7 +61,6 @@ export function Slideshow({
   const touchStartX = useRef<number | null>(null);
 
   const total = items.length;
-  const skipZoom = prefersReducedMotion || isCoarsePointer || isSaveData;
 
   // Move to a target slide index and wrap around cleanly
   const goTo = (next: number) => {
@@ -101,16 +91,6 @@ export function Slideshow({
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
-
-  // Preload the next slide image unless Save-Data is active on a metered mobile connection
-  useEffect(() => {
-    if (total < 2 || isSaveData) return;
-    const nextItem = items[(index + 1) % total];
-    if (nextItem?.src) {
-      const preloadImg = new window.Image();
-      preloadImg.src = nextItem.src;
-    }
-  }, [index, isSaveData, items, total]);
 
   // Go to the next slide on an interval, restarting whenever index changes
   useEffect(() => {
@@ -180,32 +160,29 @@ export function Slideshow({
         {`Slide ${index + 1} of ${total}: ${current.label}`}
       </div>
 
-      <AnimatePresence mode="sync" initial={false}>
-        <motion.div
-          key={current.label}
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-          transition={{ duration: MOTION_DUR_SLOW, ease: MOTION_EASE }}
-          className="absolute inset-0"
-        >
-          <motion.div
-            initial={skipZoom ? { scale: 1 } : { scale: HERO_ZOOM_SCALE }}
-            animate={{ scale: 1 }}
-            transition={{ duration: HERO_ZOOM_DURATION, ease: "easeOut" }}
-            className="h-full w-full"
+      {/* Keep all slides mounted and swap visibility instantly so no grey gap appears between photos */}
+      {items.map((item, i) => {
+        const active = i === index;
+        return (
+          <div
+            key={item.label}
+            aria-hidden={!active}
+            className={cn(
+              "absolute inset-0",
+              active ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+            )}
           >
             <ImagePlaceholder
-              label={current.label}
-              src={current.src}
-              alt={current.alt}
-              priority={index === 0}
+              label={item.label}
+              src={item.src}
+              alt={item.alt}
+              priority={i === 0}
               sizes="100vw"
               fill
             />
-          </motion.div>
-        </motion.div>
-      </AnimatePresence>
+          </div>
+        );
+      })}
 
       {showCounter && (
         <div className="pointer-events-none absolute top-6 right-6 z-20 font-mono text-xs tracking-widest text-text">
