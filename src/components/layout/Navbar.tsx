@@ -147,7 +147,8 @@ export function Navbar() {
               sizes="(max-width: 768px) 44px, 56px"
               className="h-11 w-11 rounded-full object-cover md:h-14 md:w-14"
             />
-            <span className="font-display text-xs font-semibold tracking-[0.14em] uppercase text-text sm:text-sm md:text-base">
+            {/* Render AGNIPAKSHA in aerospace blue right after the team logo */}
+            <span className="font-display text-xs font-semibold tracking-[0.14em] uppercase text-hero-brand sm:text-sm md:text-base">
               {nav.brandWordmark}
             </span>
           </Link>

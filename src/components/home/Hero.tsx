@@ -78,10 +78,14 @@ export function Hero() {
           </Reveal>
 
           <Reveal immediate>
-            {/* Render MEET on the first line and AGNIPAKSHA in blue on the second line */}
-            <h1 className="break-words font-display text-[length:var(--heading-hero)] leading-tight uppercase tracking-wide text-text">
-              <span className="block">{heroHeadline}</span>
-              <span className="block text-hero-brand">{heroHighlight}</span>
+            {/* Render smaller MEET on the first line and larger AGNIPAKSHA in blue below it */}
+            <h1 className="break-words font-display leading-tight uppercase tracking-wide text-text">
+              <span className="block text-[length:var(--heading-hero-lead)] text-text">
+                {heroHeadline}
+              </span>
+              <span className="block text-[length:var(--heading-hero)] text-hero-brand">
+                {heroHighlight}
+              </span>
             </h1>
           </Reveal>
 
