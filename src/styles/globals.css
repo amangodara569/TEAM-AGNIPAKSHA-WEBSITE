@@ -226,6 +226,15 @@
     transform var(--dur-reveal) var(--ease);
 }
 
+/* The server cannot know about this setting, so its reveal-hidden class would otherwise stick
+   after hydration and keep the content invisible */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Reduce GPU blur cost on touch/low-end mobile devices while keeping readability */
 @media (pointer: coarse) {
   .site-header-backdrop {
@@ -292,6 +301,41 @@
     border-color: var(--text);
     box-shadow: 0 12px 32px rgba(242, 242, 242, 0.22);
   }
+}
+
+/* Numbered callouts over the exploded rocket model; the line points at the part */
+.rocket-callout {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-fast) ease,
+    visibility var(--dur-fast) ease;
+}
+
+.rocket-callout[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.rocket-callout::after {
+  content: "";
+  position: absolute;
+  background: var(--text-muted);
+}
+
+.rocket-callout[data-side="above"]::after {
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 0.75rem;
+}
+
+.rocket-callout[data-side="left"]::after {
+  top: 50%;
+  left: 100%;
+  width: 0.75rem;
+  height: 1px;
 }
 
 .no-scrollbar::-webkit-scrollbar {

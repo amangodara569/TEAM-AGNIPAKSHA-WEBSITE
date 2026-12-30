@@ -1,3 +1,4 @@
+import { RocketExplorer } from "@/components/projects/RocketExplorer";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
@@ -17,19 +18,23 @@ export function ProjectBlueprint({
   return (
     <article id={item.slug} className="scroll-mt-28 space-y-8">
       <Reveal>
-        <div className="group overflow-hidden rounded-md border border-border">
-          <div className="hover-zoom-target">
-            <ImagePlaceholder
-              label={item.imageLabel}
-              src={item.imageSrc}
-              alt={item.name}
-              aspectRatio="16 / 9"
-              sizes="(max-width: 1024px) 100vw, 70vw"
-              priority={priority}
-              className="rounded-none border-0"
-            />
+        {item.model ? (
+          <RocketExplorer name={item.name} model={item.model} />
+        ) : (
+          <div className="group overflow-hidden rounded-md border border-border">
+            <div className="hover-zoom-target">
+              <ImagePlaceholder
+                label={item.imageLabel}
+                src={item.imageSrc}
+                alt={item.name}
+                aspectRatio="16 / 9"
+                sizes="(max-width: 1024px) 100vw, 70vw"
+                priority={priority}
+                className="rounded-none border-0"
+              />
+            </div>
           </div>
-        </div>
+        )}
       </Reveal>
 
       <Reveal delay={0.08}>

@@ -42,6 +42,12 @@ export const KNOWN_SECTION_LABELS = {
   cta: "Get in Touch",
 } as const;
 
+// Sections taken off the home page. Their IDs stay valid so older cookies still parse.
+export const REMOVED_SECTIONS: ReadonlySet<string> = new Set([
+  "journal",
+  "subsystems",
+]);
+
 export type KnownSectionId = keyof typeof KNOWN_SECTION_LABELS;
 
 export const KNOWN_SECTIONS = Object.keys(

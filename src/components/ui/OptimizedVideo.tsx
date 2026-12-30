@@ -157,7 +157,9 @@ export function OptimizedVideo({
           type="button"
           onClick={toggleSound}
           aria-pressed={!isMuted}
-          aria-label={isMuted ? "Unmute video" : "Mute video"}
+          aria-label={
+            isMuted ? "Sound off, unmute video" : "Sound on, mute video"
+          }
           className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-border bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:border-accent hover:text-accent md:right-7 md:bottom-6"
         >
           {isMuted ? (

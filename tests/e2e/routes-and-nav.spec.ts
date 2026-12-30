@@ -95,10 +95,17 @@ test.describe("Internal links and images", () => {
       const img = imgs.nth(i);
       const alt = await img.getAttribute("alt");
       expect(alt).not.toBeNull();
-      const loaded = await img.evaluate(
-        (el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0
-      );
-      expect(loaded).toBe(true);
+      // Images hidden at this screen size are never downloaded
+      if (!(await img.isVisible())) continue;
+      // Next.js loads images lazily, so bring each one into view before checking it
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          img.evaluate(
+            (el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0
+          )
+        )
+        .toBe(true);
     }
   });
 });

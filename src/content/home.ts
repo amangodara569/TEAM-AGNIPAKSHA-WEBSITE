@@ -24,6 +24,9 @@ export interface MissionLogRow {
   rank: string;
   note: string;
   tier: "best" | "mid";
+  // Where the row links to; must exist on the site
+  href: string;
+  imageSrc?: string;
   imageLabel: string;
 }
 
@@ -149,52 +152,47 @@ export const homeContent = {
     { highlight: "[Rank 5]", caption: "[Event · Rocket 5]" },
   ] satisfies readonly MarqueeItem[],
   missionLog: {
-    eyebrow: "Since [Year]",
+    eyebrow: "2026 season",
     title: "Mission *Log*",
-    subtitle: "[Mission log subtitle]",
+    subtitle: "Where our engines and rockets have competed.",
     arenas: [
       {
-        name: "[Competition 1 name]",
-        location: "[Location 1]",
-        description: "[Competition 1 description]",
+        name: "Race 2 Space",
+        location: "United Kingdom",
+        description:
+          "An international propulsion competition where student teams design, build, and hot-fire their own rocket engines.",
       },
       {
-        name: "[Competition 2 name]",
-        location: "[Location 2]",
-        description: "[Competition 2 description]",
+        name: "Latin American Space Challenge",
+        location: "Iacanga, Brazil",
+        description:
+          "LASC is an international competition where student teams launch the rockets and satellites they have built.",
       },
     ],
-    columns: ["Year", "Vehicle", "Competition", "Result"],
+    columns: ["Date", "Vehicle", "Competition", "Result"],
     rows: [
       {
-        slug: "rocket-1",
-        year: "[Year 1]",
-        vehicle: "[Rocket 1]",
-        competition: "[Competition 1 · teams count]",
-        rank: "[Rank 1]",
-        note: "[World/Asia note]",
+        slug: "hype",
+        href: "#engine",
+        year: "July 2026",
+        vehicle: "HyPE",
+        competition: "Race 2 Space",
+        rank: "1st in India and Asia",
+        note: "8th in the world",
         tier: "best",
-        imageLabel: "[Image: rocket 1]",
+        imageLabel: "HyPE engine",
       },
       {
-        slug: "rocket-2",
-        year: "[Year 2]",
-        vehicle: "[Rocket 2]",
-        competition: "[Competition 2 · teams count]",
-        rank: "[Rank 2]",
-        note: "[World/Asia note]",
-        tier: "mid",
-        imageLabel: "[Image: rocket 2]",
-      },
-      {
-        slug: "rocket-3",
-        year: "[Year 3]",
-        vehicle: "[Rocket 3]",
-        competition: "[Competition 3 · teams count]",
-        rank: "[Rank 3]",
-        note: "[World/Asia note]",
+        slug: "lakshya-a3",
+        href: "/projects#lakshya-a3",
+        year: "September 2026",
+        vehicle: "Lakshya A3",
+        competition: "LASC",
+        rank: "1st in India and Asia",
+        note: "14th in the world",
         tier: "best",
-        imageLabel: "[Image: rocket 3]",
+        imageSrc: "/models/lakshya-a3-landscape.webp",
+        imageLabel: "Lakshya A3",
       },
     ] satisfies readonly MissionLogRow[],
     legend: [
