@@ -80,6 +80,8 @@ export const homeContent = {
   },
   nav: {
     brandLabel: "Team Agnipaksha",
+    // Team name shown right after the navbar logo
+    brandWordmark: "AGNIPAKSHA",
     // Path to the circular team emblem saved in public/images/home/
     brandLogoSrc: "/images/home/team logo.jpeg",
     homeAriaLabel: "Team Agnipaksha home",
@@ -107,7 +109,9 @@ export const homeContent = {
   hero: {
     // Commented out so the small team name eyebrow does not show above the headline
     // heroLabel: "[Team Name]",
-    heroHeadline: "MEET AGNIPAKSHA",
+    heroHeadline: "MEET",
+    // Displayed on the second line in blue right below heroHeadline
+    heroHighlight: "AGNIPAKSHA",
     heroSubline: "STUDENT ROCKETRY TEAM",
     ctaLabel: "Explore",
     ctaHref: "#log",

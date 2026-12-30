@@ -132,21 +132,24 @@ export function Navbar() {
             scrolled && "is-solid"
           )}
         />
-        <div className="flex h-full items-center gap-6 px-[var(--gutter)] pt-[env(safe-area-inset-top,0px)] md:pt-2">
+        <div className="flex h-full items-center gap-4 px-[var(--gutter)] pt-[env(safe-area-inset-top,0px)] sm:gap-6 md:pt-2">
           <Link
             href="/"
             aria-label={nav.homeAriaLabel}
-            className="inline-flex min-h-[var(--touch-target)] min-w-[var(--touch-target)] shrink-0 items-center justify-center"
+            className="inline-flex min-h-[var(--touch-target)] shrink-0 items-center gap-2.5 sm:gap-3"
           >
-            {/* Render the circular team emblem in place of the text placeholder */}
+            {/* Render a larger circular team emblem followed by the team wordmark */}
             <Image
               src={nav.brandLogoSrc}
               alt={nav.brandLabel}
-              width={48}
-              height={48}
-              sizes="48px"
-              className="h-10 w-10 rounded-full object-cover md:h-12 md:w-12"
+              width={56}
+              height={56}
+              sizes="(max-width: 768px) 44px, 56px"
+              className="h-11 w-11 rounded-full object-cover md:h-14 md:w-14"
             />
+            <span className="font-display text-xs font-semibold tracking-[0.14em] uppercase text-text sm:text-sm md:text-base">
+              {nav.brandWordmark}
+            </span>
           </Link>
 
           <nav

@@ -21,6 +21,8 @@ interface SlideshowProps {
   showArrows?: boolean;
   showCounter?: boolean;
   showDots?: boolean;
+  // Set false for full-screen background slideshows so resting the mouse on the page does not freeze autoplay
+  pauseOnHover?: boolean;
   onIndexChange?: (index: number) => void;
   className?: string;
 }
@@ -37,6 +39,7 @@ export function Slideshow({
   showArrows = true,
   showCounter = true,
   showDots = true,
+  pauseOnHover = true,
   onIndexChange,
   className,
 }: SlideshowProps) {
@@ -149,8 +152,8 @@ export function Slideshow({
       aria-label="Hero slideshow"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={pauseOnHover ? () => setIsHovered(true) : undefined}
+      onMouseLeave={pauseOnHover ? () => setIsHovered(false) : undefined}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       // Allow vertical page scrolling during touch swipes so scrolling is never blocked

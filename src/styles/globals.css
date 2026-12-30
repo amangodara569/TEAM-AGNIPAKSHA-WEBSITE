@@ -11,6 +11,8 @@
   --text-muted: rgba(242, 242, 242, 0.76);
   --accent: #ff7a1a;
   --accent-soft: rgba(255, 122, 26, 0.15);
+  /* Bright aerospace blue token used for the AGNIPAKSHA wordmark in the hero headline */
+  --hero-brand: #4f9cff;
   --placeholder: #2a2b2e;
 
   --font-display: var(--font-michroma), "Barlow", system-ui, sans-serif;
@@ -63,6 +65,7 @@
   --color-muted: var(--text-muted);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-hero-brand: var(--hero-brand);
   --color-placeholder: var(--placeholder);
 
   --font-display: var(--font-display);

@@ -22,6 +22,7 @@ export function Hero() {
     // Commented out while heroLabel is hidden in src/content/home.ts
     // heroLabel,
     heroHeadline,
+    heroHighlight,
     heroSubline,
     ctaLabel,
     ctaHref,
@@ -43,9 +44,11 @@ export function Hero() {
       className="hero-min-h relative flex items-center overflow-hidden pt-[calc(var(--nav-height)+1.5rem)] pb-24"
     >
       <div className="absolute inset-0">
+        {/* Disable pauseOnHover on the full-screen background so cursor position does not freeze auto-sliding */}
         <Slideshow
           items={heroSlides}
           showCounter={false}
+          pauseOnHover={false}
           onIndexChange={setSlideIndex}
         />
         <div
@@ -66,9 +69,10 @@ export function Hero() {
           </Reveal>
 
           <Reveal immediate>
-            {/* Use --heading-hero so AGNIPAKSHA stays on a single line across phone and desktop widths */}
+            {/* Render MEET on the first line and AGNIPAKSHA in blue on the second line */}
             <h1 className="break-words font-display text-[length:var(--heading-hero)] leading-tight uppercase tracking-wide text-text">
-              {heroHeadline}
+              <span className="block">{heroHeadline}</span>
+              <span className="block text-hero-brand">{heroHighlight}</span>
             </h1>
           </Reveal>
 
