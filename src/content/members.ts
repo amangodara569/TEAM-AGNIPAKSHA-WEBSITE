@@ -76,7 +76,7 @@ export const avionicsLead: Member = {
 // Edit Structures and Aerodynamics Lead details here (add photo under public/images/members/)
 export const structuresLead: Member = {
   id: "structures-head",
-  name: "Anushka Pandey",
+  name: "Anu",
   role: "Structures Lead",
   batch: "2024",
   bio: "clg email, linkedin, instagram not present",
