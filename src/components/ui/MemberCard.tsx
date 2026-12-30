@@ -82,7 +82,8 @@ export function MemberCard({
         variant="interactive"
         className={cn(
           "group h-full grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center",
-          isHead && "border-accent/50 bg-accent-soft",
+          // Soft accent tint without orange box outline (was border-accent/50)
+          isHead && "bg-accent-soft",
           className
         )}
       >

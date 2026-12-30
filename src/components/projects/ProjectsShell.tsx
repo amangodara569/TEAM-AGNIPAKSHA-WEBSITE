@@ -50,7 +50,8 @@ export function ProjectsShell({ category }: ProjectsShellProps) {
                   className={cn(
                     "inline-flex min-h-11 items-center gap-2 rounded-full border px-5 font-display text-xs font-semibold uppercase tracking-widest transition-colors duration-200",
                     isCurrent
-                      ? "border-accent bg-accent-soft text-text"
+                      ? // Neutral border instead of orange border (was border-accent)
+                        "border-text/60 bg-accent-soft text-text"
                       : "border-border text-text/85 hover:border-text/40 hover:text-text"
                   )}
                 >

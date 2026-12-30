@@ -19,6 +19,7 @@ interface ButtonProps {
   disabled?: boolean;
 }
 
+// Original dark OLED button styles with orange hover borders removed (was hover:border-accent)
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-text text-bg border border-text hover:bg-transparent hover:text-text",
@@ -28,7 +29,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "border border-transparent bg-transparent text-text hover:border-border hover:bg-surface",
   // Keep inline link buttons at least 44px tall for reliable phone taps
   link: "min-h-[var(--touch-target)] border-0 bg-transparent px-0 py-2 text-text hover:text-accent",
-  icon: "rounded-full border border-border bg-bg/70 text-text hover:border-accent hover:text-accent min-h-[var(--touch-target)] min-w-[var(--touch-target)] justify-center p-0",
+  icon: "rounded-full border border-border bg-bg/70 text-text hover:border-text hover:text-text min-h-[var(--touch-target)] min-w-[var(--touch-target)] justify-center p-0",
 };
 
 // Enforce the 44px minimum touch target height across all button sizes

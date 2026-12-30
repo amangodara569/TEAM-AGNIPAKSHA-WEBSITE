@@ -143,7 +143,8 @@ export function Tabs({
               className={cn(
                 "flex min-h-[var(--touch-target)] shrink-0 snap-start items-center justify-between gap-3 border px-4 py-2.5 text-left transition-colors duration-200 lg:min-h-14 lg:flex-1 lg:px-5 lg:py-3",
                 isSelected
-                  ? "border-accent bg-surface text-text"
+                  ? // Neutral active border instead of orange border (was border-accent)
+                    "border-text/60 bg-surface text-text"
                   : "border-border bg-bg-alt text-text/85 hover:border-text/40 hover:text-text"
               )}
             >

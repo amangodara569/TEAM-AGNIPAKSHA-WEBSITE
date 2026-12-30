@@ -52,16 +52,21 @@ export function Hero() {
           pauseOnHover={false}
           onIndexChange={setSlideIndex}
         />
+        {/* Soft bottom charcoal fade on mobile and full vignette fade on desktop so photos blend seamlessly */}
         <div
           aria-hidden="true"
-          className="hero-overlay pointer-events-none absolute inset-0 hidden md:block"
+          className="hero-mobile-fade pointer-events-none absolute inset-0 z-10 md:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-overlay pointer-events-none absolute inset-0 z-10 hidden md:block"
         />
       </div>
 
       {/* Use wide container and max-w-6xl so the hero sits further left and keeps AGNIPAKSHA on one line */}
       <Container
         size="wide"
-        className="relative z-10 pt-6 pointer-events-none md:pt-0"
+        className="relative z-20 pt-6 pointer-events-none md:pt-0"
       >
         <div className="max-w-6xl space-y-4 pointer-events-auto sm:space-y-6">
           {/* Render hero intro immediately (no initial opacity:0) so LCP paints on first frame */}

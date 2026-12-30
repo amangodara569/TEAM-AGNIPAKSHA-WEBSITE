@@ -141,11 +141,12 @@ export function OptimizedVideo({
 
       {/* Show a clear 44px+ Play button over the poster when mobile/Save-Data defers video load */}
       {hasVideo && !prefersReducedMotion && requireTapToPlay && !userTappedPlay && (
+        // Neutral border instead of orange border (was border-accent hover:bg-accent)
         <button
           type="button"
           onClick={handleTapPlay}
           aria-label={`Play video: ${label}`}
-          className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-accent bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:bg-accent hover:text-bg md:right-7 md:bottom-6"
+          className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-border bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:border-text hover:text-accent md:right-7 md:bottom-6"
         >
           <Play aria-hidden="true" className="h-4 w-4 text-accent" />
           <span>Play video</span>
@@ -153,6 +154,7 @@ export function OptimizedVideo({
       )}
 
       {showPlayer && (
+        // Neutral border instead of orange border (was hover:border-accent)
         <button
           type="button"
           onClick={toggleSound}
@@ -160,7 +162,7 @@ export function OptimizedVideo({
           aria-label={
             isMuted ? "Sound off, unmute video" : "Sound on, mute video"
           }
-          className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-border bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:border-accent hover:text-accent md:right-7 md:bottom-6"
+          className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-border bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:border-text hover:text-accent md:right-7 md:bottom-6"
         >
           {isMuted ? (
             <VolumeX aria-hidden="true" className="h-4 w-4" />

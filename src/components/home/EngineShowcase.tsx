@@ -52,7 +52,8 @@ export function EngineShowcase() {
                   variant="interactive"
                   className={cn(
                     "flex h-full flex-col justify-between gap-6 rounded-none",
-                    isNextGen && "border-accent/50 bg-accent-soft"
+                    // Soft background highlight without orange box outline (was border-accent/50)
+                    isNextGen && "bg-accent-soft"
                   )}
                 >
                   <div className="flex items-center justify-between gap-3 border-b border-border pb-4">

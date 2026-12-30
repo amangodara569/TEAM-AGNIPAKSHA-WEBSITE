@@ -27,10 +27,11 @@ export function ResumeChip() {
   };
 
   return (
+    // Neutral hover border instead of orange border (was hover:border-accent)
     <button
       type="button"
       onClick={handleResume}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-xs uppercase tracking-widest text-text transition-colors hover:border-accent hover:text-accent"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-xs uppercase tracking-widest text-text transition-colors hover:border-text hover:text-accent"
     >
       <span>{`Continue: ${label}`}</span>
       <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-accent" />

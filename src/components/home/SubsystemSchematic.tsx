@@ -133,7 +133,8 @@ export function SubsystemSchematic({
                   className={cn(
                     "inline-flex min-h-[var(--touch-target)] items-center border px-3 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-200",
                     isHighlighted
-                      ? "border-accent text-accent"
+                      ? // Neutral border instead of orange border (was border-accent)
+                        "border-text/60 text-accent"
                       : "border-border text-muted hover:text-text"
                   )}
                 >

@@ -329,8 +329,9 @@ export function RocketExplorer({ name, model }: RocketExplorerProps) {
                   className={cn(
                     "rocket-callout absolute top-0 left-0 flex h-6 min-w-6 items-center justify-center rounded-full border bg-bg text-xs leading-none whitespace-nowrap tabular-nums",
                     isSelected
-                      ? "border-accent px-3 text-text"
-                      : "border-text/50 text-text hover:border-accent hover:text-accent"
+                      ? // Neutral border instead of orange border (was border-accent)
+                        "border-text px-3 text-text"
+                      : "border-text/50 text-text hover:border-text hover:text-accent"
                   )}
                 >
                   {isSelected ? part.name : index + 1}
