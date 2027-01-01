@@ -27,11 +27,18 @@ export function Reveal({
   // Visible immediately when motion is skipped; otherwise triggered when scrolled into view
   const [visible, setVisible] = useState(skipMotion);
 
-  // Observe when the element enters the viewport so off-screen reveals play once
+  // Observe when the element enters the viewport so off-screen reveals play once, with a safe fallback
   useEffect(() => {
     if (skipMotion || visible) return;
     const el = rootRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or scrolled past the viewport
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.98) {
       setVisible(true);
       return;
     }
@@ -43,11 +50,22 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      // Low threshold ensures tall sections on short phone screens still trigger cleanly
+      { threshold: 0.01 }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Safety fallback so content never stays permanently invisible if an observer callback misses
+    const fallbackTimer = setTimeout(() => {
+      setVisible(true);
+      observer.disconnect();
+    }, 1500);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, [skipMotion, visible]);
 
   if (skipMotion) {
