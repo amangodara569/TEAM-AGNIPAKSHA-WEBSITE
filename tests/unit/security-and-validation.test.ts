@@ -17,7 +17,7 @@ describe("getEnv", () => {
   it("applies safe defaults when optional keys are omitted", () => {
     const env = getEnv({ NODE_ENV: "test" });
     expect(env.NODE_ENV).toBe("test");
-    expect(env.NEXT_PUBLIC_SITE_URL).toBe("https://teamagnipaksha.in");
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe("https://agnipaksha.space");
   });
 
   it("throws a clear error when NEXT_PUBLIC_SITE_URL is invalid", () => {

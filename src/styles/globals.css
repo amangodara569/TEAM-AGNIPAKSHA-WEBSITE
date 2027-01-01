@@ -80,6 +80,7 @@
 }
 
 @layer base {
+
   /* Prevent horizontal overflow, add pull-to-refresh containment, and offset anchor jumps for navbar + cookie banner */
   html {
     scroll-behavior: smooth;
@@ -145,55 +146,45 @@
 }
 
 .site-header-backdrop {
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.7) 0%,
-    rgba(0, 0, 0, 0.4) 62%,
-    rgba(0, 0, 0, 0) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.4) 62%,
+      rgba(0, 0, 0, 0) 100%);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   mask-image: linear-gradient(to bottom, #000 0, #000 52%, transparent 100%);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0,
-    #000 52%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,
+      #000 0,
+      #000 52%,
+      transparent 100%);
   transition: background 300ms ease;
 }
 
 .site-header-backdrop.is-solid {
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.55) 62%,
-    rgba(0, 0, 0, 0) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.55) 62%,
+      rgba(0, 0, 0, 0) 100%);
 }
 
 /* Seamless dark fade on desktop hero so photos blend cleanly into the black background below */
 .hero-overlay {
   background:
     linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 24%),
-    linear-gradient(
-      to top,
+    linear-gradient(to top,
       var(--bg) 0%,
       rgba(0, 0, 0, 0.85) 14%,
       rgba(0, 0, 0, 0.4) 34%,
-      rgba(0, 0, 0, 0) 62%
-    ),
+      rgba(0, 0, 0, 0) 62%),
     linear-gradient(to right, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 58%);
 }
 
 /* Soft bottom black fade on mobile hero photos so they blend seamlessly into the next section */
 .hero-mobile-fade {
-  background: linear-gradient(
-    to top,
-    var(--bg) 0%,
-    rgba(0, 0, 0, 0.65) 14%,
-    rgba(0, 0, 0, 0) 36%
-  );
+  background: linear-gradient(to top,
+      var(--bg) 0%,
+      rgba(0, 0, 0, 0.65) 14%,
+      rgba(0, 0, 0, 0) 36%);
 }
 
 @keyframes marquee {
@@ -274,12 +265,10 @@
   .site-header-backdrop {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.92) 0%,
-      rgba(0, 0, 0, 0.72) 62%,
-      rgba(0, 0, 0, 0) 100%
-    );
+    background: linear-gradient(to bottom,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.72) 62%,
+        rgba(0, 0, 0, 0) 100%);
   }
 }
 

@@ -74,17 +74,17 @@ export interface SubsystemItem {
 
 export const homeContent = {
   meta: {
-    title: "Team Agnipaksha",
+    title: "Agnipaksha | Official Website",
     description:
-      "Team Agnipaksha is the student rocketry and aerospace engineering team at VIT Bhopal University.",
+      "Agnipaksha is the official website of the student rocketry and aerospace engineering team at VIT Bhopal University, building rockets, motors, and hybrid propulsion.",
   },
   nav: {
-    brandLabel: "Team Agnipaksha",
+    brandLabel: "Agnipaksha official logo",
     // Team name shown right after the navbar logo
     brandWordmark: "AGNIPAKSHA",
     // Path to the circular team emblem saved in public/images/home/
     brandLogoSrc: "/images/home/team logo.jpeg",
-    homeAriaLabel: "Team Agnipaksha home",
+    homeAriaLabel: "Agnipaksha official website home",
     openMenuAriaLabel: "Open navigation menu",
     closeMenuAriaLabel: "Close navigation menu",
     primaryAriaLabel: "Primary navigation",
@@ -123,22 +123,22 @@ export const homeContent = {
       {
         label: "Hero Image 1",
         src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.04.jpeg",
-        alt: "Team Agnipaksha rocketry showcase 1",
+        alt: "Agnipaksha rocketry team at the Latin American Space Challenge",
       },
       {
         label: "Hero Image 2",
         src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05.jpeg",
-        alt: "Team Agnipaksha rocketry showcase 2",
+        alt: "Agnipaksha team members holding competition rockets outdoors",
       },
       {
         label: "Hero Image 3",
         src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05 (1).jpeg",
-        alt: "Team Agnipaksha rocketry showcase 3",
+        alt: "Agnipaksha student engineers presenting a rocket in the aerospace lab",
       },
       {
         label: "Hero Image 4",
         src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05 (2).jpeg",
-        alt: "Team Agnipaksha rocketry showcase 4",
+        alt: "Agnipaksha team group photograph inside the university workshop",
       },
     ],
   },
@@ -152,11 +152,17 @@ export const homeContent = {
     blocks: [
       {
         heading: "Mission",
-        paragraphs: ["[Mission text 1]", "[Mission text 2]"],
+        paragraphs: [
+          "Agnipaksha is the student rocketry and aerospace engineering team at VIT Bhopal University, designing, manufacturing, and testing high-power rockets and propulsion systems.",
+          "Our engineering subsystems span aerostructures, solid motors like the L509, hybrid propulsion like HyPE, avionics, ground stations, and scientific payloads.",
+        ],
       },
       {
         heading: "Vision",
-        paragraphs: ["[Vision text 1]", "[Vision text 2]"],
+        paragraphs: [
+          "Representing India at international rocketry competitions such as Race 2 Space in the United Kingdom and the Latin American Space Challenge in Brazil.",
+          "Advancing hands-on aerospace engineering talent while sharing rocketry and STEM knowledge with students across our community.",
+        ],
       },
     ],
   },
@@ -425,38 +431,49 @@ export const homeContent = {
   },
   aboutFaq: {
     eyebrow: "About",
-    title: "About [Team Name] *Rocketry*",
+    title: "About Agnipaksha *Rocketry*",
     items: [
-      { id: "faq-1", question: "What is the team?", answer: "[Answer text 1]" },
+      {
+        id: "faq-1",
+        question: "What is the team?",
+        answer:
+          "Agnipaksha is the student rocketry and aerospace engineering team at VIT Bhopal University, dedicated to building sounding rockets, solid motors, and hybrid engines.",
+      },
       {
         id: "faq-2",
         question: "How does the team compete?",
-        answer: "[Answer text 2]",
+        answer:
+          "The Agnipaksha team designs, simulates, manufactures, and tests complete launch vehicles and propulsion systems with dedicated engineering subsystems.",
       },
       {
         id: "faq-3",
         question: "Which rockets have been built?",
-        answer: "[Answer text 3]",
+        answer:
+          "Agnipaksha builds custom airframes including Lakshya A3, a 1.9-metre four-fin competition rocket powered by a six-grain solid rocket motor.",
       },
       {
         id: "faq-4",
         question: "What engines and motors are built?",
-        answer: "[Answer text 4]",
+        answer:
+          "Propulsion projects include the L509 solid rocket motor (six propellant grains) and HyPE, our hybrid rocket engine built for international propulsion testing.",
       },
       {
         id: "faq-5",
         question: "What avionics and payloads are developed?",
-        answer: "[Answer text 5]",
+        answer:
+          "Dedicated avionics, ground station, recovery, and payload subteams build flight electronics, telemetry links, and scientific CubeSat-class payloads.",
       },
       {
         id: "faq-6",
         question: "Which competitions does the team enter?",
-        answer: "[Answer text 6]",
+        answer:
+          "Agnipaksha competes internationally at Race 2 Space in the United Kingdom and the Latin American Space Challenge (LASC) in Brazil.",
       },
       {
         id: "faq-7",
         question: "How can someone join, sponsor, or contact?",
-        answer: "[Answer text 7]",
+        answer:
+          "Reach out through the Contact page, visit our Sponsors page, or email agnipaksha.vitbhopal@gmail.com to partner with or contact the team.",
       },
     ],
   },
@@ -468,10 +485,11 @@ export const homeContent = {
   },
   blog: {
     meta: {
-      title: "Journal | Team Agnipaksha",
-      description: "Short write-ups on the systems we design, test, and fly.",
+      title: "Journal | Agnipaksha",
+      description:
+        "Technical notes from the Agnipaksha rocketry team on the systems we design, test, and fly.",
     },
-    eyebrow: "[Team Name] / Journal",
+    eyebrow: "Agnipaksha / Journal",
     title: "Notes from the *build*",
     subtitle: "[Journal page subtitle]",
     backHref: "/",
@@ -479,10 +497,11 @@ export const homeContent = {
     backToTopLabel: "Back to top",
   },
   footer: {
-    brandLabel: "Team Agnipaksha",
+    brandLabel: "Agnipaksha",
     // Reuse the circular team emblem in the footer brand block
     brandLogoSrc: "/images/home/team logo.jpeg",
-    description: "[Footer Description]",
+    description:
+      "Agnipaksha is the student rocketry and aerospace engineering team at VIT Bhopal University.",
     exploreHeading: "Explore",
     exploreAriaLabel: "Footer navigation",
     exploreLinks: [
@@ -513,7 +532,7 @@ export const homeContent = {
         href: "https://www.linkedin.com/company/agnipaksha",
       },
     ],
-    copyright: "© [Year] [Team Name]",
+    copyright: "© 2026 Agnipaksha",
     wordmark: "AGNIPAKSHA",
     backToTopLabel: "Back to top",
   },

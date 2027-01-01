@@ -6,7 +6,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z
     .string()
     .url()
-    .default("https://teamagnipaksha.in"),
+    .default("https://agnipaksha.space"),
   RESEND_API_KEY: z.string().min(1).optional(),
   CONTACT_FROM_EMAIL: z.string().email().optional(),
   CONTACT_TO_EMAIL: z.string().email().optional(),
@@ -38,4 +38,21 @@ export function getEnv(source: Record<string, string | undefined> = process.env)
     throw new Error(`Invalid environment configuration: ${keys}`);
   }
   return parsed.data;
+}
+
+const OFFICIAL_SITE_URL = "https://agnipaksha.space";
+const DEPRECATED_HOSTS = new Set(["teamagnipaksha.in", "www.teamagnipaksha.in"]);
+
+// Resolve canonical site origin: use explicit NEXT_PUBLIC_SITE_URL unless it still holds the deprecated domain.
+export function getSiteUrl(
+  source: Record<string, string | undefined> = process.env
+): string {
+  if (source.NEXT_PUBLIC_SITE_URL) {
+    const parsed = getEnv(source).NEXT_PUBLIC_SITE_URL;
+    const host = new URL(parsed).hostname.toLowerCase();
+    if (!DEPRECATED_HOSTS.has(host)) {
+      return parsed.replace(/\/$/, "");
+    }
+  }
+  return OFFICIAL_SITE_URL;
 }

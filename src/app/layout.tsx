@@ -14,7 +14,7 @@ import {
   getServerPrefs,
   hasGpcOrDnt,
 } from "@/lib/cookies/server";
-import { getEnv } from "@/lib/env";
+import { getSiteUrl } from "@/lib/env";
 import "@/styles/globals.css";
 
 const michroma = Michroma({
@@ -31,7 +31,7 @@ const barlow = Barlow({
   display: "swap",
 });
 
-const siteUrl = getEnv().NEXT_PUBLIC_SITE_URL;
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -40,15 +40,35 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: homeContent.meta.description,
+  keywords: [
+    "Agnipaksha",
+    "Agnipaksha official website",
+    "Agnipaksha rocketry",
+    "Agnipaksha team",
+    "Team Agnipaksha",
+    "VIT Bhopal rocketry",
+  ],
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
-    siteName: "Team Agnipaksha",
+    locale: "en_IN",
+    siteName: "Agnipaksha",
     title: homeContent.meta.title,
     description: homeContent.meta.description,
-    url: siteUrl,
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
@@ -80,16 +100,40 @@ export default async function RootLayout({
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "Team Agnipaksha",
+            "@id": `${siteUrl}/#organization`,
+            name: "Agnipaksha",
+            alternateName: ["Team Agnipaksha", "Agnipaksha Rocketry"],
             url: siteUrl,
+            description: homeContent.meta.description,
+            logo: {
+              "@type": "ImageObject",
+              url: `${siteUrl}/images/home/team%20logo.jpeg`,
+            },
+            email: "agnipaksha.vitbhopal@gmail.com",
+            parentOrganization: {
+              "@type": "CollegeOrUniversity",
+              name: "VIT Bhopal University",
+            },
+            sameAs: [
+              "https://www.instagram.com/agnipaksha",
+              "https://youtube.com/@agnipaksha",
+              "https://www.linkedin.com/company/agnipaksha",
+            ],
           }}
         />
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "Team Agnipaksha",
+            "@id": `${siteUrl}/#website`,
+            name: "Agnipaksha",
+            alternateName: "Team Agnipaksha",
             url: siteUrl,
+            description: homeContent.meta.description,
+            inLanguage: "en",
+            publisher: {
+              "@id": `${siteUrl}/#organization`,
+            },
           }}
         />
         <PreferencesProvider

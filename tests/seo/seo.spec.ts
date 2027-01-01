@@ -53,20 +53,30 @@ test.describe("SEO checks", () => {
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain("<urlset");
     expect(sitemapXml).toContain("/blog");
+    expect(sitemapXml).not.toContain("#");
+    expect(sitemapXml).not.toContain("teamagnipaksha.in");
 
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);
     const robotsTxt = await robotsRes.text();
     expect(robotsTxt.toLowerCase()).toContain("sitemap:");
+    expect(robotsTxt).not.toContain("teamagnipaksha.in");
   });
 
-  test("JSON-LD scripts parse as valid JSON with expected schema types", async ({ page }) => {
+  test("homepage has target title and valid Organization + WebSite JSON-LD", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
+    expect(await page.title()).toBe("Agnipaksha | Official Website");
+
     const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(scripts.length).toBeGreaterThan(0);
 
-    const types = scripts.map((raw) => (JSON.parse(raw) as { "@type"?: string })["@type"]);
-    expect(types).toContain("Organization");
-    expect(types).toContain("WebSite");
+    const parsed = scripts.map((raw) => JSON.parse(raw) as Record<string, unknown>);
+    const org = parsed.find((item) => item["@type"] === "Organization");
+    const website = parsed.find((item) => item["@type"] === "WebSite");
+
+    expect(org?.name).toBe("Agnipaksha");
+    expect(org?.logo).toBeTruthy();
+    expect(Array.isArray(org?.sameAs) && org.sameAs.length).toBeGreaterThanOrEqual(3);
+    expect(website?.name).toBe("Agnipaksha");
   });
 });

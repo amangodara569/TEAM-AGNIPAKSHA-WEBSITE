@@ -21,10 +21,10 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ fontSize: 22, letterSpacing: "0.24em", color: "#a1a1aa" }}>
-          TEAM AGNIPAKSHA
+          AGNIPAKSHA · OFFICIAL WEBSITE
         </div>
         <div style={{ fontSize: 64, marginTop: 20, letterSpacing: "0.06em" }}>
-          STUDENT ROCKETRY
+          STUDENT ROCKETRY TEAM
         </div>
       </div>
     ),
