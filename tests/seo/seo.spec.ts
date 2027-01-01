@@ -53,6 +53,7 @@ test.describe("SEO checks", () => {
     const sitemapXml = await sitemapRes.text();
     expect(sitemapXml).toContain("<urlset");
     expect(sitemapXml).toContain("/blog");
+    expect(sitemapXml).not.toContain("/home");
     expect(sitemapXml).not.toContain("#");
     expect(sitemapXml).not.toContain("teamagnipaksha.in");
 
@@ -61,6 +62,27 @@ test.describe("SEO checks", () => {
     const robotsTxt = await robotsRes.text();
     expect(robotsTxt.toLowerCase()).toContain("sitemap:");
     expect(robotsTxt).not.toContain("teamagnipaksha.in");
+  });
+
+  test("/home permanently redirects (301) to canonical / without loops", async ({ request, page }) => {
+    const homeRes = await request.get("/");
+    expect(homeRes.status()).toBe(200);
+
+    const directRedirect = await request.get("/home", { maxRedirects: 0 });
+    expect(directRedirect.status()).toBe(301);
+    const directLocation = directRedirect.headers()["location"] ?? "";
+    expect(new URL(directLocation, "http://127.0.0.1").pathname).toBe("/");
+
+    // Trailing-slash /home/ also permanently redirects (Next.js trailing-slash 308 -> /home 301 -> /).
+    const slashRedirect = await request.get("/home/", { maxRedirects: 0 });
+    expect([301, 308]).toContain(slashRedirect.status());
+
+    for (const path of ["/home", "/home/"]) {
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      expect(new URL(page.url()).pathname).toBe("/");
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      expect(new URL(canonical ?? "").pathname).toBe("/");
+    }
   });
 
   test("homepage has target title and valid Organization + WebSite JSON-LD", async ({ page }) => {

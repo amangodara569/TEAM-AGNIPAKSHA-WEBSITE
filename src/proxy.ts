@@ -157,6 +157,13 @@ export async function proxy(request: NextRequest) {
         });
       }
     }
+
+    // Permanently redirect /home (or /home/) to the canonical homepage "/" with HTTP 301.
+    if (lowerPath === "/home" || lowerPath === "/home/") {
+      const homeUrl = request.nextUrl.clone();
+      homeUrl.pathname = "/";
+      return NextResponse.redirect(homeUrl, { status: 301 });
+    }
   }
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
