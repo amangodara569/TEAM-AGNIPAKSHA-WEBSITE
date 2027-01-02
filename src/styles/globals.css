@@ -119,8 +119,6 @@
   }
 
   :focus-visible {
-    /* Use blue focus ring instead of orange outline */
-    /* outline: 2px solid var(--accent); */
     outline: 2px solid var(--hero-brand);
     outline-offset: 2px;
   }
@@ -334,11 +332,10 @@
   }
 }
 
-/* Gate hover lift and zoom effects to devices with a true hover pointer (orange border commented out) */
+/* Gate hover lift and zoom effects to devices with a true hover pointer */
 @media (hover: hover) {
   .hover-lift:hover {
     transform: translateY(-0.25rem);
-    /* border-color: var(--accent); */
   }
 
   .hover-zoom-target {
