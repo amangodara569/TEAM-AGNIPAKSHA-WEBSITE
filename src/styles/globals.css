@@ -77,6 +77,8 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-hero-brand: var(--hero-brand);
+  --color-rank-gold: var(--rank-gold);
+  --color-rank-cyan: var(--rank-cyan);
   --color-vehicle-rocket: var(--vehicle-rocket);
   --color-vehicle-motor: var(--vehicle-motor);
   --color-vehicle-engine: var(--vehicle-engine);

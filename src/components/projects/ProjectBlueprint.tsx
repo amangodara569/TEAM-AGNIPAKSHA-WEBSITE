@@ -44,7 +44,7 @@ export function ProjectBlueprint({
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <Badge tone="accent">{item.status}</Badge>
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--rank-cyan)]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-rank-cyan">
               {item.year}
             </span>
           </div>
@@ -90,7 +90,7 @@ export function ProjectBlueprint({
             <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {item.specs.map((spec) => (
                 <div key={spec.label} className="border-t border-border pt-3">
-                  <dt className="font-mono text-xs uppercase tracking-widest text-[var(--rank-cyan)]">
+                  <dt className="font-mono text-xs uppercase tracking-widest text-rank-cyan">
                     {spec.label}
                   </dt>
                   <dd className="mt-1 font-display text-sm text-text">
@@ -105,7 +105,7 @@ export function ProjectBlueprint({
           </Card>
 
           <Card className="lg:col-span-5">
-            <h3 className="mb-4 font-display text-xs font-semibold uppercase tracking-widest text-[var(--rank-gold)]">
+            <h3 className="mb-4 font-display text-xs font-semibold uppercase tracking-widest text-rank-gold">
               Highlights
             </h3>
             <ol className="space-y-3 text-sm leading-relaxed text-text/90">

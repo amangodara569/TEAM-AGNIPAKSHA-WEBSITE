@@ -84,13 +84,13 @@ function PartDetails({
       </h3>
       <p className="text-sm leading-relaxed text-text/90">{part.description}</p>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-border pt-3 text-sm">
-        <dt className="font-mono text-xs uppercase tracking-wider text-[var(--rank-cyan)]">
+        <dt className="font-mono text-xs uppercase tracking-wider text-rank-cyan">
           Size
         </dt>
         <dd className="text-text">{part.size}</dd>
         {part.material && (
           <>
-            <dt className="font-mono text-xs uppercase tracking-wider text-[var(--rank-gold)]">
+            <dt className="font-mono text-xs uppercase tracking-wider text-rank-gold">
               Material
             </dt>
             <dd className="text-text">{part.material}</dd>
@@ -490,7 +490,7 @@ export function RocketExplorer({ name, model }: RocketExplorerProps) {
                   </span>
                   <span className="flex-1">{part.name}</span>
                   {part.quantity > 1 && (
-                    <span className="font-mono text-xs text-[var(--rank-cyan)]">
+                    <span className="font-mono text-xs text-rank-cyan">
                       ×{part.quantity}
                     </span>
                   )}

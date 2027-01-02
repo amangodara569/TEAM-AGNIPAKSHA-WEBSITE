@@ -48,7 +48,7 @@ export function MissionLog() {
               {columns[0]}
             </span>
             <span className="col-span-3 text-hero-brand">{columns[1]}</span>
-            <span className="col-span-3 text-[var(--rank-gold)]">
+            <span className="col-span-3 text-rank-gold">
               {columns[2]}
             </span>
             <span className="col-span-4 text-text/80">{columns[3]}</span>
@@ -68,7 +68,7 @@ export function MissionLog() {
                   <BrandText text={row.vehicle} />
                 </span>
 
-                <span className="text-lg font-medium text-[var(--rank-gold)] md:col-span-3 md:text-xl">
+                <span className="text-lg font-medium text-rank-gold md:col-span-3 md:text-xl">
                   {row.competition}
                 </span>
 
