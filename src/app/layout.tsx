@@ -96,7 +96,7 @@ export default async function RootLayout({
             description: homeContent.meta.description,
             logo: {
               "@type": "ImageObject",
-              url: `${siteUrl}/images/home/team%20logo.jpeg`,
+              url: `${siteUrl}/images/home/team-logo.jpeg`,
             },
             email: "agnipaksha.vitbhopal@gmail.com",
             parentOrganization: {

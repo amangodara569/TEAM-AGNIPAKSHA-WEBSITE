@@ -83,7 +83,7 @@ export const homeContent = {
     // Team name shown right after the navbar logo
     brandWordmark: "AGNIPAKSHA",
     // Path to the circular team emblem saved in public/images/home/
-    brandLogoSrc: "/images/home/team logo.jpeg",
+    brandLogoSrc: "/images/home/team-logo.jpeg",
     homeAriaLabel: "Agnipaksha official website home",
     openMenuAriaLabel: "Open navigation menu",
     closeMenuAriaLabel: "Close navigation menu",
@@ -123,22 +123,22 @@ export const homeContent = {
     heroSlides: [
       {
         label: "Hero Image 1",
-        src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.04.jpeg",
+        src: "/images/home/hero-1.jpeg",
         alt: "Agnipaksha rocketry team at the Latin American Space Challenge",
       },
       {
         label: "Hero Image 2",
-        src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05.jpeg",
+        src: "/images/home/hero-2.jpeg",
         alt: "Agnipaksha team members holding competition rockets outdoors",
       },
       {
         label: "Hero Image 3",
-        src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05 (1).jpeg",
+        src: "/images/home/hero-3.jpeg",
         alt: "Agnipaksha student engineers presenting a rocket in the aerospace lab",
       },
       {
         label: "Hero Image 4",
-        src: "/images/home/WhatsApp Image 2026-12-30 at 18.34.05 (2).jpeg",
+        src: "/images/home/hero-4.jpeg",
         alt: "Agnipaksha team group photograph inside the university workshop",
       },
     ],
@@ -515,7 +515,7 @@ export const homeContent = {
   footer: {
     brandLabel: "Agnipaksha",
     // Reuse the circular team emblem in the footer brand block
-    brandLogoSrc: "/images/home/team logo.jpeg",
+    brandLogoSrc: "/images/home/team-logo.jpeg",
     description:
       "Agnipaksha is the student rocketry and aerospace engineering team at VIT Bhopal University.",
     exploreHeading: "Explore",
