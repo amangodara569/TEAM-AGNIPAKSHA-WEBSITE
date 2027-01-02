@@ -37,10 +37,8 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-fast: 200ms;
   --dur-base: 500ms;
-  --dur-slow: 1100ms;
   --scramble-duration: 1000ms;
   --scramble-tick: 40ms;
-  --hero-interval: 7000ms;
   --marquee-speed: 70s;
   --gutter: clamp(16px, 5vw, 140px);
 
