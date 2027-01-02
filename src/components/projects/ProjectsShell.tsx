@@ -11,6 +11,7 @@ import {
 } from "@/content/projects";
 import { cn } from "@/lib/utils";
 
+// Props for the shared ProjectsShell layout
 interface ProjectsShellProps {
   category: ProjectCategory;
 }
@@ -27,7 +28,6 @@ export function ProjectsShell({ category }: ProjectsShellProps) {
       <PageHeader
         eyebrow="Projects"
         title={activeMeta.title}
-        subtitle={activeMeta.subtitle}
         backHref="/"
         backLabel="Back to home"
       />
@@ -48,11 +48,10 @@ export function ProjectsShell({ category }: ProjectsShellProps) {
                   href={cat.href}
                   aria-current={isCurrent ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-full border px-5 font-display text-xs font-semibold uppercase tracking-widest transition-colors duration-200",
+                    "project-cat-tab relative inline-flex min-h-[var(--touch-target)] items-center gap-2 overflow-hidden rounded-full px-5 font-display text-xs font-semibold uppercase tracking-widest transition-all duration-200 active:scale-95",
                     isCurrent
-                      ? // Neutral border instead of orange border (was border-accent)
-                        "border-text/60 bg-accent-soft text-text"
-                      : "border-border text-text/85 hover:border-text/40 hover:text-text"
+                      ? "is-active bg-placeholder text-text"
+                      : "bg-surface text-muted"
                   )}
                 >
                   <span>{cat.label}</span>
@@ -61,6 +60,12 @@ export function ProjectsShell({ category }: ProjectsShellProps) {
               );
             })}
           </nav>
+
+          {activeMeta.subtitle && (
+            <p className="mt-5 max-w-3xl border-l-2 border-hero-brand pl-4 text-sm leading-relaxed text-text/90 md:text-base">
+              {activeMeta.subtitle}
+            </p>
+          )}
         </Container>
       </Section>
 

@@ -40,6 +40,8 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `--dur-fast` | 200ms |
 | `--dur-base` | 500ms |
 | `--dur-slow` | 1100ms |
+| `--scramble-duration` | 1000ms (clamped 700–1400ms by length) |
+| `--scramble-tick` | 40ms |
 | `--hero-interval` | 7000ms |
 | `--marquee-speed` | 70s per loop |
 | Reveal | fade + translateY 24px → 0, once, viewport amount 0.2 |
@@ -73,6 +75,7 @@ Headline pattern: `Normal words <em>accent word</em>` → `em` is italic + `--ac
 | `ImagePlaceholder` | `src/components/ui/ImagePlaceholder.tsx` | `label`, `aspectRatio`, `src`, `alt`, `priority` | Images and placeholders |
 | `OptimizedVideo` | `src/components/ui/OptimizedVideo.tsx` | `webmSrc`, `mp4Src`, `posterSrc`, `aspectRatio`, `label`, `caption` | In-view lazy video player |
 | `Reveal` | `src/components/ui/Reveal.tsx` | `delay`, `stagger` | Scroll/entrance reveal |
+| `ScrambleText` | `src/components/ui/ScrambleText.tsx` | `text`, `title`, `tone`, `segments`, `immediate` | Left-to-right headline scramble decode on scroll/load |
 | `Marquee` | `src/components/ui/Marquee.tsx` | `items`, `speed` | Continuous horizontal strip |
 | `Slideshow` | `src/components/ui/Slideshow.tsx` | `items`, `interval`, `showArrows`, `showCounter`, `showDots` | Hero/media slideshows |
 

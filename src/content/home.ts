@@ -39,14 +39,14 @@ export interface EngineSpec {
 // Single engine generation card rendered in the Propulsion showcase
 export interface EngineCard {
   name: string;
-  status: "Foundation" | "Flown" | "In development";
+  // Status badge label shown in the card header
+  status: "Competition tested" | "Flown" | "Foundation";
   peakThrust: number;
   maxThrust: number;
   decimals: number;
   unit: string;
   thrustLabel: string;
   specs: readonly EngineSpec[];
-  highlight?: string;
 }
 
 // Labeled part inside a subsystem SVG schematic
@@ -98,7 +98,8 @@ export const homeContent = {
           { label: "Rockets", href: "/projects" },
           { label: "Motors", href: "/projects/motors" },
           { label: "Engines", href: "/projects/engines" },
-          { label: "Payload", href: "/projects/payload" },
+          // Hidden until the Payload project category is ready to publish
+          // { label: "Payload", href: "/projects/payload" },
         ],
       },
       { label: "Sponsors", href: "/sponsors" },
@@ -173,11 +174,11 @@ export const homeContent = {
     allPostsHref: "/blog",
   },
   marquee: [
-    { highlight: "[Rank 1]", caption: "[Event · Rocket 1]" },
-    { highlight: "[Rank 2]", caption: "[Event · Rocket 2]" },
-    { highlight: "[Rank 3]", caption: "[Event · Rocket 3]" },
-    { highlight: "[Rank 4]", caption: "[Event · Rocket 4]" },
-    { highlight: "[Rank 5]", caption: "[Event · Rocket 5]" },
+    { highlight: "1st in India", caption: "LASC 2026 · Lakshya A3" },
+    { highlight: "1st in Asia", caption: "LASC 2026 · Lakshya A3" },
+    { highlight: "14th Worldwide", caption: "LASC 2026 · Lakshya A3" },
+    { highlight: "1st in India & Asia", caption: "Race 2 Space 2026 · HyPE" },
+    { highlight: "8th Worldwide", caption: "Race 2 Space 2026 · HyPE" },
   ] satisfies readonly MarqueeItem[],
   missionLog: {
     eyebrow: "2026 season",
@@ -240,51 +241,41 @@ export const homeContent = {
       posterSrc: undefined as string | undefined,
       aspectRatio: "21 / 8",
       label: "Static fire",
-      propellants: "[Propellants]",
+      propellants: "Paraffin and ASA / N₂O hybrid",
     },
+    // Summary highlight displayed below the propulsion cards
+    achievementHighlight:
+      "Developed Project HyPE, a 7 kN-class paraffin/N₂O hybrid rocket engine, as Team Agnipaksha's first propulsion project, and successfully carried out its static-fire testing at Race 2 Space. Subsequently developed the L509 L-class SRAD solid rocket motor for the Latin American Space Challenge (LASC), advancing the team's experimental rocketry capabilities.",
     cards: [
       {
-        name: "[Engine 1]",
-        status: "Foundation",
-        peakThrust: 1.5,
-        maxThrust: 4,
-        decimals: 1,
+        name: "Race 2 Space (Project HyPE)",
+        status: "Competition tested",
+        peakThrust: 7.12,
+        maxThrust: 8,
+        decimals: 2,
         unit: "kN",
         thrustLabel: "PEAK THRUST",
         specs: [
-          { label: "Burn time", value: "[Burn time 1]" },
-          { label: "Role", value: "[Role 1]" },
+          { label: "Burn time", value: "15 seconds" },
+          { label: "Role", value: "Hybrid Rocket Propulsion" },
+          { label: "Build", value: "Paraffin + ASA / N₂O Hybrid" },
+          { label: "Alloy", value: "Aluminium 6061-T6" },
         ],
       },
       {
-        name: "[Engine 2]",
+        name: "LASC (L509)",
         status: "Flown",
-        peakThrust: 2.5,
-        maxThrust: 4,
-        decimals: 1,
+        peakThrust: 6.31,
+        maxThrust: 8,
+        decimals: 2,
         unit: "kN",
         thrustLabel: "PEAK THRUST",
         specs: [
-          { label: "Burn time", value: "[Burn time 2]" },
-          { label: "Impulse", value: "[Impulse 2]" },
-          { label: "Role", value: "[Role 2]" },
+          { label: "Burn time", value: "0.84 seconds" },
+          { label: "Role", value: "3 km SRAD Solid Rocket Motor" },
+          { label: "Build", value: "KNSU – 6-Segment BATES" },
+          { label: "Alloy", value: "Aluminium 6061-T6" },
         ],
-      },
-      {
-        name: "[Engine 3]",
-        status: "In development",
-        peakThrust: 4,
-        maxThrust: 4,
-        decimals: 0,
-        unit: "kN",
-        thrustLabel: "PEAK THRUST",
-        specs: [
-          { label: "Burn time", value: "[Burn time 3]" },
-          { label: "Impulse", value: "[Impulse 3]" },
-          { label: "Build", value: "[Build 3]" },
-          { label: "Alloy", value: "[Alloy 3]" },
-        ],
-        highlight: "[Achievement highlight]",
       },
     ] satisfies readonly EngineCard[],
   },
@@ -404,16 +395,29 @@ export const homeContent = {
   sponsorPitch: {
     eyebrow: "Partners",
     title: "Why sponsor *us*",
-    subtitle: "[Sponsor tagline]",
+    subtitle:
+      "Building aerospace capabilities through research, innovation and competition.",
     cards: [
-      { number: "01", title: "Brand visibility", body: "[Sponsor reason 1]" },
+      {
+        number: "01",
+        title: "Brand visibility",
+        body: "Brand exposure across our rockets, team apparel, competition platforms, digital media and technical publications.",
+      },
       {
         number: "02",
         title: "Industry leadership",
-        body: "[Sponsor reason 2]",
+        body: "Associate your organisation with advancing aerospace engineering, experimental propulsion and student-led technological development.",
       },
-      { number: "03", title: "Talent pipeline", body: "[Sponsor reason 3]" },
-      { number: "04", title: "Recognition", body: "[Sponsor reason 4]" },
+      {
+        number: "03",
+        title: "Talent pipeline",
+        body: "Connect with multidisciplinary engineering talent through hands-on projects, technical collaborations and recruitment opportunities.",
+      },
+      {
+        number: "04",
+        title: "Recognition",
+        body: "Receive recognition as an official partner supporting our propulsion development, engineering milestones and international competition participation.",
+      },
     ],
     primaryCtaLabel: "Partner with us",
     primaryCtaHref: "/contact",
@@ -424,9 +428,21 @@ export const homeContent = {
     eyebrow: "Outreach",
     title: "Spreading STEM *knowledge*",
     items: [
-      { number: "01", title: "Junior high schools", body: "[Outreach text 1]" },
-      { number: "02", title: "STEM events", body: "[Outreach text 2]" },
-      { number: "03", title: "Recruitment drives", body: "[Outreach text 3]" },
+      {
+        number: "01",
+        title: "Junior high schools",
+        body: "Introducing school students to aerospace engineering, rocketry and space science through interactive demonstrations and hands-on learning activities.",
+      },
+      {
+        number: "02",
+        title: "STEM events",
+        body: "Participating in technical exhibitions, workshops and STEM initiatives to promote innovation, scientific thinking and practical engineering.",
+      },
+      {
+        number: "03",
+        title: "Recruitment drives",
+        body: "Encouraging aspiring engineers to explore aerospace careers through team recruitment, technical orientation sessions and collaborative project opportunities.",
+      },
     ],
   },
   aboutFaq: {
@@ -508,8 +524,10 @@ export const homeContent = {
       { label: "Projects", href: "/projects" },
       { label: "Motors", href: "/projects/motors" },
       { label: "Engines", href: "/projects/engines" },
-      { label: "Payload", href: "/projects/payload" },
-      { label: "Journal", href: "/blog" },
+      // Hidden until the Payload project category is ready to publish
+      // { label: "Payload", href: "/projects/payload" },
+      // Temporarily hidden from footer explore links
+      // { label: "Journal", href: "/blog" },
       { label: "Sponsors", href: "/sponsors" },
       { label: "Members", href: "/members" },
     ],

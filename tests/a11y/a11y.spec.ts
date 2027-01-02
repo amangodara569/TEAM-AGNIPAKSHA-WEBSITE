@@ -9,10 +9,8 @@ const ROUTES = [
   "/projects",
   "/projects/engines",
   "/projects/motors",
-  "/projects/payload",
   "/sponsors",
   "/privacy",
-  "/cookies",
 ] as const;
 
 // Settle scroll-reveal opacity animations so axe measures true token contrast.

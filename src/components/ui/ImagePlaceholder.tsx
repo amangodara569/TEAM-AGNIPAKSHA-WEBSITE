@@ -32,7 +32,7 @@ export function ImagePlaceholder({
       <div
         className={cn(
           "relative overflow-hidden bg-bg",
-          fill ? "h-full w-full" : "w-full rounded-md border border-border",
+          fill ? "h-full w-full" : "w-full rounded-md",
           className
         )}
         style={fill ? undefined : { aspectRatio }}
@@ -56,7 +56,7 @@ export function ImagePlaceholder({
       style={fill ? undefined : { aspectRatio }}
       className={cn(
         "flex items-center justify-center bg-placeholder px-4 text-center",
-        fill ? "h-full w-full" : "w-full rounded-md border border-border",
+        fill ? "h-full w-full" : "w-full rounded-md",
         className
       )}
     >

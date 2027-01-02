@@ -1,4 +1,5 @@
 import { BlockHeading } from "@/components/ui/BlockHeading";
+import { BrandText } from "@/components/ui/BrandText";
 import { Container } from "@/components/ui/Container";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
@@ -26,16 +27,14 @@ export function MissionVision() {
                 label={primaryImage.label}
                 aspectRatio={primaryImage.aspectRatio}
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="rounded-none"
               />
 
               {/* Secondary inset photo overlapping the bottom-right corner */}
-              <div className="absolute -right-4 -bottom-10 z-10 w-7/12 border border-border shadow-2xl ring-4 ring-bg sm:-right-6">
+              <div className="absolute -right-4 -bottom-10 z-10 w-7/12 overflow-hidden rounded-md shadow-2xl ring-4 ring-bg sm:-right-6">
                 <ImagePlaceholder
                   label={insetImage.label}
                   aspectRatio={insetImage.aspectRatio}
                   sizes="(max-width: 1024px) 55vw, 25vw"
-                  className="rounded-none border-0"
                 />
               </div>
             </div>
@@ -61,7 +60,7 @@ export function MissionVision() {
                             : "text-sm text-muted md:text-base"
                         )}
                       >
-                        {text}
+                        <BrandText text={text} />
                       </p>
                     ))}
                   </div>

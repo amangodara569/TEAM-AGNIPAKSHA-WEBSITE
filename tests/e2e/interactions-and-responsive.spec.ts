@@ -33,6 +33,80 @@ test.describe("Home and Blog interactions", () => {
   });
 });
 
+// Verify updated copy renders across home, projects, sponsors, and members routes.
+test.describe("Updated copy verification", () => {
+  test("home propulsion section renders 2 engine cards (7.12 and 6.31 kN) without stray 4 kN", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const engineSection = page.locator("#engine");
+    const engineCards = engineSection.locator("div.md\\:grid-cols-2 > div");
+    await expect(engineCards).toHaveCount(2);
+
+    await engineCards.nth(0).scrollIntoViewIfNeeded();
+    await expect(engineCards.nth(0)).toContainText("7.12");
+
+    await engineCards.nth(1).scrollIntoViewIfNeeded();
+    await expect(engineCards.nth(1)).toContainText("6.31");
+
+    await expect(engineSection).not.toContainText("4 kN");
+  });
+
+  test("/projects/engines displays Project HyPE specs", async ({ page }) => {
+    await page.goto("/projects/engines", { waitUntil: "domcontentloaded" });
+
+    const hypeCard = page.locator("#project-hype");
+    await hypeCard.scrollIntoViewIfNeeded();
+    await expect(
+      hypeCard.getByRole("heading", { level: 2, name: "Project HyPE" })
+    ).toBeVisible();
+    await expect(hypeCard.getByText("7.12 kN")).toBeVisible();
+    await expect(hypeCard.getByText("15 s")).toBeVisible();
+  });
+
+  test("/projects shows Rockets category subtitle and /projects/payload redirects to /projects without a Payload tab", async ({
+    page,
+  }) => {
+    await page.goto("/projects", { waitUntil: "domcontentloaded" });
+    const categoryNav = page.locator('nav[aria-label="Project categories"]');
+    const rocketsSubtitle = page.locator(
+      'nav[aria-label="Project categories"] + p'
+    );
+    await expect(rocketsSubtitle).toBeVisible();
+    await expect(rocketsSubtitle).toContainText(
+      "Design, integration and development of experimental launch vehicles"
+    );
+    await expect(
+      categoryNav.getByRole("link", { name: /Payload/i })
+    ).toHaveCount(0);
+
+    await page.goto("/projects/payload", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/projects$/);
+    await expect(
+      page
+        .locator('nav[aria-label="Project categories"]')
+        .getByRole("link", { name: /Payload/i })
+    ).toHaveCount(0);
+  });
+
+  test("/sponsors and /members render updated subtitles", async ({ page }) => {
+    await page.goto("/sponsors", { waitUntil: "domcontentloaded" });
+    const joinSection = page.locator("#join");
+    await joinSection.scrollIntoViewIfNeeded();
+    await expect(joinSection).toContainText(
+      "Building partnerships that advance experimental rocketry, propulsion research and aerospace innovation."
+    );
+
+    await page.goto("/members", { waitUntil: "domcontentloaded" });
+    await expect(
+      page.getByText(
+        "Meet the engineers behind our projects. Our team brings together diverse technical disciplines, combining research, design, simulation, manufacturing and testing to develop advanced experimental rocketry systems."
+      )
+    ).toBeVisible();
+  });
+});
+
 // Contact page validation, loading lock, and mocked submission confirmation.
 test.describe("Contact form E2E", () => {
   test("shows validation errors on empty submit and confirms on mocked success", async ({ page }) => {

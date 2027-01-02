@@ -83,7 +83,7 @@ export function Tabs({
             aria-expanded="false"
             onClick={() => onChange(item.id)}
             className={cn(
-              "group relative flex min-h-64 flex-col justify-between overflow-hidden border border-border bg-bg-alt p-6 text-left transition-colors duration-300 hover:border-text/40",
+              "group relative flex min-h-64 flex-col justify-between overflow-hidden rounded-md bg-surface p-6 text-left transition-colors duration-300 hover:bg-placeholder/50",
               OVERVIEW_SPANS[index] ?? "lg:col-span-4"
             )}
           >
@@ -141,11 +141,11 @@ export function Tabs({
               }}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
               className={cn(
-                "flex min-h-[var(--touch-target)] shrink-0 snap-start items-center justify-between gap-3 border px-4 py-2.5 text-left transition-colors duration-200 lg:min-h-14 lg:flex-1 lg:px-5 lg:py-3",
+                "flex min-h-[var(--touch-target)] shrink-0 snap-start items-center justify-between gap-3 rounded-sm px-4 py-2.5 text-left transition-colors duration-200 lg:min-h-14 lg:flex-1 lg:px-5 lg:py-3",
                 isSelected
-                  ? // Neutral active border instead of orange border (was border-accent)
-                    "border-text/60 bg-surface text-text"
-                  : "border-border bg-bg-alt text-text/85 hover:border-text/40 hover:text-text"
+                  ? // Highlight active tab by background shade instead of a white border edge
+                    "bg-placeholder text-text"
+                  : "bg-surface text-text/85 hover:bg-placeholder/40 hover:text-text"
               )}
             >
               <span className="flex items-center gap-3 lg:gap-4">
@@ -174,7 +174,7 @@ export function Tabs({
         })}
       </div>
 
-      <div className="relative min-w-0 border border-border bg-bg-alt p-5 sm:p-6 md:p-8 lg:col-span-8">
+      <div className="relative min-w-0 rounded-md bg-surface p-5 sm:p-6 md:p-8 lg:col-span-8">
         <div className="mb-6 flex justify-end">
           <Button
             variant="ghost"

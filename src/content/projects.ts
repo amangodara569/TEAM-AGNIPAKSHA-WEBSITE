@@ -1,7 +1,8 @@
 import { l509Model } from "@/content/l509";
 import { lakshyaA3Model } from "@/content/lakshya-a3";
 
-export type ProjectCategory = "rockets" | "motors" | "engines" | "payload";
+// Active project category route keys (add "payload" back when re-enabling Payload)
+export type ProjectCategory = "rockets" | "motors" | "engines"; // | "payload"
 
 // Single technical specification displayed in a project's spec grid
 export interface ProjectSpec {
@@ -46,9 +47,13 @@ export interface ProjectItem {
   highlights: readonly string[];
   imageSrc?: string;
   imageLabel: string;
+  // Optional photo slot rendered alongside interactive 3D models (e.g. Lakshya A3 real photo)
+  photoSrc?: string;
+  photoLabel?: string;
   model?: ProjectModel;
 }
 
+// Route metadata and display copy for each project category tab
 export interface ProjectCategoryMeta {
   id: ProjectCategory;
   label: string;
@@ -63,29 +68,33 @@ export const projectCategories: readonly ProjectCategoryMeta[] = [
     label: "Rockets",
     href: "/projects",
     title: "*Rockets*",
-    subtitle: "[Rockets category subtitle]",
+    subtitle:
+      "Design, integration and development of experimental launch vehicles, bringing together structures, aerodynamics, propulsion, avionics, recovery systems and flight simulation.",
   },
   {
     id: "motors",
     label: "Motors",
     href: "/projects/motors",
     title: "*Motors*",
-    subtitle: "[Motors category subtitle]",
+    subtitle:
+      "Development of student-designed solid rocket motors, focusing on propulsion architecture, motor integration, performance analysis and experimental validation for competitive rocketry.",
   },
   {
     id: "engines",
     label: "Engines",
     href: "/projects/engines",
     title: "*Engines*",
-    subtitle: "[Engines category subtitle]",
+    subtitle:
+      "Research, design and development of advanced rocket propulsion systems, from hybrid engine development and competition testing to next-generation liquid propulsion technologies.",
   },
-  {
-    id: "payload",
-    label: "Payload",
-    href: "/projects/payload",
-    title: "*Payload*",
-    subtitle: "[Payload category subtitle]",
-  },
+  // Payload category is temporarily hidden until payload copy is ready
+  // {
+  //   id: "payload",
+  //   label: "Payload",
+  //   href: "/projects/payload",
+  //   title: "*Payload*",
+  //   subtitle: "",
+  // },
 ] as const;
 
 // To add a 2nd rocket, motor, engine, or payload, copy-paste one object below
@@ -113,26 +122,29 @@ export const projectItems: readonly ProjectItem[] = [
       "Motor held in the middle by three centering rings",
     ],
     imageLabel: "Lakshya A3 rocket",
+    // Space reserved for Lakshya A3 real photograph (add photoSrc: "/images/projects/..." when ready)
+    photoLabel: "[Image: Lakshya A3 rocket photo]",
     model: lakshyaA3Model,
   },
-  {
-    id: "rocket-1",
-    slug: "rocket-1",
-    category: "rockets",
-    name: "[Rocket 1]",
-    year: "[Year 1]",
-    status: "[Status]",
-    tagline: "[Rocket 1 result or tagline]",
-    description: "[Rocket 1 description]",
-    specs: [
-      { label: "Event", value: "[Event 1]" },
-      { label: "Propulsion", value: "[Propulsion 1]" },
-      { label: "Peak thrust", value: "[Value]", unit: "kN" },
-      { label: "Burn time", value: "[Value]", unit: "s" },
-    ],
-    highlights: ["[Highlight 1]", "[Highlight 2]", "[Highlight 3]"],
-    imageLabel: "[Image: rocket 1]",
-  },
+  // Hidden so only Lakshya A3 appears under Rockets
+  // {
+  //   id: "rocket-1",
+  //   slug: "rocket-1",
+  //   category: "rockets",
+  //   name: "[Rocket 1]",
+  //   year: "[Year 1]",
+  //   status: "[Status]",
+  //   tagline: "[Rocket 1 result or tagline]",
+  //   description: "[Rocket 1 description]",
+  //   specs: [
+  //     { label: "Event", value: "[Event 1]" },
+  //     { label: "Propulsion", value: "[Propulsion 1]" },
+  //     { label: "Peak thrust", value: "[Value]", unit: "kN" },
+  //     { label: "Burn time", value: "[Value]", unit: "s" },
+  //   ],
+  //   highlights: ["[Highlight 1]", "[Highlight 2]", "[Highlight 3]"],
+  //   imageLabel: "[Image: rocket 1]",
+  // },
   {
     id: "l509",
     slug: "l509",
@@ -158,39 +170,44 @@ export const projectItems: readonly ProjectItem[] = [
     model: l509Model,
   },
   {
-    id: "engine-1",
-    slug: "engine-1",
+    id: "project-hype",
+    slug: "project-hype",
     category: "engines",
-    name: "[Engine 1]",
-    year: "[Year 1]",
-    status: "[Status]",
-    tagline: "[Engine 1 tagline]",
-    description: "[Engine 1 description]",
+    name: "Project HyPE",
+    year: "2026",
+    status: "Competition tested",
+    tagline: "Our first step into hybrid rocket propulsion.",
+    description:
+      "Project HyPE was Team Agnipaksha's first hybrid rocket engine, developed for Race 2 Space 2026. From the initial design and manufacturing to integration and testing, the project gave our team the opportunity to turn an engineering concept into a working propulsion system. Built around a paraffin-based fuel and nitrous oxide oxidiser, HyPE successfully progressed to two hot-fire tests at the competition in the United Kingdom, marking an important milestone in our team's rocketry journey.",
     specs: [
-      { label: "Propellants", value: "[Propellants]" },
-      { label: "Peak thrust", value: "[Value]", unit: "kN" },
-      { label: "Burn time", value: "[Value]", unit: "s" },
+      { label: "Propellants", value: "Paraffin / N₂O" },
+      { label: "Peak thrust", value: "7.12", unit: "kN" },
+      { label: "Burn time", value: "15", unit: "s" },
     ],
-    highlights: ["[Highlight 1]", "[Highlight 2]"],
+    highlights: [
+      "Successfully completed two hot-fire tests at Race 2 Space 2026.",
+      "Secured 8th place worldwide among 49 participating teams.",
+    ],
     imageLabel: "[Image: engine 1]",
   },
-  {
-    id: "payload-1",
-    slug: "payload-1",
-    category: "payload",
-    name: "[Payload 1]",
-    year: "[Year 1]",
-    status: "[Status]",
-    tagline: "[Payload 1 tagline]",
-    description: "[Payload 1 description]",
-    specs: [
-      { label: "Form factor", value: "[Form factor]" },
-      { label: "Mission", value: "[Mission]" },
-      { label: "Telemetry", value: "[Telemetry]" },
-    ],
-    highlights: ["[Highlight 1]", "[Highlight 2]"],
-    imageLabel: "[Image: payload 1]",
-  },
+  // Payload entry is temporarily hidden until payload copy is ready
+  // {
+  //   id: "payload-1",
+  //   slug: "payload-1",
+  //   category: "payload",
+  //   name: "[Payload 1]",
+  //   year: "[Year 1]",
+  //   status: "[Status]",
+  //   tagline: "[Payload 1 tagline]",
+  //   description: "[Payload 1 description]",
+  //   specs: [
+  //     { label: "Form factor", value: "[Form factor]" },
+  //     { label: "Mission", value: "[Mission]" },
+  //     { label: "Telemetry", value: "[Telemetry]" },
+  //   ],
+  //   highlights: ["[Highlight 1]", "[Highlight 2]"],
+  //   imageLabel: "[Image: payload 1]",
+  // },
 ];
 
 // Filter projects by category so each route stays clean and data-driven

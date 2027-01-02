@@ -1,18 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Pure OLED black base tokens so sections and cards merge seamlessly */
+  /* Pure OLED black background with subtle charcoal surface so borderless rounded boxes stay defined */
   --bg: #000000;
   --bg-alt: #000000;
-  --surface: #000000;
+  --surface: #0e0f12;
   --border: rgba(255, 255, 255, 0.12);
-  --text: #f2f2f2;
-  /* Slightly higher muted contrast so thin display glyphs stay readable on OLED black */
-  --text-muted: rgba(242, 242, 242, 0.76);
+  --text: #f5f5f5;
+  /* High-contrast soft white so muted descriptions stay crisp and readable on OLED black */
+  --text-muted: rgba(245, 245, 245, 0.9);
   --accent: #ff7a1a;
   --accent-soft: rgba(255, 122, 26, 0.15);
   /* Bright aerospace blue token used for the AGNIPAKSHA wordmark in the hero headline */
   --hero-brand: #4f9cff;
+  /* Glowing rank highlight tokens used in the competition marquee strip */
+  --rank-gold: #ffd166;
+  --rank-blue: #4f9cff;
+  --rank-orange: #ff7a1a;
+  --rank-cyan: #22d3ee;
+  /* Designated universal colors for team vehicles, motors, and engines */
+  --vehicle-rocket: #22d3ee;
+  --vehicle-motor: #ffd166;
+  --vehicle-engine: #ff7a1a;
   --placeholder: #2a2b2e;
 
   --font-display: var(--font-michroma), "Barlow", system-ui, sans-serif;
@@ -29,6 +38,8 @@
   --dur-fast: 200ms;
   --dur-base: 500ms;
   --dur-slow: 1100ms;
+  --scramble-duration: 1000ms;
+  --scramble-tick: 40ms;
   --hero-interval: 7000ms;
   --marquee-speed: 70s;
   --gutter: clamp(16px, 5vw, 140px);
@@ -68,6 +79,9 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-hero-brand: var(--hero-brand);
+  --color-vehicle-rocket: var(--vehicle-rocket);
+  --color-vehicle-motor: var(--vehicle-motor);
+  --color-vehicle-engine: var(--vehicle-engine);
   --color-placeholder: var(--placeholder);
 
   --font-display: var(--font-display);
@@ -81,11 +95,11 @@
 
 @layer base {
 
-  /* Prevent horizontal overflow, add pull-to-refresh containment, and offset anchor jumps for navbar + cookie banner */
+  /* Prevent horizontal overflow, add pull-to-refresh containment, and offset anchor jumps for navbar */
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 0.5rem);
-    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: env(safe-area-inset-bottom, 0px);
     /* Allow weight synthesis so single-weight Michroma renders bold/semibold UI labels cleanly */
     font-synthesis: weight;
     overflow-x: clip;
@@ -98,6 +112,8 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
+    /* Use Barlow Medium (500, already loaded) so body text is not too thin on black */
+    font-weight: 500;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -205,6 +221,35 @@
   animation-play-state: paused;
 }
 
+/* Distinct neon-glow colors so ranking numbers stand out sharply in the marquee strip */
+.marquee-rank-gold {
+  color: var(--rank-gold);
+  text-shadow:
+    0 0 10px rgba(255, 209, 102, 0.7),
+    0 0 24px rgba(255, 209, 102, 0.35);
+}
+
+.marquee-rank-blue {
+  color: var(--rank-blue);
+  text-shadow:
+    0 0 10px rgba(79, 156, 255, 0.75),
+    0 0 24px rgba(79, 156, 255, 0.38);
+}
+
+.marquee-rank-orange {
+  color: var(--rank-orange);
+  text-shadow:
+    0 0 10px rgba(255, 122, 26, 0.75),
+    0 0 24px rgba(255, 122, 26, 0.38);
+}
+
+.marquee-rank-cyan {
+  color: var(--rank-cyan);
+  text-shadow:
+    0 0 10px rgba(34, 211, 238, 0.75),
+    0 0 24px rgba(34, 211, 238, 0.35);
+}
+
 /* Use svh with vh fallback so mobile browser address bars do not cut off hero content */
 .hero-min-h {
   min-height: 100vh;
@@ -235,6 +280,25 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 640px;
   }
+}
+
+/* Draw scramble glyphs over invisible final characters so heading boxes keep 0 CLS */
+.scramble-cell[data-glyph]::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.scramble-cell[data-resolved="false"]::after {
+  color: var(--text-muted);
+}
+
+.scramble-cell[data-resolved="true"]::after {
+  color: currentColor;
 }
 
 /* Lightweight GPU-only scroll reveal transitions controlled by theme motion tokens */
@@ -321,7 +385,6 @@
 
 @media (hover: hover) {
   .member-hover-glow:hover {
-    border-color: var(--text);
     box-shadow: 0 12px 32px rgba(242, 242, 242, 0.22);
   }
 }
@@ -359,6 +422,47 @@
   left: 100%;
   width: 0.75rem;
   height: 1px;
+}
+
+/* Glowing indicator bar and hover/active slide-glow effect on project sidebar names */
+.project-sidebar-indicator {
+  box-shadow: 0 0 12px rgba(255, 122, 26, 0.75);
+}
+
+.project-sidebar-link.is-active .project-sidebar-title {
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+}
+
+@media (hover: hover) {
+  .project-sidebar-link:hover .project-sidebar-title {
+    transform: translateX(0.25rem);
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* Borderless Rockets/Motors/Engines category pills with soft blue glow indicator and lift hover */
+.project-cat-tab.is-active {
+  box-shadow: 0 0 18px rgba(79, 156, 255, 0.25);
+}
+
+.project-cat-tab.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 22%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--hero-brand);
+  box-shadow: 0 0 10px rgba(79, 156, 255, 0.9);
+}
+
+@media (hover: hover) {
+  .project-cat-tab:hover {
+    transform: translateY(-2px);
+    background-color: var(--placeholder);
+    color: var(--text);
+    box-shadow: 0 6px 18px rgba(79, 156, 255, 0.16);
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

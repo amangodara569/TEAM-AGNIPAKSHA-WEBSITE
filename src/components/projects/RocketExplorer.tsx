@@ -61,29 +61,38 @@ function PartDetails({
 }) {
   if (!part) {
     return (
-      <p className="text-sm leading-relaxed text-muted">
-        {hasModel
-          ? "Drag the model to rotate it. Choose a part to zoom in on it and see its size and what it does."
-          : "Choose a part to see its size and what it does."}
-      </p>
+      <div className="rounded-md bg-surface p-5">
+        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-hero-brand">
+          Part inspector
+        </p>
+        <p className="text-sm leading-relaxed text-text/85">
+          {hasModel
+            ? "Drag the model to rotate it. Choose a part to zoom in on it and see its size and what it does."
+            : "Choose a part to see its size and what it does."}
+        </p>
+      </div>
     );
   }
 
   return (
-    <div className="space-y-3">
-      <h3 className="font-display text-base text-text">
+    <div className="space-y-3 rounded-md bg-surface p-5">
+      <h3 className="font-display text-base font-semibold text-hero-brand">
         {part.name}
         {part.quantity > 1 && (
-          <span className="text-muted"> ×{part.quantity}</span>
+          <span className="text-accent"> ×{part.quantity}</span>
         )}
       </h3>
-      <p className="text-sm leading-relaxed text-muted">{part.description}</p>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt className="text-muted">Size</dt>
+      <p className="text-sm leading-relaxed text-text/90">{part.description}</p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-border pt-3 text-sm">
+        <dt className="font-mono text-xs uppercase tracking-wider text-[var(--rank-cyan)]">
+          Size
+        </dt>
         <dd className="text-text">{part.size}</dd>
         {part.material && (
           <>
-            <dt className="text-muted">Material</dt>
+            <dt className="font-mono text-xs uppercase tracking-wider text-[var(--rank-gold)]">
+              Material
+            </dt>
             <dd className="text-text">{part.material}</dd>
           </>
         )}
@@ -263,8 +272,8 @@ export function RocketExplorer({ name, model }: RocketExplorerProps) {
       <div
         ref={frameRef}
         className={cn(
-          "flex flex-col overflow-hidden bg-bg",
-          !isFullscreen && "rounded-md border border-border"
+          "flex flex-col overflow-hidden bg-surface",
+          !isFullscreen && "rounded-md"
         )}
       >
         <div
@@ -466,15 +475,24 @@ export function RocketExplorer({ name, model }: RocketExplorerProps) {
                   onClick={() => selectFromList(isSelected ? null : part.id)}
                   className={cn(
                     "flex min-h-11 w-full items-center gap-3 py-2 text-left text-sm transition-colors duration-200",
-                    isSelected ? "text-accent" : "text-text hover:text-accent"
+                    isSelected
+                      ? "font-semibold text-accent"
+                      : "text-text hover:text-hero-brand"
                   )}
                 >
-                  <span className="w-5 shrink-0 text-muted tabular-nums">
-                    {index + 1}
+                  <span
+                    className={cn(
+                      "w-5 shrink-0 font-mono text-xs tabular-nums",
+                      isSelected ? "text-accent" : "text-hero-brand"
+                    )}
+                  >
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="flex-1">{part.name}</span>
                   {part.quantity > 1 && (
-                    <span className="text-muted">×{part.quantity}</span>
+                    <span className="font-mono text-xs text-[var(--rank-cyan)]">
+                      ×{part.quantity}
+                    </span>
                   )}
                 </button>
               </li>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
+import { BrandText } from "@/components/ui/BrandText";
 import { useMobileHints } from "@/hooks/useMobileHints";
 import type { MarqueeItem } from "@/content/home";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,15 @@ interface MarqueeProps {
   items: readonly MarqueeItem[];
   className?: string;
 }
+
+// Cycle through distinct glowing rank colors so each ranking pops out visually
+const RANK_GLOW_CLASSES = [
+  "marquee-rank-gold",
+  "marquee-rank-blue",
+  "marquee-rank-orange",
+  "marquee-rank-cyan",
+  "marquee-rank-orange",
+] as const;
 
 // Renders one group of marquee items separated by small dots
 function MarqueeGroup({
@@ -21,18 +31,34 @@ function MarqueeGroup({
 }) {
   return (
     <div aria-hidden={ariaHidden} className="flex shrink-0 items-center">
-      {items.map((item) => (
-        <span
-          key={item.highlight + item.caption}
-          className="inline-flex items-center gap-6 pr-6 font-display text-xs uppercase tracking-widest whitespace-nowrap text-muted"
-        >
-          <span>
-            <strong className="font-normal text-text">{item.highlight}</strong>{" "}
-            {item.caption}
+      {items.map((item, index) => {
+        const glowClass =
+          RANK_GLOW_CLASSES[index % RANK_GLOW_CLASSES.length];
+
+        return (
+          <span
+            key={item.highlight + item.caption}
+            className="inline-flex items-center gap-6 pr-6 font-display text-xs uppercase tracking-widest whitespace-nowrap text-muted"
+          >
+            <span className="inline-flex items-baseline gap-2.5">
+              {/* Highlight each rank number/title in a bright glowing color distinct from its caption */}
+              <strong
+                className={cn(
+                  "text-sm font-semibold tracking-wider md:text-base",
+                  glowClass
+                )}
+              >
+                {item.highlight}
+              </strong>
+              {/* Render caption in crisp pure white while coloring designated vehicle names */}
+              <span className="font-semibold text-white">
+                <BrandText text={item.caption} />
+              </span>
+            </span>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-border" />
           </span>
-          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-border" />
-        </span>
-      ))}
+        );
+      })}
     </div>
   );
 }

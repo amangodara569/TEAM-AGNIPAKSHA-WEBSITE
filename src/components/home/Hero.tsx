@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { ResumeChip } from "@/components/ui/ResumeChip";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 import { Section } from "@/components/ui/Section";
 import { Slideshow } from "@/components/ui/Slideshow";
 import { homeContent } from "@/content/home";
@@ -79,12 +79,15 @@ export function Hero() {
 
           <Reveal immediate>
             {/* Render smaller MEET on the first line and larger AGNIPAKSHA in blue below it */}
-            <h1 className="break-words font-display leading-tight uppercase tracking-wide text-text">
+            <h1
+              aria-label={`${heroHeadline} ${heroHighlight}`}
+              className="break-words font-display leading-tight uppercase tracking-wide text-text"
+            >
               <span className="block text-[length:var(--heading-hero-lead)] text-text">
-                {heroHeadline}
+                <ScrambleText text={heroHeadline} immediate />
               </span>
               <span className="block text-[length:var(--heading-hero)] text-hero-brand">
-                {heroHighlight}
+                <ScrambleText text={heroHighlight} tone="brand" immediate />
               </span>
             </h1>
           </Reveal>
@@ -100,7 +103,6 @@ export function Hero() {
               <Button variant="primary" size="lg" href={ctaHref} arrow>
                 {ctaLabel}
               </Button>
-              <ResumeChip />
             </div>
           </Reveal>
         </div>

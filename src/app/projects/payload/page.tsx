@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ProjectsShell } from "@/components/projects/ProjectsShell";
+import { redirect } from "next/navigation";
+// import { ProjectsShell } from "@/components/projects/ProjectsShell";
 
 export const metadata: Metadata = {
   title: "Payload | Projects | Team Agnipaksha",
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects/payload" },
 };
 
-// Payload showcase page (/projects/payload)
+// Redirect /projects/payload to /projects while the Payload section is temporarily hidden
 export default function PayloadPage() {
-  return <ProjectsShell category="payload" />;
+  redirect("/projects");
+  // return <ProjectsShell category="payload" />;
 }

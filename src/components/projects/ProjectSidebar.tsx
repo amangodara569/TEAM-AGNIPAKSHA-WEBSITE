@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BrandText } from "@/components/ui/BrandText";
 import type { ProjectItem } from "@/content/projects";
 import { cn } from "@/lib/utils";
 
@@ -53,21 +54,24 @@ export function ProjectSidebar({ items }: ProjectSidebarProps) {
             key={item.id}
             href={`#${item.slug}`}
             className={cn(
-              "relative flex min-h-[var(--touch-target)] shrink-0 snap-start flex-col justify-center py-2 pl-5 transition-all duration-300 lg:shrink",
-              isActive ? "pl-7 text-text" : "text-muted hover:text-text"
+              "project-sidebar-link group relative flex min-h-[var(--touch-target)] shrink-0 snap-start flex-col justify-center py-2.5 pl-5 transition-all duration-300 lg:shrink",
+              isActive
+                ? "is-active pl-7 text-text"
+                : "text-muted hover:text-text"
             )}
           >
             {isActive && (
               <span
                 aria-hidden="true"
-                className="absolute top-1/2 left-0 h-0.5 w-4 -translate-y-1/2 bg-accent transition-all duration-300"
+                className="project-sidebar-indicator absolute top-1/2 left-0 h-1 w-4 -translate-y-1/2 rounded-full bg-accent transition-all duration-300"
               />
             )}
-            <span className="block font-mono text-xs tracking-widest">
+            <span className="block font-mono text-xs tracking-widest text-muted">
               {item.year}
             </span>
-            <span className="mt-1 block font-display text-xs font-semibold uppercase tracking-wider">
-              {item.name}
+            {/* Larger rocket/motor/engine title with blue glow on active/hover */}
+            <span className="project-sidebar-title mt-1 block font-display text-xl font-bold uppercase tracking-wider transition-all duration-300 lg:text-2xl">
+              <BrandText text={item.name} />
             </span>
           </a>
         );

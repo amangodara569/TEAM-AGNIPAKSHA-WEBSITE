@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Play, Volume2, VolumeX } from "lucide-react";
+import { ChemicalText } from "@/components/ui/ChemicalText";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { useMobileHints } from "@/hooks/useMobileHints";
 import { cn } from "@/lib/utils";
@@ -106,7 +107,7 @@ export function OptimizedVideo({
       ref={containerRef}
       style={{ aspectRatio }}
       className={cn(
-        "relative min-h-[220px] w-full overflow-hidden border border-border bg-bg sm:min-h-0",
+        "relative min-h-[220px] w-full overflow-hidden rounded-md bg-surface sm:min-h-0",
         className
       )}
     >
@@ -140,18 +141,21 @@ export function OptimizedVideo({
       />
 
       {/* Show a clear 44px+ Play button over the poster when mobile/Save-Data defers video load */}
-      {hasVideo && !prefersReducedMotion && requireTapToPlay && !userTappedPlay && (
-        // Neutral border instead of orange border (was border-accent hover:bg-accent)
-        <button
-          type="button"
-          onClick={handleTapPlay}
-          aria-label={`Play video: ${label}`}
-          className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-border bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:border-text hover:text-accent md:right-7 md:bottom-6"
-        >
-          <Play aria-hidden="true" className="h-4 w-4 text-accent" />
-          <span>Play video</span>
-        </button>
-      )}
+      {hasVideo &&
+        !prefersReducedMotion &&
+        requireTapToPlay &&
+        !userTappedPlay && (
+          // Neutral border instead of orange border (was border-accent hover:bg-accent)
+          <button
+            type="button"
+            onClick={handleTapPlay}
+            aria-label={`Play video: ${label}`}
+            className="absolute right-4 bottom-4 z-20 inline-flex min-h-[var(--touch-target)] items-center gap-2 rounded-full border border-border bg-bg/85 px-4 font-mono text-xs uppercase tracking-widest text-text transition-colors duration-200 hover:border-text hover:text-accent md:right-7 md:bottom-6"
+          >
+            <Play aria-hidden="true" className="h-4 w-4 text-accent" />
+            <span>Play video</span>
+          </button>
+        )}
 
       {showPlayer && (
         // Neutral border instead of orange border (was hover:border-accent)
@@ -179,7 +183,7 @@ export function OptimizedVideo({
             {label}
           </span>
           <span className="block font-mono text-[11px] uppercase tracking-widest text-accent sm:text-xs">
-            {caption}
+            <ChemicalText text={caption} />
           </span>
         </figcaption>
       )}

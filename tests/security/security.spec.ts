@@ -8,10 +8,8 @@ const ROUTES = [
   "/projects",
   "/projects/engines",
   "/projects/motors",
-  "/projects/payload",
   "/sponsors",
   "/privacy",
-  "/cookies",
 ] as const;
 
 // Run security tests serially so in-memory rate-limit counters never race across workers.
@@ -53,20 +51,18 @@ test.describe("Security checks", () => {
     expect(tooLong.status()).toBe(414);
   });
 
-  test("API routes enforce 405, 403 Origin, no-store, and reject XSS/SQLi/oversized payloads", async ({ request }) => {
-    for (const apiPath of ["/api/contact", "/api/consent", "/api/prefs", "/api/track"]) {
-      const getRes = await request.get(apiPath);
-      expect(getRes.status(), `GET ${apiPath} should return 405`).toBe(405);
+  test("API routes enforce 405, 403 Origin, no-store, and safe error responses", async ({ request }) => {
+    const getRes = await request.get("/api/contact");
+    expect(getRes.status(), "GET /api/contact should return 405").toBe(405);
 
-      const crossOrigin = await request.post(apiPath, {
-        headers: {
-          "Content-Type": "application/json",
-          Origin: "https://evil.example.com",
-        },
-        data: "{}",
-      });
-      expect(crossOrigin.status(), `Cross-origin POST ${apiPath} should return 403`).toBe(403);
-    }
+    const crossOrigin = await request.post("/api/contact", {
+      headers: {
+        "Content-Type": "application/json",
+        Origin: "https://evil.example.com",
+      },
+      data: "{}",
+    });
+    expect(crossOrigin.status(), "Cross-origin POST /api/contact should return 403").toBe(403);
 
     const badPost = await request.post("/api/contact", {
       headers: { "Content-Type": "application/json" },
@@ -76,13 +72,5 @@ test.describe("Security checks", () => {
     expect(badPost.headers()["cache-control"]).toContain("no-store");
     const body = await badPost.text();
     expect(body).not.toMatch(/SyntaxError|node_modules|at\s+\w+/i);
-
-    const sqliTrack = await request.post("/api/track", {
-      headers: { "Content-Type": "application/json" },
-      data: JSON.stringify({
-        events: [{ route: "/' OR 1=1--", section: "<script>alert(1)</script>", views: 1, dwellMs: 100 }],
-      }),
-    });
-    expect(sqliTrack.status()).toBe(400);
   });
 });

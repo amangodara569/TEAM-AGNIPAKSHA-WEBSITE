@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
+import { BrandText } from "@/components/ui/BrandText";
 import { MOTION_EASE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +45,7 @@ export function Accordion({ items, className }: AccordionProps) {
               className="flex min-h-14 w-full items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-accent"
             >
               <span className="font-display text-sm uppercase tracking-wide text-text md:text-base">
-                {item.question}
+                <BrandText text={item.question} />
               </span>
               <Plus
                 aria-hidden="true"
@@ -70,7 +71,7 @@ export function Accordion({ items, className }: AccordionProps) {
                   className="overflow-hidden"
                 >
                   <p className="max-w-prose pb-6 text-sm leading-relaxed text-muted md:text-base">
-                    {item.answer}
+                    <BrandText text={item.answer} />
                   </p>
                 </motion.div>
               )}

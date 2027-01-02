@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Badge } from "@/components/ui/Badge";
+import { BrandText } from "@/components/ui/BrandText";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
@@ -117,5 +118,32 @@ describe("Input and Textarea", () => {
     const messageInput = screen.getByLabelText("Message");
     expect(messageInput).toHaveAttribute("aria-invalid", "true");
     expect(messageInput).toHaveAttribute("aria-describedby", "message-error");
+  });
+});
+
+// BrandText highlights written Agnipaksha/AGNIPAKSHA words in blue while leaving emails plain.
+describe("BrandText", () => {
+  it("applies text-hero-brand to Agnipaksha and skips lowercase email strings", () => {
+    render(
+      <p>
+        <BrandText text="Team Agnipaksha and AGNIPAKSHA email agnipaksha.vitbhopal@gmail.com" />
+      </p>
+    );
+    expect(screen.getByText("Agnipaksha")).toHaveClass("text-hero-brand");
+    expect(screen.getByText("AGNIPAKSHA")).toHaveClass("text-hero-brand");
+    expect(screen.getByText(/agnipaksha\.vitbhopal@gmail\.com/)).not.toHaveClass(
+      "text-hero-brand"
+    );
+  });
+
+  it("applies designated hardware colors to rocket, motor, and engine names", () => {
+    render(
+      <p>
+        <BrandText text="Rocket Lakshya A3 powered by L509 and Project HyPE" />
+      </p>
+    );
+    expect(screen.getByText("Lakshya A3")).toHaveClass("text-vehicle-rocket");
+    expect(screen.getByText("L509")).toHaveClass("text-vehicle-motor");
+    expect(screen.getByText("Project HyPE")).toHaveClass("text-vehicle-engine");
   });
 });

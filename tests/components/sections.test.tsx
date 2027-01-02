@@ -47,7 +47,8 @@ describe("Home sections", () => {
 
     expect(screen.getByText(homeContent.sponsorPitch.eyebrow)).toBeInTheDocument();
     expect(screen.getByText(homeContent.outreach.eyebrow)).toBeInTheDocument();
-    expect(screen.getByText(homeContent.aboutFaq.eyebrow)).toBeInTheDocument();
+    expect(screen.getByText(homeContent.aboutFaq.eyebrow, { selector: "span" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /about agnipaksha rocketry/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: new RegExp(homeContent.ctaBand.ctaLabel, "i") })).toHaveAttribute("href", "/contact");
   });
 });

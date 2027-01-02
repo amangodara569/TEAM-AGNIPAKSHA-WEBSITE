@@ -52,7 +52,7 @@ export function SubsystemSchematic({
 
   return (
     <div className="space-y-4">
-      <div className="border border-border bg-bg p-4">
+      <div className="rounded-md bg-bg p-4">
         <svg
           key={subsystemId}
           viewBox="0 0 800 340"
@@ -131,11 +131,11 @@ export function SubsystemSchematic({
                     setSelectedPart((prev) => (prev === part.id ? null : part.id))
                   }
                   className={cn(
-                    "inline-flex min-h-[var(--touch-target)] items-center border px-3 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-200",
+                    "inline-flex min-h-[var(--touch-target)] items-center rounded-sm px-3 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-200",
                     isHighlighted
-                      ? // Neutral border instead of orange border (was border-accent)
-                        "border-text/60 text-accent"
-                      : "border-border text-muted hover:text-text"
+                      ? // Highlight active part by background shade instead of a white border edge
+                        "bg-placeholder text-accent"
+                      : "bg-bg text-muted hover:text-text"
                   )}
                 >
                   {part.label}

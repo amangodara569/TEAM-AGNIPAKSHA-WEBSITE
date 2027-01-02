@@ -99,7 +99,6 @@ export const softwareLead: Member = {
   instagramUrl: undefined,
 };
 
-
 export const membersContent = {
   meta: {
     title: "Members | Team Agnipaksha",
@@ -109,7 +108,8 @@ export const membersContent = {
   header: {
     eyebrow: "[Team Name] / Team",
     title: "*Members*",
-    subtitle: "[Members Intro]",
+    subtitle:
+      "Meet the engineers behind our projects. Our team brings together diverse technical disciplines, combining research, design, simulation, manufacturing and testing to develop advanced experimental rocketry systems.",
     backHref: "/",
     backLabel: "Back to home",
   },
@@ -213,8 +213,7 @@ export const membersContent = {
           batch: "2025",
           bio: "[Short bio]",
           email: "tanishq.25bme10004@vitbhopal.ac.in",
-          linkedinUrl:
-            "https://www.linkedin.com/in/tanishqloharuka606825362",
+          linkedinUrl: "https://www.linkedin.com/in/tanishqloharuka606825362",
           instagramUrl: "https://www.instagram.com/tanishqloharuka",
         },
         {

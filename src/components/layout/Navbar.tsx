@@ -187,7 +187,7 @@ export function Navbar() {
                   </button>
                   <div
                     className={cn(
-                      "absolute top-[calc(100%+8px)] -left-4 min-w-[210px] border border-border bg-bg/95 py-2 transition-all duration-200 md:backdrop-blur-xl md:backdrop-saturate-150",
+                      "absolute top-[calc(100%+8px)] -left-4 min-w-[210px] overflow-hidden rounded-md bg-surface/95 py-2 shadow-2xl transition-all duration-200 md:backdrop-blur-xl md:backdrop-saturate-150",
                       dropdownOpen
                         ? "visible translate-y-0 opacity-100"
                         : "invisible translate-y-1.5 opacity-0"

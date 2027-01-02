@@ -87,7 +87,7 @@ export function MemberCard({
           className
         )}
       >
-        <div className="overflow-hidden md:col-span-4">
+        <div className="overflow-hidden rounded-md md:col-span-4">
           <div className="hover-zoom-target">
             <ImagePlaceholder
               label={member.name}
@@ -164,7 +164,7 @@ export function MemberCard({
       >
         <Card className="backface-hidden flex h-full flex-col justify-between gap-4">
           <div>
-            <div className="mb-4 overflow-hidden">
+            <div className="mb-4 overflow-hidden rounded-md">
               <ImagePlaceholder
                 label={member.name}
                 src={member.photoSrc}
@@ -185,7 +185,7 @@ export function MemberCard({
           </span>
         </Card>
 
-        <Card className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between border-text/50 bg-surface">
+        <Card className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between bg-surface">
           <div className="space-y-1.5">
             <Badge tone="accent">{member.role}</Badge>
             <h3 className="font-display text-base uppercase tracking-wide text-text">

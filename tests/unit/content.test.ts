@@ -31,11 +31,11 @@ describe("posts content", () => {
   });
 });
 
-// Projects content integrity across all four categories.
+// Projects content integrity across all three active categories.
 describe("projects content", () => {
-  it("defines all four expected categories with valid /projects routes", () => {
+  it("defines all three expected categories with valid /projects routes", () => {
     const ids = projectCategories.map((c) => c.id);
-    expect(ids).toEqual(["rockets", "motors", "engines", "payload"]);
+    expect(ids).toEqual(["rockets", "motors", "engines"]);
 
     for (const category of projectCategories) {
       expect(category.href.startsWith("/projects")).toBe(true);
@@ -54,6 +54,89 @@ describe("projects content", () => {
       expect(validCategories.has(item.category)).toBe(true);
       expect(item.name.trim().length).toBeGreaterThan(0);
       expect(item.specs.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("defines category subtitles for rockets, motors, and engines", () => {
+    const byId = Object.fromEntries(
+      projectCategories.map((category) => [category.id, category])
+    );
+
+    expect(byId.rockets.subtitle).toBe(
+      "Design, integration and development of experimental launch vehicles, bringing together structures, aerodynamics, propulsion, avionics, recovery systems and flight simulation."
+    );
+    expect(byId.motors.subtitle).toBe(
+      "Development of student-designed solid rocket motors, focusing on propulsion architecture, motor integration, performance analysis and experimental validation for competitive rocketry."
+    );
+    expect(byId.engines.subtitle).toBe(
+      "Research, design and development of advanced rocket propulsion systems, from hybrid engine development and competition testing to next-generation liquid propulsion technologies."
+    );
+  });
+
+  it("defines Project HyPE specs including Paraffin / N₂O propellants", () => {
+    const hype = projectItems.find((item) => item.slug === "project-hype");
+
+    expect(hype).toBeDefined();
+    expect(hype?.category).toBe("engines");
+    expect(hype?.name).toBe("Project HyPE");
+    expect(hype?.status).toBe("Competition tested");
+    expect(hype?.specs).toEqual([
+      { label: "Propellants", value: "Paraffin / N₂O" },
+      { label: "Peak thrust", value: "7.12", unit: "kN" },
+      { label: "Burn time", value: "15", unit: "s" },
+    ]);
+    expect(hype?.highlights.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+// Homepage propulsion showcase, sponsor pitch, and outreach copy checks.
+describe("home copy content", () => {
+  it("defines 2 engine showcase cards (7.12 and 6.31 kN) with matching spec rows and achievementHighlight", () => {
+    const { engineShowcase } = homeContent;
+    const expectedSpecLabels = ["Burn time", "Role", "Build", "Alloy"];
+
+    expect(engineShowcase.video.propellants).toBe(
+      "Paraffin and ASA / N₂O hybrid"
+    );
+    expect(engineShowcase.achievementHighlight).toContain("Project HyPE");
+    expect(engineShowcase.achievementHighlight).toContain("L509");
+
+    expect(engineShowcase.cards).toHaveLength(2);
+    expect(engineShowcase.cards.map((card) => card.peakThrust)).toEqual([
+      7.12, 6.31,
+    ]);
+
+    for (const card of engineShowcase.cards) {
+      expect(card.specs.map((spec) => spec.label)).toEqual(expectedSpecLabels);
+      for (const spec of card.specs) {
+        expect(spec.value.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("defines sponsor pitch subtitle and shares its 4 benefit cards with sponsorsContent", () => {
+    expect(homeContent.sponsorPitch.subtitle).toBe(
+      "Building aerospace capabilities through research, innovation and competition."
+    );
+    expect(homeContent.sponsorPitch.cards).toHaveLength(4);
+    expect(sponsorsContent.join.benefits).toEqual(
+      homeContent.sponsorPitch.cards
+    );
+    expect(sponsorsContent.join.subtitle).toContain(
+      "Building partnerships that advance experimental rocketry"
+    );
+  });
+
+  it("defines 3 outreach items with titles and descriptions", () => {
+    expect(homeContent.outreach.items).toHaveLength(3);
+    expect(homeContent.outreach.items.map((item) => item.title)).toEqual([
+      "Junior high schools",
+      "STEM events",
+      "Recruitment drives",
+    ]);
+
+    for (const item of homeContent.outreach.items) {
+      expect(item.body.trim().length).toBeGreaterThan(0);
     }
   });
 });
@@ -76,8 +159,11 @@ describe("mission log content", () => {
 
 // Other static content modules expose required metadata and labels.
 describe("members, sponsors, and contact content", () => {
-  it("defines page metadata and leadership section in membersContent", () => {
+  it("defines page metadata, intro subtitle, and leadership section in membersContent", () => {
     expect(membersContent.meta.title).toContain("Members");
+    expect(membersContent.header.subtitle).toBe(
+      "Meet the engineers behind our projects. Our team brings together diverse technical disciplines, combining research, design, simulation, manufacturing and testing to develop advanced experimental rocketry systems."
+    );
     expect(membersContent.teamLeadSection.member.name.length).toBeGreaterThan(0);
   });
 

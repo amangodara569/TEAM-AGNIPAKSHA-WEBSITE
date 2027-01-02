@@ -22,13 +22,21 @@ describe("RocketExplorer", () => {
     expect(screen.queryByRole("heading", { name: "Nozzle" })).toBeNull();
   });
 
-  it("replaces the photo for Lakshya A3 and leaves other projects unchanged", () => {
+  it("renders Lakshya A3 3D explorer and photo slot without Year 1 placeholder", () => {
     render(<ProjectsShell category="rockets" />);
     expect(
       screen.getByRole("group", { name: /3D model of Lakshya A3/ })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("img", { name: "[Image: rocket 1]" })
+      screen.getByRole("img", { name: "[Image: Lakshya A3 rocket photo]" })
+    ).toBeInTheDocument();
+    expect(screen.queryByText("[Rocket 1]")).toBeNull();
+  });
+
+  it("leaves non-3D project placeholders unchanged on Engines", () => {
+    render(<ProjectsShell category="engines" />);
+    expect(
+      screen.getByRole("img", { name: "[Image: engine 1]" })
     ).toBeInTheDocument();
   });
 });

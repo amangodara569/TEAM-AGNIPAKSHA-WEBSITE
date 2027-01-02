@@ -1,3 +1,5 @@
+import { homeContent } from "@/content/home";
+
 // Single sponsor entry inside a tier (kept empty until sponsors are added)
 export interface SponsorItem {
   id: string;
@@ -48,29 +50,11 @@ export const sponsorsContent = {
   join: {
     eyebrow: "Partner",
     title: "Become a *sponsor*",
-    subtitle: "[Partner Subtitle]",
-    benefits: [
-      {
-        number: "01",
-        title: "Brand visibility",
-        body: "[Benefit description 1]",
-      },
-      {
-        number: "02",
-        title: "Industry leadership",
-        body: "[Benefit description 2]",
-      },
-      {
-        number: "03",
-        title: "Talent pipeline",
-        body: "[Benefit description 3]",
-      },
-      {
-        number: "04",
-        title: "Recognition",
-        body: "[Benefit description 4]",
-      },
-    ] satisfies readonly SponsorBenefit[],
+    subtitle:
+      "Building partnerships that advance experimental rocketry, propulsion research and aerospace innovation. Join Team Agnipaksha in developing the next generation of aerospace engineering talent through collaborative projects and international competitions.",
+    // Reuse the homepage sponsor pitch cards so both pages stay in sync
+    benefits: homeContent.sponsorPitch
+      .cards satisfies readonly SponsorBenefit[],
     ctaLabel: "Partner with us",
     ctaHref: "/contact",
     email: "agnipaksha.vitbhopal@gmail.com",

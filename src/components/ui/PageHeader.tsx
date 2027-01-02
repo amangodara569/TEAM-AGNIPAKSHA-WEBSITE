@@ -1,8 +1,10 @@
-import { Fragment } from "react";
 import { ArrowLeft } from "lucide-react";
+import { BrandText } from "@/components/ui/BrandText";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 import { Section } from "@/components/ui/Section";
+import { stripHeadingMarkup } from "@/lib/heading-scramble";
 
 interface PageHeaderProps {
   eyebrow: string;
@@ -10,21 +12,6 @@ interface PageHeaderProps {
   subtitle?: string;
   backHref?: string;
   backLabel?: string;
-}
-
-// Splits a title on *word* markers so accented words render in italic accent color
-function renderAccentTitle(title: string) {
-  const parts = title.split(/(\*[^*]+\*)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith("*") && part.endsWith("*")) {
-      return (
-        <em key={i} className="italic text-accent">
-          {part.slice(1, -1)}
-        </em>
-      );
-    }
-    return <Fragment key={i}>{part}</Fragment>;
-  });
 }
 
 // Shared inner-page header with optional back link, breadcrumb eyebrow, H1, and subtitle
@@ -45,17 +32,20 @@ export function PageHeader({
           </Button>
 
           <p className="font-display text-xs uppercase tracking-widest text-muted">
-            {eyebrow}
+            <BrandText text={eyebrow} />
           </p>
 
           {/* Fluid clamp H1 scales smoothly from 320px phones up to desktop */}
-          <h1 className="break-words font-display text-[length:var(--heading-h1)] leading-tight uppercase tracking-wide text-text">
-            {renderAccentTitle(title)}
+          <h1
+            aria-label={stripHeadingMarkup(title)}
+            className="break-words font-display text-[length:var(--heading-h1)] leading-tight uppercase tracking-wide text-text"
+          >
+            <ScrambleText title={title} immediate />
           </h1>
 
           {subtitle && (
             <p className="max-w-2xl text-base text-muted md:text-lg">
-              {subtitle}
+              <BrandText text={subtitle} />
             </p>
           )}
         </div>

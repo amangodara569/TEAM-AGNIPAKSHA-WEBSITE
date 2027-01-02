@@ -58,7 +58,13 @@ describe("Feature views and interactive panels", () => {
     );
 
     expect(screen.getByText(homeContent.missionLog.eyebrow)).toBeInTheDocument();
-    expect(screen.getAllByText(homeContent.marquee[0].caption).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(
+        (_, node) =>
+          node?.tagName === "SPAN" &&
+          node.textContent === homeContent.marquee[0].caption
+      ).length
+    ).toBeGreaterThan(0);
   });
 
   it("opens and closes a Subsystems tab panel via click and Escape", () => {

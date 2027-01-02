@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { IconLink } from "@/components/ui/IconLink";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 import { Section } from "@/components/ui/Section";
 import { contactContent } from "@/content/contact";
 
@@ -39,8 +40,11 @@ export default function ContactPage() {
           <div className="relative z-10 px-4 pt-24 pb-10 sm:px-6 md:px-12 lg:px-16 lg:pb-20">
             {/* Render contact headline immediately on mobile for fast LCP */}
             <Reveal immediate>
-              <h1 className="break-words font-display text-[length:var(--heading-h1)] leading-snug uppercase tracking-wide text-text lg:text-5xl">
-                {hero.headline}
+              <h1
+                aria-label={hero.headline}
+                className="break-words font-display text-[length:var(--heading-h1)] leading-snug uppercase tracking-wide text-text lg:text-5xl"
+              >
+                <ScrambleText text={hero.headline} immediate />
               </h1>
               <p className="mt-4 font-display text-xs uppercase tracking-widest text-muted">
                 {hero.subline}

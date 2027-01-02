@@ -8,10 +8,8 @@ const PUBLIC_ROUTES = [
   "/projects",
   "/projects/engines",
   "/projects/motors",
-  "/projects/payload",
   "/sponsors",
   "/privacy",
-  "/cookies",
 ] as const;
 
 // Verify every route returns 200, has one h1, title, meta description, and no console/network errors.

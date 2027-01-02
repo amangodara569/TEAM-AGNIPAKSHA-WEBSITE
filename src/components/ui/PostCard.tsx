@@ -47,7 +47,7 @@ export function PostCard({
         {!isFeatured && post.imageLabel && (
           <div
             className={cn(
-              "hover-zoom-target mb-4 overflow-hidden",
+              "hover-zoom-target mb-4 overflow-hidden rounded-md",
               isWide && "md:order-2 md:mb-0 md:w-1/3 md:shrink-0"
             )}
           >

@@ -9,10 +9,10 @@ const STATIC_ROUTES = [
   "/projects",
   "/projects/engines",
   "/projects/motors",
-  "/projects/payload",
+  // Excluded while /projects/payload redirects to /projects
+  // "/projects/payload",
   "/sponsors",
   "/privacy",
-  "/cookies",
 ] as const;
 
 // Generate /sitemap.xml with clean canonical URLs for every indexable page (no fragment duplicates).

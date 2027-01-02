@@ -4,13 +4,11 @@ const MOBILE_ROUTES = [
   "/",
   "/blog",
   "/contact",
-  "/cookies",
   "/members",
   "/privacy",
   "/projects",
   "/projects/engines",
   "/projects/motors",
-  "/projects/payload",
   "/sponsors",
 ] as const;
 
@@ -86,7 +84,7 @@ test.describe("Mobile layout and touch targets", () => {
   }
 });
 
-// Verify interactive mobile controls: drawer, hero swipe + vertical scroll, tabs, cookie banner, form, and touch alternatives.
+// Verify interactive mobile controls: drawer, hero swipe + vertical scroll, tabs, form, and touch alternatives.
 test.describe("Mobile interactions and UX", () => {
   test("mobile menu locks scroll and closes on Escape and link click", async ({
     page,
@@ -181,25 +179,6 @@ test.describe("Mobile interactions and UX", () => {
     await expect(partBtn).toHaveAttribute("aria-pressed", "false");
     await partBtn.click();
     await expect(partBtn).toHaveAttribute("aria-pressed", "true");
-  });
-
-  test("cookie banner fits on phone screens with all action buttons visible without scrolling", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto("/", { waitUntil: "load" });
-
-    const banner = page.getByRole("complementary", { name: "Cookie consent" });
-    await expect(banner).toBeVisible();
-
-    const box = await banner.boundingBox();
-    expect(box).not.toBeNull();
-    expect(box!.height).toBeLessThanOrEqual(667 * 0.45);
-
-    for (const label of ["Accept all", "Reject all", "Customize"]) {
-      const btn = banner.getByRole("button", { name: label });
-      await expect(btn).toBeInViewport();
-    }
   });
 
   test("contact form uses mobile-friendly input attributes and >=16px font size", async ({

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { BrandText } from "@/components/ui/BrandText";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
@@ -41,29 +42,33 @@ export function MissionLog() {
         <div className="border-t border-border">
           <div
             aria-hidden="true"
-            className="hidden grid-cols-12 items-center gap-4 py-4 font-display text-xs uppercase tracking-widest text-muted md:grid"
+            className="hidden grid-cols-12 items-center gap-4 py-5 font-display text-sm font-semibold uppercase tracking-widest md:grid md:text-base"
           >
-            <span className="col-span-2">{columns[0]}</span>
-            <span className="col-span-3">{columns[1]}</span>
-            <span className="col-span-3">{columns[2]}</span>
-            <span className="col-span-4">{columns[3]}</span>
+            <span className="col-span-2 text-white">
+              {columns[0]}
+            </span>
+            <span className="col-span-3 text-hero-brand">{columns[1]}</span>
+            <span className="col-span-3 text-[var(--rank-gold)]">
+              {columns[2]}
+            </span>
+            <span className="col-span-4 text-text/80">{columns[3]}</span>
           </div>
 
           {rows.map((row, index) => (
             <Reveal key={row.slug} delay={0.08 * index}>
               <Link
                 href={row.href}
-                className="group relative grid grid-cols-1 items-center gap-3 border-b border-border py-6 transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 hover:bg-surface/40 hover:after:scale-x-100 md:grid-cols-12 md:gap-4"
+                className="group relative grid grid-cols-1 items-center gap-4 border-b border-border py-8 transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 hover:bg-surface/40 hover:after:scale-x-100 md:grid-cols-12 md:gap-5 md:py-9"
               >
-                <span className="font-display text-xs tracking-widest text-muted transition-colors group-hover:text-text md:col-span-2">
+                <span className="font-display text-base font-medium tracking-wider text-white md:col-span-2 md:text-lg">
                   {row.year}
                 </span>
 
-                <span className="font-display text-base uppercase tracking-wide text-text transition-transform duration-500 group-hover:translate-x-2 md:col-span-3 md:text-lg">
-                  {row.vehicle}
+                <span className="font-display text-xl font-bold uppercase tracking-wide text-text transition-transform duration-500 group-hover:translate-x-2 md:col-span-3 md:text-2xl">
+                  <BrandText text={row.vehicle} />
                 </span>
 
-                <span className="text-sm text-muted md:col-span-3">
+                <span className="text-lg font-medium text-[var(--rank-gold)] md:col-span-3 md:text-xl">
                   {row.competition}
                 </span>
 
@@ -90,7 +95,7 @@ export function MissionLog() {
                         src={"imageSrc" in row ? row.imageSrc : undefined}
                         aspectRatio="16 / 9"
                         sizes="112px"
-                        className="rounded-none"
+                        className="rounded-sm"
                       />
                     </div>
                     <ArrowRight
@@ -105,20 +110,26 @@ export function MissionLog() {
         </div>
 
         <Reveal delay={0.15}>
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 font-display text-xs uppercase tracking-widest text-muted">
+          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 font-display text-sm uppercase tracking-widest md:text-base">
             {legend.map((item) => (
               <span
                 key={item.tier}
-                className="inline-flex items-center gap-2.5"
+                className="inline-flex items-center gap-3"
               >
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "h-2 w-2 rounded-full",
-                    item.tier === "best" ? "bg-accent" : "bg-muted"
+                    "h-2.5 w-2.5 rounded-full",
+                    item.tier === "best" ? "bg-accent" : "bg-hero-brand"
                   )}
                 />
-                <span>{item.label}</span>
+                <span
+                  className={
+                    item.tier === "best" ? "text-accent" : "text-text/90"
+                  }
+                >
+                  {item.label}
+                </span>
               </span>
             ))}
           </div>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { cn } from "@/lib/utils";
 
+// Props accepted by the Stat metric display component
 interface StatProps {
   value: string;
   unit?: string;
@@ -13,6 +14,7 @@ interface StatProps {
   className?: string;
 }
 
+// Total duration for the scroll-triggered count-up animation in milliseconds
 const COUNT_DURATION_MS = 1500;
 
 // Shared metric display supporting optional 1500ms cubic ease-out scroll count-up
@@ -30,8 +32,14 @@ export function Stat({
   const canAnimate =
     countUp && !prefersReducedMotion && Number.isFinite(targetNumber);
 
-  // Store the animated display string; falls back to the final value immediately if static
-  const [displayValue, setDisplayValue] = useState(value);
+  // Format numeric values with fixed decimals when requested, keeping non-numeric strings intact
+  const staticValue =
+    Number.isFinite(targetNumber) && decimals > 0
+      ? targetNumber.toFixed(decimals)
+      : value;
+
+  // Store the animated display string; falls back to the formatted static value immediately
+  const [displayValue, setDisplayValue] = useState(staticValue);
   const hasAnimated = useRef(false);
 
   // Animate from 0 to targetNumber once when scrolled into view
@@ -46,10 +54,15 @@ export function Stat({
         observer.disconnect();
 
         const startTime = performance.now();
+        // Advance the eased count-up frame by frame and land on the exact target at progress === 1
         const tick = (now: number) => {
           const progress = Math.min((now - startTime) / COUNT_DURATION_MS, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplayValue((targetNumber * eased).toFixed(decimals));
+          const nextValue =
+            progress === 1
+              ? targetNumber.toFixed(decimals)
+              : (targetNumber * eased).toFixed(decimals);
+          setDisplayValue(nextValue);
           if (progress < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -64,7 +77,7 @@ export function Stat({
   return (
     <div ref={rootRef} className={cn("flex flex-col gap-1", className)}>
       <span className="font-display text-2xl leading-none tabular-nums text-text md:text-4xl">
-        {canAnimate ? displayValue : value}
+        {canAnimate ? displayValue : staticValue}
         {unit && (
           <small className="ml-1.5 text-xs uppercase tracking-widest text-muted">
             {unit}

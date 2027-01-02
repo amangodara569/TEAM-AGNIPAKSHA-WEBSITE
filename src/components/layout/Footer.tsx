@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
-import { usePreferences } from "@/components/providers/PreferencesProvider";
+import { BrandText } from "@/components/ui/BrandText";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { IconLink } from "@/components/ui/IconLink";
@@ -12,7 +12,6 @@ import { homeContent } from "@/content/home";
 
 // Global footer mounted once in RootLayout so it renders on every page
 export function Footer() {
-  const { openSettings } = usePreferences();
   const {
     brandLabel,
     brandLogoSrc,
@@ -52,12 +51,12 @@ export function Footer() {
                   sizes="40px"
                   className="h-10 w-10 rounded-full object-cover"
                 />
-                <p className="font-display text-xs font-semibold uppercase tracking-widest text-text">
+                <p className="font-display text-xs font-semibold uppercase tracking-widest text-hero-brand">
                   {brandLabel}
                 </p>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-text/80">
-                {description}
+                <BrandText text={description} />
               </p>
             </div>
 
@@ -65,7 +64,7 @@ export function Footer() {
               aria-label={exploreAriaLabel}
               className="flex flex-col items-start gap-3 lg:col-span-2"
             >
-              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-text">
+              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-hero-brand">
                 {exploreHeading}
               </h2>
               {exploreLinks.map((item) => (
@@ -76,7 +75,7 @@ export function Footer() {
             </nav>
 
             <div className="flex min-w-0 flex-col items-start gap-3 lg:col-span-4">
-              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-text">
+              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-hero-brand">
                 {contactHeading}
               </h2>
               <IconLink
@@ -88,7 +87,7 @@ export function Footer() {
             </div>
 
             <div className="flex flex-col items-start gap-3 lg:col-span-2">
-              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-text">
+              <h2 className="mb-1 font-display text-xs font-semibold uppercase tracking-widest text-hero-brand">
                 {followHeading}
               </h2>
               {followLinks.map((social) => (
@@ -104,21 +103,17 @@ export function Footer() {
 
         <div
           aria-hidden="true"
-          className="ft-wordmark select-none overflow-hidden pb-2 text-center font-display leading-none tracking-wide whitespace-nowrap text-transparent bg-gradient-to-b from-text/20 to-transparent bg-clip-text"
+          className="ft-wordmark select-none overflow-hidden pb-2 text-center font-display leading-none tracking-wide whitespace-nowrap text-transparent bg-gradient-to-b from-hero-brand/50 to-transparent bg-clip-text"
         >
           {wordmark}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 text-xs text-muted">
           <span className="font-mono uppercase tracking-widest">
-            {copyright}
+            <BrandText text={copyright} />
           </span>
           <div className="flex flex-wrap items-center gap-6">
             <NavLink href="/privacy">Privacy</NavLink>
-            <NavLink href="/cookies">Cookies</NavLink>
-            <Button variant="link" onClick={openSettings}>
-              Cookie settings
-            </Button>
             <Button variant="link" onClick={scrollToTop}>
               <span>{backToTopLabel}</span>
               <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />

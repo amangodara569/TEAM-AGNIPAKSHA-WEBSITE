@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -42,10 +41,8 @@ export default function PrivacyPage() {
             </h2>
             <p className="text-sm leading-relaxed text-muted">
               Contact form submissions are validated and used only to respond to
-              your inquiry. Optional UI preferences are stored locally in your
-              browser cookie only after you grant consent. Anonymous section
-              view counts store daily aggregate totals with no IP address,
-              visitor ID, or personal data.
+              your inquiry. This website sets no analytics or preference cookies
+              and performs no visitor tracking.
             </p>
           </Card>
 
@@ -54,13 +51,9 @@ export default function PrivacyPage() {
               Your Controls
             </h2>
             <p className="text-sm leading-relaxed text-muted">
-              You can update or withdraw cookie consent at any time using the
-              Cookie settings control in the footer, or enable Global Privacy
-              Control (GPC) in your browser.
+              Animations automatically respect your device or browser reduced
+              motion setting without storing any cookies.
             </p>
-            <Button href="/cookies" variant="secondary" size="sm" arrow>
-              View Cookie Policy
-            </Button>
           </Card>
         </Container>
       </Section>
