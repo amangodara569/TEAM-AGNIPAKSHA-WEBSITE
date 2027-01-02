@@ -5,7 +5,7 @@ import { lakshyaA3Model } from "@/content/lakshya-a3";
 export type ProjectCategory = "rockets" | "motors" | "engines"; // | "payload"
 
 // Single technical specification displayed in a project's spec grid
-export interface ProjectSpec {
+interface ProjectSpec {
   label: string;
   value: string;
   unit?: string;

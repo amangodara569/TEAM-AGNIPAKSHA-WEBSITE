@@ -1,7 +1,7 @@
 import { homeContent } from "@/content/home";
 
 // Single sponsor entry inside a tier (kept empty until sponsors are added)
-export interface SponsorItem {
+interface SponsorItem {
   id: string;
   name: string;
   logoSrc: string;

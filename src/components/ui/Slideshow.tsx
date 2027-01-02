@@ -9,7 +9,7 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { HERO_SLIDE_INTERVAL_MS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-export interface SlideItem {
+interface SlideItem {
   label: string;
   src?: string;
   alt?: string;

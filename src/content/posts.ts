@@ -1,5 +1,5 @@
 // Single stat chip displayed inside a post card or post body
-export interface PostStat {
+interface PostStat {
   value: string;
   unit: string;
   label: string;

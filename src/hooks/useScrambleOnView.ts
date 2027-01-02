@@ -16,7 +16,7 @@ const MIN_DURATION_MS = 700;
 const MAX_DURATION_MS = 1400;
 const INITIAL_LOAD_DELAY_MS = 150;
 
-export type ScramblePhase = "ssr" | "primed" | "animating" | "done";
+type ScramblePhase = "ssr" | "primed" | "animating" | "done";
 
 interface UseScrambleOptions {
   // Start immediately after a brief 150ms delay (used for above-the-fold Hero headlines)

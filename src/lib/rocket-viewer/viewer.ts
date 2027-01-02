@@ -33,7 +33,7 @@ import {
 } from "@/lib/rocket-viewer/explode";
 
 // Screen position of a part's callout, in CSS pixels from the canvas top-left corner
-export interface CalloutPosition {
+interface CalloutPosition {
   x: number;
   y: number;
   side: "above" | "left";

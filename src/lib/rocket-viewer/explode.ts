@@ -3,7 +3,7 @@ import type { ProjectModelLayout } from "@/content/projects";
 // Exploded-view choreography. All lengths are metres in the model's own frame:
 // `axial` runs along the body (positive towards the nose), `row` counts how many rows
 // a part has moved away from the first one, and `radial` pushes fins outwards.
-export interface PartOffset {
+interface PartOffset {
   axial: number;
   row: number;
   radial: number;

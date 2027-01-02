@@ -12,7 +12,7 @@ vi.mock("next/image", () => ({
 }));
 
 // Provide deterministic navigation hooks for components using next/navigation.
-export const mockRouter = {
+const mockRouter = {
   push: vi.fn(),
   replace: vi.fn(),
   prefetch: vi.fn(),
@@ -28,7 +28,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 // Deterministic stub for Resend email delivery in tests.
-export const mockResendSend = vi.fn(async () => ({
+const mockResendSend = vi.fn(async () => ({
   data: { id: "mock-email-id" },
   error: null,
 }));

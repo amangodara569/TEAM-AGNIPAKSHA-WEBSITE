@@ -27,5 +27,3 @@ export const contactSchema = z
     turnstileToken: z.string().max(2048).optional(),
   })
   .strict();
-
-export type ContactInput = z.infer<typeof contactSchema>;

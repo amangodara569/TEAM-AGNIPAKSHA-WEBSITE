@@ -9,7 +9,7 @@ import { MOTION_EASE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 // Single question-and-answer entry rendered inside Accordion
-export interface AccordionItem {
+interface AccordionItem {
   id: string;
   question: string;
   answer: string;

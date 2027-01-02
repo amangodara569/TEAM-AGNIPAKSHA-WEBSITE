@@ -1,4 +1,4 @@
-export interface NavSubItem {
+interface NavSubItem {
   label: string;
   href: string;
 }
@@ -31,7 +31,7 @@ export interface MissionLogRow {
 }
 
 // Spec key-value pair inside an engine card
-export interface EngineSpec {
+interface EngineSpec {
   label: string;
   value: string;
 }
@@ -56,7 +56,7 @@ export interface SubsystemPart {
 }
 
 // Bullet point with a bold lead phrase inside a subsystem detail panel
-export interface SubsystemBullet {
+interface SubsystemBullet {
   lead: string;
   text: string;
 }
