@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
@@ -66,12 +66,15 @@ export function Slideshow({
   const total = items.length;
 
   // Move to a target slide index and wrap around cleanly
-  const goTo = (next: number) => {
-    if (total === 0) return;
-    const wrapped = (next + total) % total;
-    setIndex(wrapped);
-    onIndexChange?.(wrapped);
-  };
+  const goTo = useCallback(
+    (next: number) => {
+      if (total === 0) return;
+      const wrapped = (next + total) % total;
+      setIndex(wrapped);
+      onIndexChange?.(wrapped);
+    },
+    [onIndexChange, total]
+  );
 
   // Pause autoplay automatically when scrolled off screen on mobile/desktop
   useEffect(() => {
@@ -111,8 +114,7 @@ export function Slideshow({
       goTo(index + 1);
     }, interval);
     return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, isHovered, isHidden, inView, interval, total, prefersReducedMotion, slideshowAutoplay]);
+  }, [goTo, index, isHovered, isHidden, inView, interval, total, prefersReducedMotion, slideshowAutoplay]);
 
   // Support left/right arrow keys when focus is inside the slideshow
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
